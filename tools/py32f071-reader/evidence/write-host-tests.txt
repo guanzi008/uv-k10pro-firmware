@@ -1,0 +1,72 @@
+=== RUN   TestSaveOnlyIdenticalFullReads
+--- PASS: TestSaveOnlyIdenticalFullReads (0.01s)
+=== RUN   TestRejectFailedReads
+=== RUN   TestRejectFailedReads/backend
+=== RUN   TestRejectFailedReads/no-marker
+=== RUN   TestRejectFailedReads/protected
+=== RUN   TestRejectFailedReads/short
+=== RUN   TestRejectFailedReads/mismatch
+=== RUN   TestRejectFailedReads/uniform
+=== RUN   TestRejectFailedReads/cancel
+--- PASS: TestRejectFailedReads (0.02s)
+    --- PASS: TestRejectFailedReads/backend (0.00s)
+    --- PASS: TestRejectFailedReads/no-marker (0.00s)
+    --- PASS: TestRejectFailedReads/protected (0.00s)
+    --- PASS: TestRejectFailedReads/short (0.00s)
+    --- PASS: TestRejectFailedReads/mismatch (0.00s)
+    --- PASS: TestRejectFailedReads/uniform (0.00s)
+    --- PASS: TestRejectFailedReads/cancel (0.00s)
+=== RUN   TestAtomicPublishPreservesAnExistingBackup
+--- PASS: TestAtomicPublishPreservesAnExistingBackup (0.00s)
+=== RUN   TestOpenOCDCommandSequence
+=== RUN   TestOpenOCDCommandSequence/running
+=== RUN   TestOpenOCDCommandSequence/halted
+=== RUN   TestOpenOCDCommandSequence/wrong-core
+=== RUN   TestOpenOCDCommandSequence/second-read-failed
+--- PASS: TestOpenOCDCommandSequence (0.02s)
+    --- PASS: TestOpenOCDCommandSequence/running (0.00s)
+    --- PASS: TestOpenOCDCommandSequence/halted (0.00s)
+    --- PASS: TestOpenOCDCommandSequence/wrong-core (0.00s)
+    --- PASS: TestOpenOCDCommandSequence/second-read-failed (0.00s)
+=== RUN   TestParseAndPlanBothPartitions
+=== RUN   TestParseAndPlanBothPartitions/bl
+=== RUN   TestParseAndPlanBothPartitions/app
+--- PASS: TestParseAndPlanBothPartitions (0.00s)
+    --- PASS: TestParseAndPlanBothPartitions/bl (0.00s)
+    --- PASS: TestParseAndPlanBothPartitions/app (0.00s)
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/bl
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/app
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/already-matches
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/no-backup
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/after-mismatch
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/write-failed
+--- PASS: TestWriteCommitsBackupBeforeDestructivePhase (0.04s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/bl (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/app (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/already-matches (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/no-backup (0.00s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/after-mismatch (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/write-failed (0.01s)
+=== RUN   TestTclWriterPartitionAndProtection
+=== RUN   TestTclWriterPartitionAndProtection/bl-last
+=== RUN   TestTclWriterPartitionAndProtection/app-first
+=== RUN   TestTclWriterPartitionAndProtection/crosses-into-app
+=== RUN   TestTclWriterPartitionAndProtection/crosses-into-bl
+=== RUN   TestTclWriterPartitionAndProtection/protected-read
+=== RUN   TestTclWriterPartitionAndProtection/protected-sector
+=== RUN   TestTclWriterPartitionAndProtection/protected-sdk
+=== RUN   TestTclWriterPartitionAndProtection/different-chip-content
+=== RUN   TestTclWriterPartitionAndProtection/erase-failure
+--- PASS: TestTclWriterPartitionAndProtection (0.04s)
+    --- PASS: TestTclWriterPartitionAndProtection/bl-last (0.01s)
+    --- PASS: TestTclWriterPartitionAndProtection/app-first (0.00s)
+    --- PASS: TestTclWriterPartitionAndProtection/crosses-into-app (0.00s)
+    --- PASS: TestTclWriterPartitionAndProtection/crosses-into-bl (0.00s)
+    --- PASS: TestTclWriterPartitionAndProtection/protected-read (0.01s)
+    --- PASS: TestTclWriterPartitionAndProtection/protected-sector (0.00s)
+    --- PASS: TestTclWriterPartitionAndProtection/protected-sdk (0.00s)
+    --- PASS: TestTclWriterPartitionAndProtection/different-chip-content (0.01s)
+    --- PASS: TestTclWriterPartitionAndProtection/erase-failure (0.00s)
+PASS
+ok  	py32f071-reader	1.137s

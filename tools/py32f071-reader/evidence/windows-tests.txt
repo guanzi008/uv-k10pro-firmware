@@ -1,0 +1,28 @@
+=== RUN   TestSaveOnlyIdenticalFullReads
+--- PASS: TestSaveOnlyIdenticalFullReads (0.01s)
+=== RUN   TestRejectFailedReads
+=== RUN   TestRejectFailedReads/backend
+=== RUN   TestRejectFailedReads/no-marker
+=== RUN   TestRejectFailedReads/protected
+=== RUN   TestRejectFailedReads/short
+=== RUN   TestRejectFailedReads/mismatch
+=== RUN   TestRejectFailedReads/uniform
+=== RUN   TestRejectFailedReads/cancel
+--- PASS: TestRejectFailedReads (0.04s)
+    --- PASS: TestRejectFailedReads/backend (0.00s)
+    --- PASS: TestRejectFailedReads/no-marker (0.01s)
+    --- PASS: TestRejectFailedReads/protected (0.01s)
+    --- PASS: TestRejectFailedReads/short (0.01s)
+    --- PASS: TestRejectFailedReads/mismatch (0.01s)
+    --- PASS: TestRejectFailedReads/uniform (0.01s)
+    --- PASS: TestRejectFailedReads/cancel (0.00s)
+=== RUN   TestAtomicPublishPreservesAnExistingBackup
+--- PASS: TestAtomicPublishPreservesAnExistingBackup (0.00s)
+=== RUN   TestOpenOCDCommandSequence
+    reader_test.go:143: tclsh not installed
+--- SKIP: TestOpenOCDCommandSequence (0.00s)
+=== RUN   TestBundledBackendUnicodeNoProbe
+    unicode_backend_test.go:11: HLA=false: official backend read staged scripts; reached adapter check and rejected missing probe
+    unicode_backend_test.go:11: HLA=true: official backend read staged scripts; reached adapter check and rejected missing probe
+--- PASS: TestBundledBackendUnicodeNoProbe (0.09s)
+PASS

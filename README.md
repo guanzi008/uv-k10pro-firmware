@@ -8,6 +8,8 @@
 
 两种板型共 192 种功能组合通过离线验证。Si4732 全开应用 122,224 B，BK1080 全开应用 117,696 B。驻留 BL 接收升级、冷启动及真实射频与音频仍待实机验证。[v7 构建说明](v7/README.md) · [构建和回放证据](v7/docs/verification/current-build.json) · [逆向研究索引](docs/v7-research/README.md)
 
+Windows x64 可用 ST-Link V2 备份 PY32F071C1BT6，或分别写入 BL 和应用区。[便携 ZIP](https://github.com/guanzi008/uv-k10pro-firmware/releases/tag/py32f071-reader-2026-12-01) · [备份工具源码与操作](tools/py32f071-reader/README.md) · [原厂 BL 8.01.10 启动与升级分析](docs/v7-research/bootloader-8.01.10.md)
+
 ## 根目录诊断固件 0.2.0-exp
 
 基于泉盛 **UV-K10 Pro 官方英文固件 8.02.16 的静态分析、原指令仿真和官方应用配置交叉核对**，独立实现的第三方固件与研究工程。当前固件版本 `0.2.0-exp` 面向开发者进行硬件初始化与诊断，目标平台为 PY32F071 Cortex-M0+，采用 128 KiB Flash / 16 KiB SRAM 地址布局。设备所有者已确认 MCU 系列及外置 25Q32 密度等级：**32 Mbit = 4 MiB = 4,194,304 字节**；完整器件后缀和板号仍未记录。

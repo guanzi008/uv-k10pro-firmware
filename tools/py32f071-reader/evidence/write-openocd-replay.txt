@@ -1,0 +1,11 @@
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:42)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+shutdown command invoked
+PY32_CPUID=0x410CC601
+PY32_WRITE_STARTED
+Writing page 0x08002000
+TRACE:erase
+TRACE:program
+PY32_WRITE_COMPLETE

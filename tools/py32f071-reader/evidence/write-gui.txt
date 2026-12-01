@@ -1,0 +1,3 @@
+Windows file dialog: 选择要写入BL的原始 BIN
+Windows file dialog: 选择要写入应用区的原始 BIN
+Both write dialogs opened and were cancelled without launching SWD.

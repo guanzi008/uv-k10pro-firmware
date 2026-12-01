@@ -1,0 +1,9 @@
+Window: PY32F071C1BT6 Flash 备份
+{
+  "app": "Windows x64 GUI",
+  "title": "PY32F071C1BT6 Flash 备份",
+  "backend": "synthetic read-only executor",
+  "saved_bytes": 131072,
+  "sha256": "ab18997ae5402d85f8deec3d530b645b1d65d5c2607426763d330c68dab602ef",
+  "physical_device": false
+}

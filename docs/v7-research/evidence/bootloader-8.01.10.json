@@ -1,0 +1,175 @@
+{
+  "image_sha256": "2c894db482ca4a27fdec1538200adef7ea383463bd8eaac12273078d731aa73a",
+  "bl_sha256": "da4e13de1900ab98bdccb3025444cca1d57bd9549a816e09eb87e20f10f2929f",
+  "bl_version": "8.01.10",
+  "boot": {
+    "released": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x0000F000"
+        },
+        {
+          "address": "0x50000010",
+          "value": "0x00000100"
+        },
+        {
+          "address": "0x50000810",
+          "value": "0x00002000"
+        }
+      ],
+      "outcome": "app",
+      "stop": "0x080020D8",
+      "msp": "0x20003F20",
+      "vtor": "0x08002000"
+    },
+    "held_ptt": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x0000F000"
+        },
+        {
+          "address": "0x50000010",
+          "value": "0x00000100"
+        },
+        {
+          "address": "0x50000810",
+          "value": "0x00000000"
+        },
+        {
+          "address": "0x50000810",
+          "value": "0x00000000"
+        }
+      ],
+      "outcome": "upgrade",
+      "stop": "0x08000998",
+      "msp": "0x20002D60",
+      "vtor": "0x08000000"
+    },
+    "ptt_and_matrix_column": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x00007000"
+        }
+      ],
+      "outcome": "app",
+      "stop": "0x080020D8",
+      "msp": "0x20003F20",
+      "vtor": "0x08002000"
+    },
+    "ptt_and_pa8_low": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x0000F000"
+        },
+        {
+          "address": "0x50000010",
+          "value": "0x00000000"
+        }
+      ],
+      "outcome": "app",
+      "stop": "0x080020D8",
+      "msp": "0x20003F20",
+      "vtor": "0x08002000"
+    },
+    "erased_app_sp": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x0000F000"
+        },
+        {
+          "address": "0x50000010",
+          "value": "0x00000100"
+        },
+        {
+          "address": "0x50000810",
+          "value": "0x00002000"
+        }
+      ],
+      "outcome": "no_app",
+      "stop": "0x08001292",
+      "msp": "0x20002D60",
+      "vtor": "0x08000000"
+    },
+    "ram_top_app_sp": {
+      "gpio_reads": [
+        {
+          "address": "0x50000410",
+          "value": "0x0000F000"
+        },
+        {
+          "address": "0x50000010",
+          "value": "0x00000100"
+        },
+        {
+          "address": "0x50000810",
+          "value": "0x00002000"
+        }
+      ],
+      "outcome": "app",
+      "stop": "0x080020D8",
+      "msp": "0x20004000",
+      "vtor": "0x08002000"
+    }
+  },
+  "transport": {
+    "ready_command": "0x02C0",
+    "ready_payload_bytes": 32,
+    "ready_body_bytes": 36,
+    "ready_version": "8.01.10",
+    "crc_test_vector": "0x906E"
+  },
+  "upgrade": {
+    "connect_latch": {
+      "8.01.49": true,
+      "8.02.16": false,
+      "K10V7": false
+    },
+    "no_connect_first_write_ack_status": 1,
+    "first_write_erase_sectors": [
+      "0x08002000",
+      "0x08004000",
+      "0x08006000",
+      "0x08008000",
+      "0x0800A000",
+      "0x0800C000",
+      "0x0800E000",
+      "0x08010000",
+      "0x08012000",
+      "0x08014000",
+      "0x08016000",
+      "0x08018000",
+      "0x0801A000",
+      "0x0801C000",
+      "0x0801E000"
+    ],
+    "write_pages": [
+      {
+        "address": "0x08002000",
+        "size": 256
+      },
+      {
+        "address": "0x08002100",
+        "size": 256
+      }
+    ],
+    "accepted_write_ack_status": [
+      0,
+      0
+    ],
+    "completion_state": 3
+  },
+  "internal_page": {
+    "handler": "0x08000358",
+    "page_address": "0x08001F00",
+    "payload_bytes": 104,
+    "program_size": 256,
+    "write_ack_status": 0,
+    "stock_app_internal_flash_read_bytes": 104,
+    "sample_unused_page_tail_all_zero": true
+  }
+}

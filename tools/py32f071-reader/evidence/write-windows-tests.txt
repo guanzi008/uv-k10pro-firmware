@@ -1,0 +1,49 @@
+=== RUN   TestSaveOnlyIdenticalFullReads
+--- PASS: TestSaveOnlyIdenticalFullReads (0.01s)
+=== RUN   TestRejectFailedReads
+=== RUN   TestRejectFailedReads/backend
+=== RUN   TestRejectFailedReads/no-marker
+=== RUN   TestRejectFailedReads/protected
+=== RUN   TestRejectFailedReads/short
+=== RUN   TestRejectFailedReads/mismatch
+=== RUN   TestRejectFailedReads/uniform
+=== RUN   TestRejectFailedReads/cancel
+--- PASS: TestRejectFailedReads (0.06s)
+    --- PASS: TestRejectFailedReads/backend (0.01s)
+    --- PASS: TestRejectFailedReads/no-marker (0.01s)
+    --- PASS: TestRejectFailedReads/protected (0.01s)
+    --- PASS: TestRejectFailedReads/short (0.01s)
+    --- PASS: TestRejectFailedReads/mismatch (0.01s)
+    --- PASS: TestRejectFailedReads/uniform (0.01s)
+    --- PASS: TestRejectFailedReads/cancel (0.01s)
+=== RUN   TestAtomicPublishPreservesAnExistingBackup
+--- PASS: TestAtomicPublishPreservesAnExistingBackup (0.00s)
+=== RUN   TestOpenOCDCommandSequence
+    reader_test.go:146: tclsh not installed
+--- SKIP: TestOpenOCDCommandSequence (0.00s)
+=== RUN   TestParseAndPlanBothPartitions
+=== RUN   TestParseAndPlanBothPartitions/bl
+=== RUN   TestParseAndPlanBothPartitions/app
+--- PASS: TestParseAndPlanBothPartitions (0.00s)
+    --- PASS: TestParseAndPlanBothPartitions/bl (0.00s)
+    --- PASS: TestParseAndPlanBothPartitions/app (0.00s)
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/bl
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/app
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/already-matches
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/no-backup
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/after-mismatch
+=== RUN   TestWriteCommitsBackupBeforeDestructivePhase/write-failed
+--- PASS: TestWriteCommitsBackupBeforeDestructivePhase (0.09s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/bl (0.02s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/app (0.02s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/already-matches (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/no-backup (0.01s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/after-mismatch (0.02s)
+    --- PASS: TestWriteCommitsBackupBeforeDestructivePhase/write-failed (0.01s)
+=== RUN   TestTclWriterPartitionAndProtection
+    writer_test.go:166: tclsh not installed
+--- SKIP: TestTclWriterPartitionAndProtection (0.00s)
+PASS
+direct — probe open failure, no flash write
+hla — probe open failure, no flash write
