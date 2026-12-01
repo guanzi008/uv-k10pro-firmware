@@ -5,6 +5,7 @@
 #include "side_keys.h"
 #include "battery.h"
 #include "startup_screen.h"
+#include "voice_tx.h"
 #include "receive_board.h"
 #include "k10/display.h"
 #include "k10/hal.h"
@@ -167,6 +168,11 @@ int main(void)
     bool ptt = false, shown_lock = false;
     bool dismiss_ptt = false;
     for (;;) {
+        if (hal_power_off_pending()) {
+            if (panel_radio_activity() == PANEL_TX)
+                tx_board_stop();
+            hal_system_reset();
+        }
         uint32_t now = hal_millis();
         struct keypad_state input;
         bool have_input = panel_take_deferred_key(&input);

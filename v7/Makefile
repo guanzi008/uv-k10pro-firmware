@@ -180,6 +180,7 @@ $(BUILD)/driver-test: $(DRIVER_TEST) $(HEADERS) $(wildcard $(K10)/tests/mocks/k1
 	$(HOST_CC) $(HOST_FLAGS) $(WARN) -std=c11 -I$(K10)/tests/mocks -I$(BSP)/include $(DRIVER_TEST) -o $@
 
 verify: $(ELF)
+	$(PYTHON) -B tools/replay_power_switch.py "$(ELF)" --features $(ENABLED) $(if $(filter 1,$(BK1080)),BK1080)
 	$(PYTHON) -B tools/replay_fp_compare.py "$(ELF)"
 	$(PYTHON) -B tools/replay_decimal.py "$(ELF)"
 	$(PYTHON) -B tools/replay_softfp.py "$(ELF)"

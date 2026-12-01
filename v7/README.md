@@ -52,6 +52,8 @@ make arm cps test verify BUILD="$k10_v7_build" CROSS_COMPILE="$k10_arm" PYTHON="
 
 ## 用 Makefile 选择功能
 
+PB7 关机复位始终编译。SysTick 确认关机后锁存，前台结束本轮操作并关停发射后复位，由驻留 BL 接管。即使 `KEYPAD=0` 也保留这条路径。当前链接和封包上限为 122,624 B，物理 APP 区最后一页保留。[PB7 验证与边界](docs/验证记录.md#2026-12-01-pb7-关机复位)
+
 七个可选功能默认全部开启。命令行以 `0` 关闭、`1` 开启，也可编辑 Makefile 开头的默认值。关闭后裁去对应算法和专用工作区，其他菜单项保留原来的数字键。[Makefile](Makefile)
 
 | 开关 | 对应功能 | 共用部分 |

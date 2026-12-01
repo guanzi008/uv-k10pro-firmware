@@ -1,0 +1,71 @@
+{
+  "toolchain": "Arm GNU Toolchain 14.3.Rel1",
+  "app_limit_exclusive": "0x0801FF00",
+  "app_limit_bytes": 122624,
+  "reserved_final_page_bytes": 256,
+  "images": {
+    "si4732": {
+      "bytes": 122384,
+      "sha256": "3bbbedfe9c595ba6309090b1f83afc8afedb60e95c201bdf8e9cae3bf55e6118",
+      "package_sha256": "ece83152c575e5d749a1b93339d5fb18377f167e0a76194d932037a865a02171",
+      "pages": 479,
+      "power_replay": {
+        "idle": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": false
+        },
+        "transmitting": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": true
+        }
+      },
+      "full_arm_and_host_regression": true
+    },
+    "bk1080": {
+      "bytes": 117856,
+      "sha256": "0d22cf3b1750287fe50c822bbe324165d01f8ddba4e6b145e557082ea9a9d4dc",
+      "package_sha256": "de6ba25447abae9fc4bbcfd87e3573ba18112c849fdbc8a29165567d12e6ef41",
+      "pages": 461,
+      "power_replay": {
+        "idle": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": false
+        },
+        "transmitting": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": true
+        }
+      },
+      "full_arm_and_host_regression": true
+    },
+    "si4732_keypad_disabled": {
+      "bytes": 121616,
+      "sha256": "b651cbc91ac952e67ee4591c20d201e43f26e060f112ef77e7486efec6a31fc5",
+      "package_sha256": "89e465289aa9047a001b941b4fd34402e18d33ffcf31eba3e4dfac4ccd83fa77",
+      "pages": 476,
+      "power_replay": {
+        "idle": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": false
+        },
+        "transmitting": {
+          "short_low_cancelled": true,
+          "off_on_latched": true,
+          "reset_in_foreground": true,
+          "tx_pa_disabled_before_reset": true
+        }
+      },
+      "full_arm_and_host_regression": false
+    }
+  }
+}

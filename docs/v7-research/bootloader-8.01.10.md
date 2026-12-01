@@ -4,7 +4,7 @@
 
 ## 开机与应用跳转
 
-复位代码初始化时钟相关寄存器、将 VTOR 指向 BL，并初始化 C 运行时。主函数 `0x08001140` 初始化 GPIO、USART1 等外设，然后经 USART1 发送从版本字符串起的 12 B。进入升级态要求 PB12 至 PB15 全部为高、PA8 为高、低有效的 PC13 连续两次为低。PC13 两次采样间有一个延时循环。PB12 至 PB15 与 PA8 是键盘列，PC13 是 PTT。[板上引脚定义](../../v7/third_party/k10pro/firmware/include/k10/board.h)
+复位代码初始化时钟相关寄存器、将 VTOR 指向 BL，并初始化 C 运行时。主函数 `0x08001140` 初始化 GPIO、USART1 等外设，然后读取 PB7。PB7 为低时等待上升沿唤醒并复位，PB7 为高时经 USART1 发送从版本字符串起的 12 B。进入升级态要求 PB12 至 PB15 全部为高、PA8 为高、低有效的 PC13 连续两次为低。PC13 两次采样间有一个延时循环。PB12 至 PB15 与 PA8 是键盘列，PC13 是 PTT。[板上引脚定义](../../v7/third_party/k10pro/firmware/include/k10/board.h)
 
 普通开机进入 `0x0800092C`。BL 清理所用外设和中断后，检查应用首字的 SRAM 地址掩码，加载应用 MSP，从下一字取入口并调用。这个交接点使用向量表作判据。原厂应用的复位入口再自行把 VTOR 写为 `0x08002000`。回放确认 MSP 取 `0x20004000` 也通过这条路径。应用首字为擦除值时，程序从跳转函数返回，进入升级态仍取决于开机时的 GPIO 条件。[ARM 的 MSP 和复位说明](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/how-much-stack-memory-do-i-need-for-my-arm-cortex--m-applications)
 

@@ -52,6 +52,7 @@
 #define K10_KEY_COLUMNS_B    UINT32_C(0xf000) /* PB15..PB12 */
 #define K10_KEY_COLUMN_A_PIN  8u
 #define K10_KEY_PTT_PIN       13u /* PC13, active low; input only */
+#define K10_POWER_SENSE_PIN   7u  /* PB7, high while the power switch is on */
 
 #define K10_SI4732_SCL_PIN    8u
 #define K10_SI4732_SDA_PIN    9u

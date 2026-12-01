@@ -243,6 +243,8 @@ int main(void)
     uint32_t last_poll = hal_millis();
     uint32_t last_refresh = last_poll;
     for (;;) {
+        if (hal_power_off_pending())
+            hal_system_reset();
         k10_diag.uptime_ms = hal_millis();
         ++k10_diag.heartbeat;
         uint32_t sequence = k10_diag.request_seq;

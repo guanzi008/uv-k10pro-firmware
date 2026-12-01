@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "k10/hal.h"
+#include "k10/board.h"
 #include "k10/mmio.h"
 
 /* Host tests replace only CPU instructions and MMIO, compiling this file. */
@@ -19,10 +20,17 @@
 #define RCC_ICSCR      (RCC_BASE + UINT32_C(0x04))
 #define RCC_CFGR       (RCC_BASE + UINT32_C(0x08))
 #define RCC_PLLCFGR    (RCC_BASE + UINT32_C(0x0c))
+#define RCC_IOPENR     (RCC_BASE + UINT32_C(0x34))
+#define POWER_IDR      (K10_GPIOB_BASE + UINT32_C(0x10))
+#define POWER_PIN      (1u << K10_POWER_SENSE_PIN)
+#define POWER_MODE_BITS (3u << (2u * K10_POWER_SENSE_PIN))
+#define POWER_PULL_DOWN (2u << (2u * K10_POWER_SENSE_PIN))
+#define POWER_RESET_PENDING 8u
 #define SYSTICK_CTRL   UINT32_C(0xe000e010)
 #define SYSTICK_LOAD   UINT32_C(0xe000e014)
 #define SYSTICK_VAL    UINT32_C(0xe000e018)
 #define SCB_ICSR       UINT32_C(0xe000ed04)
+#define SCB_AIRCR      UINT32_C(0xe000ed0c)
 #define SCB_SHPR3      UINT32_C(0xe000ed20)
 #define UID_BASE       UINT32_C(0x1fff3000)
 #define RAM_BEGIN      UINT32_C(0x20000000)
@@ -48,6 +56,7 @@
 #endif
 
 static volatile uint32_t milliseconds;
+static volatile uint8_t power_samples;
 static uint32_t core_hz;
 static uint32_t tick_period;
 static uint32_t tick_ms;
@@ -167,6 +176,11 @@ void hal_early_init(void)
     tick_ms = core_hz < 100000u ? 100u : (core_hz < 1000000u ? 10u : 1u);
     tick_period = (core_hz * tick_ms + 500u) / 1000u;
     milliseconds = 0u;
+    /* PB7 是原厂电源输入，独立于键盘。与驻留 BL 一样使用输入下拉。 */
+    mmio_modify32(RCC_IOPENR, 0u, 1u << 1);
+    (void)mmio_read32(RCC_IOPENR);
+    mmio_modify32(K10_GPIOB_BASE, POWER_MODE_BITS, 0u);
+    mmio_modify32(K10_GPIOB_BASE + 0x0cu, POWER_MODE_BITS, POWER_PULL_DOWN);
     mmio_write32(SYSTICK_CTRL, 0u);
     mmio_write32(SYSTICK_LOAD, tick_period - 1u);
     mmio_write32(SYSTICK_VAL, 0u);
@@ -180,6 +194,27 @@ void hal_early_init(void)
 void SysTick_Handler(void)
 {
     milliseconds += tick_ms;
+    /* 先观察到 ON，再连续采到七次 OFF。锁存后即使旋钮回到 ON，也由前台完成复位。 */
+    uint8_t samples = power_samples;
+    if (samples < POWER_RESET_PENDING) {
+        if (mmio_read32(POWER_IDR) & POWER_PIN)
+            power_samples = 1u;
+        else if (samples)
+            power_samples = samples + 1u;
+    }
+}
+
+bool hal_power_off_pending(void)
+{
+    return power_samples == POWER_RESET_PENDING;
+}
+
+void hal_system_reset(void)
+{
+    K10_HAL_CPU_INSTRUCTIONS("cpsid i\n\tdsb");
+    mmio_write32(SCB_AIRCR, UINT32_C(0x05fa0004));
+    K10_HAL_CPU_INSTRUCTIONS("dsb");
+    for (;;) {}
 }
 
 uint32_t hal_millis(void)

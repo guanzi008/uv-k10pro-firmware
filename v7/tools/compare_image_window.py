@@ -21,9 +21,9 @@ def compare(stock, v6, candidate):
         assert expected is None or digest == expected
         images[name] = dict(bytes=len(raw),end=hex(APP_BASE+len(raw)),sha256=digest,
                             cps_256_byte_blocks=(len(raw)+255)//256)
-    assert APP_BASE+images['v6']['bytes'] == APP_LIMIT
-    assert images['v7']['bytes'] <= images['v6']['bytes']
-    assert images['v7']['cps_256_byte_blocks'] <= images['v6']['cps_256_byte_blocks']
+    v6_end = APP_BASE + images['v6']['bytes']
+    assert v6_end <= APP_LIMIT
+    assert APP_BASE + images['v7']['cps_256_byte_blocks'] * 256 <= APP_LIMIT
     # 用 v7 的真实向量填充至边界，验证最后一个合法字节和超出一个字节的情况。
     padded = raw.ljust(APP_LIMIT-APP_BASE,b'\xff')
     assert unpack_firmware(pack_firmware(padded,'K10V7')).raw == padded
@@ -32,8 +32,9 @@ def compare(stock, v6, candidate):
     except VerificationError:
         pass
     else:
-        raise AssertionError('超过已验证 v6 范围的镜像仍能封包')
-    return dict(images=images,bytes_after_v6=DEVICE_FLASH_END-APP_LIMIT,
+        raise AssertionError('超过项目应用区上限的镜像仍能封包')
+    return dict(images=images,bytes_after_v6=DEVICE_FLASH_END-v6_end,
+                reserved_after_project_limit=DEVICE_FLASH_END-APP_LIMIT,
                 last_valid_length_accepted=True,one_extra_byte_rejected=True,physical_flash=False)
 
 

@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 /*
- * 原厂中文 8.01.49 的应用长 120812 B。已实机使用的 v6 全字库应用为 122268 B。
- * 使用同一起点，将链接上限限制在已验证 v6 的末地址，保留最后 612 B。
+ * BL 8.01.10 的程序升级擦除 0x08002000 到 0x0801FFFF。
+ * 保留物理应用区最后一个 256 B 页，打包长度限制与这里一致。
  */
 ENTRY(Reset_Handler)
 EXTERN(_vector_table)
 
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = 0x08002000, LENGTH = 122268
+    FLASH (rx)  : ORIGIN = 0x08002000, LENGTH = 122624
     RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 16K
 }
 

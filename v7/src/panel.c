@@ -829,13 +829,8 @@ void panel_key(uint8_t key, uint32_t now)
             receiver_aprs_compose(draft,now);
         }
 #endif
-        if (action == FACTORY_REBOOT) {
-            /* 原厂 0x08010254 在写入结束后发出系统复位请求。 */
-            __asm volatile("dsb" ::: "memory");
-            *(volatile uint32_t *)0xe000ed0cu=0x05fa0004u;
-            __asm volatile("dsb" ::: "memory");
-            for (;;) {}
-        }
+        if (action == FACTORY_REBOOT)
+            hal_system_reset();
         if (action == FACTORY_SAVED) {
             reload_channels();
             sync_factory_channel();

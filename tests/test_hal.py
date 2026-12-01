@@ -68,5 +68,9 @@ class HalClockTests(unittest.TestCase):
         self.run_case("timer")
 
 
+    def test_power_switch_filters_and_latches_for_the_foreground(self):
+        self.run_case("power")
+
+
 if __name__ == "__main__":
     unittest.main()

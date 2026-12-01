@@ -14,7 +14,7 @@ import struct
 import sys
 
 APP_BASE = 0x08002000
-APP_LIMIT = 0x0801FD9C  # 已实机使用的 v6 全字库应用末地址，最后 612 B 继续预留。
+APP_LIMIT = 0x0801FF00  # 与链接脚本一致，保留物理应用区最后一个 256 B 页。
 DEVICE_FLASH_END = 0x08020000
 SRAM_BASE = 0x20000000
 SRAM_END = 0x20004000

@@ -6,9 +6,11 @@
 
 [`v7/`](v7/README.md) 收录以原厂中文 8.01.49 为参考重构的独立应用。包括 999 个信道及 A/B 守候、普通 FM 与 CW 发射和信令、BK4829 频谱、Si4732/BK1080 双板型广播、GNSS 多普勒、CW/FT8 解码、APRS 和普通 USB 写频。
 
-两种板型共 192 种功能组合通过离线验证。Si4732 全开应用 122,224 B，BK1080 全开应用 117,696 B。驻留 BL 接收升级、冷启动及真实射频与音频仍待实机验证。[v7 构建说明](v7/README.md) · [构建和回放证据](v7/docs/verification/current-build.json) · [逆向研究索引](docs/v7-research/README.md)
+此前两种板型共 192 种功能组合通过离线验证。新增 PB7 关机复位后，Si4732 全开应用 122,384 B，BK1080 全开应用 117,856 B。 [PB7 构建与回放](v7/docs/verification/pb7-power-switch.json)。驻留 BL 接收升级、冷启动及真实射频与音频仍待实机验证。[v7 构建说明](v7/README.md) · [构建和回放证据](v7/docs/verification/current-build.json) · [逆向研究索引](docs/v7-research/README.md)
 
 Windows x64 可用 ST-Link V2 备份 PY32F071C1BT6，或分别写入 BL 和应用区。[便携 ZIP](https://github.com/guanzi008/uv-k10pro-firmware/releases/tag/py32f071-reader-2026-12-01) · [备份工具源码与操作](tools/py32f071-reader/README.md) · [原厂 BL 8.01.10 启动与升级分析](docs/v7-research/bootloader-8.01.10.md)
+
+PB7 关机检测是 v7 和根目录诊断固件的固定逻辑。开发其他 K10 Pro 应用时保留前台复位入口。[第三方固件集成与验收](docs/boot-power-switch.md)
 
 ## 根目录诊断固件 0.2.0-exp
 

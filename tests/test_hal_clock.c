@@ -94,6 +94,8 @@ static uint64_t elapsed_cycles;
     } \
 } while (0)
 
+static uint32_t mock_gpio_clock, mock_gpio_mode, mock_gpio_pull, mock_power_input;
+
 uint32_t mmio_read32(uintptr_t address)
 {
     switch (address) {
@@ -103,6 +105,10 @@ uint32_t mmio_read32(uintptr_t address)
         return active_case->cfgr
             ^ ((unstable_snapshot && cfgr_reads++ != 0u) ? 0x100u : 0u);
     case RCC_PLLCFGR: return active_case->pllcfgr;
+    case RCC_IOPENR: return mock_gpio_clock;
+    case K10_GPIOB_BASE: return mock_gpio_mode;
+    case K10_GPIOB_BASE + 0x0c: return mock_gpio_pull;
+    case POWER_IDR: return mock_power_input;
     case SCB_SHPR3: return 0x00010000u;
     case SYSTICK_VAL: {
         uint32_t previous = mock_value;
@@ -121,6 +127,9 @@ void mmio_write32(uintptr_t address, uint32_t value)
 {
     ++write_count;
     switch (address) {
+    case RCC_IOPENR: mock_gpio_clock = value; break;
+    case K10_GPIOB_BASE: mock_gpio_mode = value; break;
+    case K10_GPIOB_BASE + 0x0c: mock_gpio_pull = value; break;
     case SYSTICK_CTRL:
         REQUIRE(value == 0u || value == 7u);
         mock_ctrl = value;
@@ -137,7 +146,7 @@ void mmio_write32(uintptr_t address, uint32_t value)
         REQUIRE(value == 0xc0010000u);
         break;
     default:
-        /* In particular, no inherited RCC register may be written. */
+        /* The inherited oscillator, clock and divider settings must be preserved. */
         REQUIRE(!"Unexpected MMIO write");
     }
 }
@@ -163,8 +172,16 @@ static void start_case(const struct scenario *item, bool unstable)
     unstable_snapshot = unstable;
     /* A fresh MCU startup would zero this production .bss variable. */
     initialized = false;
+    power_samples = 0u;
+    mock_gpio_clock = 0x25u;
+    mock_gpio_mode = UINT32_MAX;
+    mock_gpio_pull = 0x55555555u;
+    mock_power_input = POWER_PIN;
     hal_early_init();
-    REQUIRE(write_count == 5u);
+    REQUIRE(mock_gpio_clock == 0x27u);
+    REQUIRE(mock_gpio_mode == (UINT32_MAX & ~POWER_MODE_BITS));
+    REQUIRE(mock_gpio_pull == ((0x55555555u & ~POWER_MODE_BITS) | POWER_PULL_DOWN));
+    REQUIRE(write_count == 8u);
     REQUIRE(cpu_instruction_count == 0u);
     REQUIRE(mock_ctrl == 7u);
     REQUIRE(mock_load + 1u == tick_period);
@@ -195,7 +212,7 @@ static void check_timer(void)
         REQUIRE(hal_millis() == 0u);
 
         hal_early_init();
-        REQUIRE(write_count == 5u); /* No timer reset on a repeated call. */
+        REQUIRE(write_count == 8u); /* No timer reset on a repeated call. */
         REQUIRE(hal_millis() == 0u);
 
         hal_delay_us(0u);
@@ -207,6 +224,31 @@ static void check_timer(void)
         REQUIRE(elapsed_cycles >= item->expected_hz / 500u);
         REQUIRE(hal_millis() == 0u); /* No delivered IRQs are needed by delays. */
     }
+}
+
+static void check_power_switch(void)
+{
+    start_case(&internal_cases[0], false);
+    mock_power_input = 0u;
+    for (unsigned i = 0; i < 8; ++i)
+        SysTick_Handler();
+    REQUIRE(!hal_power_off_pending());
+    mock_power_input = POWER_PIN;
+    SysTick_Handler();
+    mock_power_input = 0u;
+    for (unsigned i = 0; i < 6; ++i)
+        SysTick_Handler();
+    REQUIRE(!hal_power_off_pending());
+    mock_power_input = POWER_PIN;
+    SysTick_Handler();
+    mock_power_input = 0u;
+    for (unsigned i = 0; i < 7; ++i)
+        SysTick_Handler();
+    REQUIRE(hal_power_off_pending());
+    mock_power_input = POWER_PIN;
+    SysTick_Handler();
+    REQUIRE(hal_power_off_pending());
+    REQUIRE(write_count == 8u); /* The interrupt leaves reset to the foreground. */
 }
 
 int main(int argc, char **argv)
@@ -225,6 +267,8 @@ int main(int argc, char **argv)
         REQUIRE(!hal_clock_known());
     } else if (strcmp(argv[1], "timer") == 0) {
         check_timer();
+    } else if (strcmp(argv[1], "power") == 0) {
+        check_power_switch();
     } else {
         return 2;
     }

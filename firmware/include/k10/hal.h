@@ -31,6 +31,10 @@ bool hal_clock_known(void);
 void hal_read_uid(uint32_t out[4]);
 void hal_idle(void);
 
+/* Service a latched PB7 power-off at a foreground boundary, after any write. */
+bool hal_power_off_pending(void);
+__attribute__((noreturn)) void hal_system_reset(void);
+
 #define HAL_FAULT_MAGIC UINT32_C(0x4b313046)
 
 /*
