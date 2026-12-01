@@ -1,0 +1,73 @@
+{
+  "physical_transmission": false,
+  "cases": {
+    "mode_1_five_0_monitor_0_roger_1": {
+      "bot_registers": 53,
+      "eot_registers": 22,
+      "eot_finish_ms": 560
+    },
+    "mode_1_five_0_monitor_1_roger_2": {
+      "bot_registers": 53,
+      "eot_registers": 28,
+      "eot_finish_ms": 550
+    },
+    "mode_1_five_1_monitor_0_roger_2": {
+      "bot_registers": 45,
+      "eot_registers": 28,
+      "eot_finish_ms": 550
+    },
+    "mode_1_five_1_monitor_1_roger_0": {
+      "bot_registers": 45,
+      "eot_registers": 7,
+      "eot_finish_ms": 350
+    },
+    "mode_2_five_0_monitor_0_roger_2": {
+      "bot_registers": 21,
+      "eot_registers": 58,
+      "eot_finish_ms": 1192
+    },
+    "mode_2_five_0_monitor_1_roger_0": {
+      "bot_registers": 21,
+      "eot_registers": 37,
+      "eot_finish_ms": 1054
+    },
+    "mode_2_five_1_monitor_0_roger_0": {
+      "bot_registers": 21,
+      "eot_registers": 25,
+      "eot_finish_ms": 800
+    },
+    "mode_2_five_1_monitor_1_roger_1": {
+      "bot_registers": 21,
+      "eot_registers": 40,
+      "eot_finish_ms": 1072
+    },
+    "mode_3_five_0_monitor_0_roger_0": {
+      "bot_registers": 53,
+      "eot_registers": 25,
+      "eot_finish_ms": 681
+    },
+    "mode_3_five_0_monitor_1_roger_1": {
+      "bot_registers": 53,
+      "eot_registers": 40,
+      "eot_finish_ms": 953
+    },
+    "mode_3_five_1_monitor_0_roger_1": {
+      "bot_registers": 45,
+      "eot_registers": 40,
+      "eot_finish_ms": 1010
+    },
+    "mode_3_five_1_monitor_1_roger_2": {
+      "bot_registers": 45,
+      "eot_registers": 46,
+      "eot_finish_ms": 1062
+    }
+  },
+  "interruption": {
+    "release_before_bot": "RX",
+    "release_during_bot": "RX",
+    "timeout_in_bot": "RX",
+    "pc13_during_eot": "RX",
+    "matrix_during_eot": "RX",
+    "timeout_in_eot": "RX"
+  }
+}

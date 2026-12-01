@@ -1,0 +1,149 @@
+{
+  "snapshot_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+  "saved_channels": 24,
+  "highest_saved_channel": 24,
+  "saved_ab_indices": [
+    22,
+    15
+  ],
+  "highest_scan_member": 16,
+  "keep": 256,
+  "bank_start": "0x4000",
+  "bank_end_exclusive": "0x10000",
+  "bank_size": 49152,
+  "bank_full_ff_in_snapshot": true,
+  "blank_after_font_sectors": {
+    "start": "0xa6000",
+    "end_exclusive": "0x1ff000",
+    "bytes": 1413120
+  },
+  "selection_replay": {
+    "saved_list_replayed": {
+      "members": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "priorities": [
+        22,
+        0
+      ]
+    },
+    "boundary_fixture": {
+      "members": [
+        255,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "priorities": [
+        255,
+        65535
+      ]
+    },
+    "wrapped_next_index": 0,
+    "wrapped_previous_index": 255
+  },
+  "write_replays": [
+    {
+      "route": "front_panel",
+      "modeled_nor_guard": false,
+      "vfo_records_saved": 14,
+      "last_permitted_record_saved": true,
+      "module_area_survived": false,
+      "denied_ranges": []
+    },
+    {
+      "route": "front_panel",
+      "modeled_nor_guard": true,
+      "vfo_records_saved": 14,
+      "last_permitted_record_saved": true,
+      "module_area_survived": true,
+      "denied_ranges": [
+        {
+          "start": "0x4000",
+          "bytes": 64
+        }
+      ]
+    },
+    {
+      "route": "cps",
+      "modeled_nor_guard": false,
+      "last_permitted_record_saved": true,
+      "module_area_survived": false,
+      "denied_ranges": []
+    },
+    {
+      "route": "cps",
+      "modeled_nor_guard": true,
+      "stock_cps_ack_received_for_blocked_requests": true,
+      "last_permitted_record_saved": true,
+      "module_area_survived": true,
+      "denied_ranges": [
+        {
+          "start": "0x3fc0",
+          "bytes": 128
+        },
+        {
+          "start": "0x4000",
+          "bytes": 64
+        }
+      ]
+    },
+    {
+      "route": "wireless_copy",
+      "modeled_nor_guard": false,
+      "last_permitted_record_saved": true,
+      "module_area_survived": false,
+      "denied_ranges": []
+    },
+    {
+      "route": "wireless_copy",
+      "modeled_nor_guard": true,
+      "last_permitted_record_saved": true,
+      "module_area_survived": true,
+      "denied_ranges": [
+        {
+          "start": "0x4000",
+          "bytes": 64
+        }
+      ]
+    }
+  ],
+  "reset_replays": [
+    {
+      "mode": 0,
+      "channels_tail_preserved": true,
+      "after_font_bank_preserved": true
+    },
+    {
+      "mode": 1,
+      "channels_tail_preserved": true,
+      "after_font_bank_preserved": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "fixture": "archive",
+    "mode": 0,
+    "compared_nor_bytes": 2093056,
+    "spi_commands": 37,
+    "sha256": "70133d119b3a116de307a86e567edc5d6bfe77c0c2b238041d6924d0a61a04d8"
+  },
+  {
+    "fixture": "archive",
+    "mode": 1,
+    "compared_nor_bytes": 2093056,
+    "spi_commands": 105,
+    "sha256": "7b3569ba00e8b7b41ae29e164642e8b058f27608f8900262321c71d393647c82"
+  },
+  {
+    "fixture": "varied",
+    "mode": 0,
+    "compared_nor_bytes": 2093056,
+    "spi_commands": 37,
+    "sha256": "9d66d5825a6cc2c8375011d36a3899e60c09d49c0c0653951b72b686c19e1d78"
+  },
+  {
+    "fixture": "varied",
+    "mode": 1,
+    "compared_nor_bytes": 2093056,
+    "spi_commands": 109,
+    "sha256": "4ee3f99df9df7a5b4c657eaee69637554865974932a9de8f87725d5bf07f3701"
+  }
+]

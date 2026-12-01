@@ -1,0 +1,7 @@
+全开
+wfm_firmware accepted K10PRO_V7_CPS.bin, version K10V7, 122224 application bytes match
+wfm_progress accepted K10PRO_V7_CPS.bin, version K10V7, 122224 application bytes match
+
+七项全关
+wfm_firmware accepted K10PRO_V7_CPS.bin, version K10V7, 65048 application bytes match
+wfm_progress accepted K10PRO_V7_CPS.bin, version K10V7, 65048 application bytes match

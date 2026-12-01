@@ -1,0 +1,17 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "channel_and_vfo_profiles": 53,
+  "exhaustive_normal_and_inverted_dcs_codes": 1024,
+  "carrier_audio_state_machine_sequences": 10,
+  "same_frequency_loss_ticks": 100,
+  "split_frequency_loss_ticks": 0,
+  "tail_suppression_sequences": 36,
+  "tail_mute_ticks": 40,
+  "dcs_status_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware_capture": false
+}

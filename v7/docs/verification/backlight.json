@@ -1,0 +1,283 @@
+{
+  "stock_raw_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "cases": [
+    {
+      "raw_rgb": [
+        13,
+        47,
+        89
+      ],
+      "stock_and_v7_pwm": [
+        325,
+        1175,
+        2225
+      ]
+    },
+    {
+      "raw_rgb": [
+        0,
+        100,
+        1
+      ],
+      "stock_and_v7_pwm": [
+        0,
+        2500,
+        25
+      ]
+    },
+    {
+      "raw_rgb": [
+        100,
+        0,
+        100
+      ],
+      "stock_and_v7_pwm": [
+        2500,
+        0,
+        2500
+      ]
+    },
+    {
+      "raw_rgb": [
+        101,
+        255,
+        52
+      ],
+      "stock_and_v7_pwm": [
+        1250,
+        1250,
+        1300
+      ]
+    },
+    {
+      "raw_rgb": [
+        255,
+        255,
+        255
+      ],
+      "stock_and_v7_pwm": [
+        1250,
+        1250,
+        1250
+      ]
+    }
+  ],
+  "v7_nor_read_failure_pwm": [
+    625,
+    625,
+    625
+  ],
+  "business_pwm_comparisons": 108,
+  "radio_panel_activity": [
+    "carrier_open_close",
+    "voice_ptt_and_tail",
+    "programming_cable",
+    "local_alarm",
+    "radio_alarm"
+  ],
+  "scheduler": {
+    "clock_hz": 48000000,
+    "systick_reload": 479999,
+    "ticks_per_service": 50
+  },
+  "live_reload_pwm": [
+    [
+      2025,
+      1000,
+      300
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      350,
+      1625,
+      2175
+    ],
+    [
+      300,
+      75,
+      200
+    ]
+  ],
+  "mode_pwm_transitions_ms": {
+    "0": [
+      [
+        0,
+        false
+      ]
+    ],
+    "1": [
+      [
+        0,
+        true
+      ],
+      [
+        1500,
+        false
+      ]
+    ],
+    "2": [
+      [
+        0,
+        true
+      ],
+      [
+        2500,
+        false
+      ]
+    ],
+    "3": [
+      [
+        0,
+        true
+      ],
+      [
+        3500,
+        false
+      ]
+    ],
+    "4": [
+      [
+        0,
+        true
+      ],
+      [
+        4500,
+        false
+      ]
+    ],
+    "5": [
+      [
+        0,
+        true
+      ],
+      [
+        5500,
+        false
+      ]
+    ],
+    "6": [
+      [
+        0,
+        true
+      ],
+      [
+        10500,
+        false
+      ]
+    ],
+    "7": [
+      [
+        0,
+        true
+      ],
+      [
+        15500,
+        false
+      ]
+    ],
+    "8": [
+      [
+        0,
+        true
+      ],
+      [
+        20500,
+        false
+      ]
+    ],
+    "9": [
+      [
+        0,
+        true
+      ],
+      [
+        25500,
+        false
+      ]
+    ],
+    "10": [
+      [
+        0,
+        true
+      ],
+      [
+        30500,
+        false
+      ]
+    ],
+    "11": [
+      [
+        0,
+        true
+      ]
+    ],
+    "12": [
+      [
+        0,
+        true
+      ],
+      [
+        5500,
+        false
+      ]
+    ],
+    "255": [
+      [
+        0,
+        true
+      ],
+      [
+        5500,
+        false
+      ]
+    ]
+  },
+  "key_release_ptt_and_stalled_loop": [
+    [
+      0,
+      true
+    ],
+    [
+      2000,
+      false
+    ],
+    [
+      2780,
+      true
+    ],
+    [
+      4000,
+      false
+    ],
+    [
+      4520,
+      true
+    ],
+    [
+      8000,
+      false
+    ]
+  ],
+  "millisecond_wrap": [
+    [
+      0,
+      true
+    ],
+    [
+      4294967000,
+      false
+    ],
+    [
+      4294967270,
+      true
+    ],
+    [
+      4294968500,
+      false
+    ]
+  ]
+}

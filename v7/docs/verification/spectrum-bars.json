@@ -1,0 +1,89 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "column_height_cases": 256,
+  "calibrated_bk_frames": [
+    {
+      "reference_dbm": -120,
+      "plot_bytes_compared": 589,
+      "full_frame_equal": true,
+      "frame_sha256": "b0c0ff25a57d2254e86f2abcc77bb8af0ac49ca4823691ec54e7de6c67daac36"
+    },
+    {
+      "reference_dbm": -111,
+      "plot_bytes_compared": 589,
+      "full_frame_equal": true,
+      "frame_sha256": "e0df7251ba1ae308723507386a73425ddf141d28008f85272eef0d6c078e285f"
+    },
+    {
+      "reference_dbm": -160,
+      "plot_bytes_compared": 589,
+      "full_frame_equal": true,
+      "frame_sha256": "426610f00c56044e81a43ae012ade6d3bc354c7171367792a6b6c7976a8b2d5f"
+    },
+    {
+      "reference_dbm": 60,
+      "plot_bytes_compared": 589,
+      "full_frame_equal": true,
+      "frame_sha256": "5c3ab9b9a6c169c5728f2be922bf72198f2f2814078a6b76a5195b4112faf3bd"
+    }
+  ],
+  "edge_and_tie_frames": [
+    {
+      "profile": "tied_edges",
+      "peak_bin": 0,
+      "full_frame_equal": true
+    },
+    {
+      "profile": "right_edge",
+      "peak_bin": 127,
+      "full_frame_equal": true
+    },
+    {
+      "profile": "flat",
+      "peak_bin": 0,
+      "full_frame_equal": true
+    },
+    {
+      "profile": "quantized_tie",
+      "peak_bin": 5,
+      "full_frame_equal": true
+    },
+    {
+      "profile": "v6_font_resource",
+      "peak_bin": 55,
+      "full_frame_equal": true
+    }
+  ],
+  "redraw_requests_at_sample": [
+    1,
+    6,
+    11,
+    16,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    116,
+    121,
+    126,
+    128
+  ],
+  "toggle_preserves_samples": true,
+  "view_and_reference_rf_transactions": 0,
+  "physical_radio": false
+}

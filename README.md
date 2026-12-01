@@ -2,6 +2,14 @@
 
 [![Build experimental firmware](https://github.com/guanzi008/uv-k10pro-firmware/actions/workflows/ci.yml/badge.svg)](https://github.com/guanzi008/uv-k10pro-firmware/actions/workflows/ci.yml)
 
+## 独立应用 v7
+
+[`v7/`](v7/README.md) 收录以原厂中文 8.01.49 为参考重构的独立应用。包括 999 个信道及 A/B 守候、普通 FM 与 CW 发射和信令、BK4829 频谱、Si4732/BK1080 双板型广播、GNSS 多普勒、CW/FT8 解码、APRS 和普通 USB 写频。
+
+两种板型共 192 种功能组合通过离线验证。Si4732 全开应用 122,224 B，BK1080 全开应用 117,696 B。驻留 BL 接收升级、冷启动及真实射频与音频仍待实机验证。[v7 构建说明](v7/README.md) · [构建和回放证据](v7/docs/verification/current-build.json) · [逆向研究索引](docs/v7-research/README.md)
+
+## 根目录诊断固件 0.2.0-exp
+
 基于泉盛 **UV-K10 Pro 官方英文固件 8.02.16 的静态分析、原指令仿真和官方应用配置交叉核对**，独立实现的第三方固件与研究工程。当前固件版本 `0.2.0-exp` 面向开发者进行硬件初始化与诊断，目标平台为 PY32F071 Cortex-M0+，采用 128 KiB Flash / 16 KiB SRAM 地址布局。设备所有者已确认 MCU 系列及外置 25Q32 密度等级：**32 Mbit = 4 MiB = 4,194,304 字节**；完整器件后缀和板号仍未记录。
 
 **当前没有实机启动、屏幕显示或收发验证记录，不能当作日常对讲固件使用。** 本仓库已经实现可构建的启动程序、硬件驱动、显示/按键诊断应用及固件文件工具；可导航的完整菜单、对讲接收与发射、GPS/APRS、USB 通信和恢复刷写流程仍待开发。软件通过编译和主机测试，不等于设备已验证。
@@ -67,6 +75,8 @@ Android 包确实包含多个型号分支：本项目仅采用 **K8 的 999×64 
 官方 PC CPS 0.56 的实际程序也已从安装包静态提取并分析 .NET 元数据/IL。它进一步确认了 64 B 信道结构，并纠正了写请求的内层长度含义：CPS 使用固定 12 B 头长度及 128 B 数据槽，count 可以小于数据槽长度。独立分析工具为 [analyze_cps.py](tools/analyze_cps.py)，报告见 [CPS 交叉证据](docs/evidence/cps-protocol-crosscheck.json)。
 
 ## 构建
+
+以下为根目录诊断固件的构建命令。构建 v7 使用 [`make -C v7`](v7/README.md#源码与构建) 的独立入口。
 
 需要 GNU Make、Python 3.10+、Arm GNU `arm-none-eabi` 工具链，以及用于驱动模拟测试的主机 C 编译器。普通文件与协议工具仅使用 Python 标准库；原指令仿真另需 [requirements-re.txt](requirements-re.txt) 中的可选依赖。本地验证采用 Arm GNU Toolchain **14.3.Rel1 / GCC 14.3.1**；CI 使用 Ubuntu 提供的 GCC ARM Embedded。
 
@@ -160,7 +170,7 @@ python3 tools/inspect_vendor_schema.py /path/to/official.apk
 
 例中的 session 是人工示例值。工具没有自动会话、在线下载、刷入或发射功能。修改频段时还需核对独立属性与设备的动态频段配置，不能只替换频率数字。
 
-## 接下来需要补齐的设备能力
+## 诊断固件的后续验收与历史路线
 
 1. 在已确认 MCU 系列与 25Q32 容量的基础上，补完整丝印后缀、板号、SWD、供电/复位、晶振与 bootloader 交接状态，取得可恢复的实机启动记录。
 2. 核验已恢复的 LCD 总线、初始化、RGB 和矩阵；补排线针序、控制器唯一型号、实际像素方向和键帽位置，再实现可导航菜单。

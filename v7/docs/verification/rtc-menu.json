@@ -1,0 +1,8 @@
+{
+  "timezones": 5,
+  "stock_calendar_read_cases": 185,
+  "stock_counter_write_sequences": 177,
+  "invalid_date_time_or_busy_cases": 10,
+  "already_unlocked_backup_preserved": true,
+  "stalled_commit_returns_and_relocks": true
+}

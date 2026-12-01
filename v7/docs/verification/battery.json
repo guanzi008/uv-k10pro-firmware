@@ -1,0 +1,49 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "models": [
+    {
+      "ticks_compared": 101,
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "thresholds": [
+        1100,
+        1400,
+        1600,
+        1950,
+        2285,
+        2600
+      ],
+      "sample_voltage": "7.59V"
+    },
+    {
+      "ticks_compared": 101,
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "thresholds": [
+        1500,
+        2129,
+        2293,
+        2458,
+        2628,
+        2800
+      ],
+      "sample_voltage": "7.59V"
+    }
+  ],
+  "adc_timeout_recovery": true,
+  "physical_voltage_measured": false
+}

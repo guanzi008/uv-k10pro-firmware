@@ -1,0 +1,144 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "synthetic": [
+    {
+      "target": 1,
+      "saved_hz": 435550000,
+      "stock_programs": [
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          69632,
+          64,
+          0
+        ],
+        [
+          69632,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    },
+    {
+      "target": 513,
+      "saved_hz": 435550000,
+      "stock_programs": [
+        [
+          32768,
+          64,
+          0
+        ],
+        [
+          70144,
+          64,
+          0
+        ],
+        [
+          70144,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    },
+    {
+      "target": 999,
+      "saved_hz": 435550000,
+      "stock_programs": [
+        [
+          63872,
+          64,
+          0
+        ],
+        [
+          70592,
+          64,
+          0
+        ],
+        [
+          70592,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    }
+  ],
+  "factory_backup": [
+    {
+      "target": 1,
+      "saved_hz": 438900000,
+      "stock_programs": [
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          69632,
+          64,
+          0
+        ],
+        [
+          69632,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    },
+    {
+      "target": 513,
+      "saved_hz": 438900000,
+      "stock_programs": [
+        [
+          32768,
+          64,
+          0
+        ],
+        [
+          70144,
+          64,
+          0
+        ],
+        [
+          70144,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    },
+    {
+      "target": 999,
+      "saved_hz": 438900000,
+      "stock_programs": [
+        [
+          63872,
+          64,
+          0
+        ],
+        [
+          70592,
+          64,
+          0
+        ],
+        [
+          70592,
+          64,
+          0
+        ]
+      ],
+      "record_bytes_kept_after_delete": 64
+    }
+  ],
+  "fault_injection": {
+    "paired_power_cut_cases": 165,
+    "existing_rx_fields_only": true,
+    "foreign_extension_regions": 3
+  }
+}

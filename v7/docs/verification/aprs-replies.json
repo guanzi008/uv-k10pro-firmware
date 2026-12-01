@@ -1,0 +1,92 @@
+{
+  "normal": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "inbox": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "delayed": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "delay_inbox": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "ack_only": {
+    "factory_frames": 1,
+    "v7_frames": 1,
+    "inbox_writes": 1
+  },
+  "leading_zero": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "five_digits": {
+    "factory_frames": 2,
+    "v7_frames": 2,
+    "inbox_writes": 1
+  },
+  "already_auto": {
+    "factory_frames": 1,
+    "v7_frames": 1,
+    "inbox_writes": 1
+  },
+  "no_id": {
+    "factory_frames": 0,
+    "v7_frames": 0,
+    "inbox_writes": 1
+  },
+  "ack_frame": {
+    "factory_frames": 0,
+    "v7_frames": 0,
+    "inbox_writes": 0
+  },
+  "foreign_call": {
+    "factory_frames": 0,
+    "v7_frames": 0,
+    "inbox_writes": 0
+  },
+  "filtered": {
+    "factory_frames": 0,
+    "v7_frames": 0,
+    "inbox_writes": 0
+  },
+  "malformed_id": {
+    "factory_frames": 2,
+    "v7_frames": 0,
+    "inbox_writes": 1
+  },
+  "store_failed": {
+    "factory_frames": 2,
+    "v7_frames": 0,
+    "inbox_writes": 0
+  },
+  "cable": {
+    "factory_frames": 2,
+    "v7_frames": 0,
+    "inbox_writes": 1
+  },
+  "changed_channel": {
+    "factory_frames": 2,
+    "v7_frames": 0,
+    "inbox_writes": 1
+  },
+  "stale": {
+    "factory_frames": 2,
+    "v7_frames": 0,
+    "inbox_writes": 1
+  },
+  "cancel_after_ack": {
+    "factory_frames": 2,
+    "v7_frames": 1,
+    "inbox_writes": 1
+  }
+}

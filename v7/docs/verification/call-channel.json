@@ -1,0 +1,36 @@
+{
+  "recall_round_trips": [
+    {
+      "side": "A",
+      "start": 16,
+      "returned_hz": 146525000
+    },
+    {
+      "side": "A",
+      "start": "VFO",
+      "returned_hz": 435025000
+    },
+    {
+      "side": "A",
+      "start": "WX-01",
+      "returned_hz": 162550000
+    },
+    {
+      "side": "B",
+      "start": 16,
+      "returned_hz": 146525000
+    },
+    {
+      "side": "B",
+      "start": "VFO",
+      "returned_hz": 435025000
+    },
+    {
+      "side": "B",
+      "start": "WX-01",
+      "returned_hz": 162550000
+    }
+  ],
+  "empty_slot_preserves_channel": true,
+  "physical_transmission": false
+}

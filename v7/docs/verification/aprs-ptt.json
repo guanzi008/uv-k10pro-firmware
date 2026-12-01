@@ -1,0 +1,150 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "physical_transmission": false,
+  "keypad": {
+    "boot_held_ticks": 8,
+    "bounce_ticks": 3,
+    "first_beacon_at_ms": 250,
+    "release_abort_ms": 290
+  },
+  "ptt_id": {
+    "start": "beacon, DTMF 12, voice, tail",
+    "end": {
+      "order": "voice, DTMF 21, tail, beacon",
+      "released_to_packet_ms": 550
+    }
+  },
+  "ptt_sequences": {
+    "0-preset0-roger0": {
+      "original_order": [
+        "voice",
+        "tail",
+        "RX"
+      ],
+      "voice_tail_ms": 350,
+      "entry_stack_bytes": 376
+    },
+    "1-preset0-roger0": {
+      "original_order": [
+        "BOT",
+        "voice",
+        "tail",
+        "RX"
+      ],
+      "voice_tail_ms": 350,
+      "frame_sha256": "1a20b061514d91e91b4abb53deebb2a7c08cb656b2c3085a26e511514e873115",
+      "bytes": 65,
+      "tim16_bits": 658,
+      "stock_hz": 435550000,
+      "v7_hz": 435550000,
+      "entry_stack_bytes": 556
+    },
+    "1-preset5-roger0": {
+      "original_order": [
+        "BOT",
+        "voice",
+        "tail",
+        "RX"
+      ],
+      "voice_tail_ms": 350,
+      "frame_sha256": "1a20b061514d91e91b4abb53deebb2a7c08cb656b2c3085a26e511514e873115",
+      "bytes": 65,
+      "tim16_bits": 658,
+      "stock_hz": 431500000,
+      "v7_hz": 431400000,
+      "entry_stack_bytes": 556
+    },
+    "2-preset0-roger0": {
+      "original_order": [
+        "voice",
+        "tail",
+        "RX",
+        "EOT"
+      ],
+      "voice_tail_ms": 350,
+      "frame_sha256": "1a20b061514d91e91b4abb53deebb2a7c08cb656b2c3085a26e511514e873115",
+      "bytes": 65,
+      "tim16_bits": 658,
+      "stock_hz": 435550000,
+      "v7_hz": 435550000,
+      "entry_stack_bytes": 524
+    },
+    "2-preset5-roger1": {
+      "original_order": [
+        "voice",
+        "tail",
+        "RX",
+        "EOT"
+      ],
+      "voice_tail_ms": 560,
+      "frame_sha256": "1a20b061514d91e91b4abb53deebb2a7c08cb656b2c3085a26e511514e873115",
+      "bytes": 65,
+      "tim16_bits": 658,
+      "stock_hz": 431500000,
+      "v7_hz": 431400000,
+      "entry_stack_bytes": 524
+    },
+    "2-preset1-roger2": {
+      "original_order": [
+        "voice",
+        "tail",
+        "RX",
+        "EOT"
+      ],
+      "voice_tail_ms": 550,
+      "frame_sha256": "1a20b061514d91e91b4abb53deebb2a7c08cb656b2c3085a26e511514e873115",
+      "bytes": 65,
+      "tim16_bits": 658,
+      "stock_hz": 431100000,
+      "v7_hz": 431000000,
+      "entry_stack_bytes": 524
+    },
+    "255-preset0-roger0": {
+      "original_order": [
+        "voice",
+        "tail",
+        "RX"
+      ],
+      "voice_tail_ms": 350,
+      "entry_stack_bytes": 376
+    }
+  },
+  "preflight": {
+    "boot_cable": "RX",
+    "cps": "RX",
+    "menu": "RX",
+    "no_debounce": "RX",
+    "voice_lock": "TX BAND BLOCKED",
+    "busy": "BUSY LOCK",
+    "bad_calibration": "PA CAL MISSING",
+    "low": "BATTERY LOW",
+    "high": "BATTERY HIGH",
+    "invalid_slot": "APRS PRESET INVALID",
+    "empty_slot": "APRS PRESET INVALID",
+    "outside_band": "TX BAND BLOCKED",
+    "early_pin": "TX NOT STARTED",
+    "invalid_voice_id": "TX ID UNAVAILABLE",
+    "guard_1": "1st and 3rd frame only",
+    "no_position_1": "voice only",
+    "guard_2": "1st and 3rd frame only",
+    "no_position_2": "voice only"
+  },
+  "cancellations": {
+    "bot_release": "RX",
+    "bot_exit": "RX",
+    "bot_timer": "RX",
+    "bot_resume_pin": "TX NOT STARTED",
+    "bot_resume_low": "BATTERY LOW",
+    "voice_tot_after_bot": "TX TIMEOUT",
+    "eot_tail_press": "RX",
+    "eot_tail_key": "RX",
+    "eot_tail_overrun": "RX",
+    "eot_tail_low": "BATTERY LOW",
+    "eot_tail_busy": "BUSY LOCK",
+    "eot_bad_preset": "TX BAND BLOCKED",
+    "eot_tot": "RX",
+    "eot_timer": "RX",
+    "eot_rekey": "RX",
+    "eot_released_with_pending_bot_id": "RX"
+  }
+}

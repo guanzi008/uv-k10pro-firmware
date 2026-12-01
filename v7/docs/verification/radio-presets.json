@@ -1,0 +1,92 @@
+[
+  {
+    "band": "LW",
+    "bounds_in_10Hz": [
+      15000,
+      51999
+    ],
+    "factory_tuning": [
+      {
+        "slot": 32,
+        "khz": 519,
+        "mode": 1,
+        "bfo": 0
+      },
+      {
+        "slot": 1,
+        "khz": 150,
+        "mode": 2,
+        "bfo": -310
+      },
+      {
+        "slot": 8,
+        "khz": 334,
+        "mode": 3,
+        "bfo": 1230
+      }
+    ],
+    "last_slot_saved": 32,
+    "sector_preserved": true,
+    "stock_reboot_khz": 180
+  },
+  {
+    "band": "MW",
+    "bounds_in_10Hz": [
+      52000,
+      179990
+    ],
+    "factory_tuning": [
+      {
+        "slot": 32,
+        "khz": 1799,
+        "mode": 1,
+        "bfo": 0
+      },
+      {
+        "slot": 1,
+        "khz": 520,
+        "mode": 2,
+        "bfo": -310
+      },
+      {
+        "slot": 8,
+        "khz": 1159,
+        "mode": 3,
+        "bfo": 1230
+      }
+    ],
+    "last_slot_saved": 32,
+    "sector_preserved": true,
+    "stock_reboot_khz": 550
+  },
+  {
+    "band": "SW",
+    "bounds_in_10Hz": [
+      180000,
+      3000000
+    ],
+    "factory_tuning": [
+      {
+        "slot": 128,
+        "khz": 30000,
+        "mode": 1,
+        "bfo": 0
+      },
+      {
+        "slot": 1,
+        "khz": 1800,
+        "mode": 2,
+        "bfo": -310
+      },
+      {
+        "slot": 8,
+        "khz": 15900,
+        "mode": 3,
+        "bfo": 1230
+      }
+    ],
+    "last_slot_saved": 128,
+    "sector_preserved": true,
+    "stock_reboot_khz": 1830
+  }
+]

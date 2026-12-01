@@ -1,0 +1,337 @@
+{
+  "clock_hz": 48000000,
+  "keypad_period_ms": 10,
+  "dma_block_ms": 12,
+  "orbit_repetitions": 3,
+  "tle_sha256": "94647cf812236c2e616865dfecd1d0472a760b2995c13b32e23758cbedba450d",
+  "pcm_sha256": "ee04fe5df51a58656aff7aafa92ed82e1ae615928b24157d3cd0f3fc2adaf051",
+  "pcm_samples": 113280,
+  "builds": [
+    {
+      "elf_sha256": "4b6b40cee42aa5a1680a0c73be3c28e7d1603d8f95f85b2d9a4445652c53c07a",
+      "orbit": null,
+      "radio": [
+        {
+          "utc_s": 1151178403,
+          "age_days": -1.000011343702122,
+          "elevation_deg": 35.8129862478265,
+          "rf_hz": 435000000,
+          "polls": [
+            [
+              259523,
+              392771
+            ],
+            [
+              104381,
+              157729
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "9335001b453d71409c41f1ee0fe84140e8cd357b8e4b8340212f8156918d0ac02a460de50b00f0bf90a5ed19d0120000"
+        },
+        {
+          "utc_s": 1151178404,
+          "age_days": -0.9999997696280479,
+          "elevation_deg": 36.0714160039262,
+          "rf_hz": 435004720,
+          "polls": [
+            [
+              259409,
+              392613
+            ],
+            [
+              109020,
+              166384
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "f7d43de81832714014a3dc2824094240574172a14531834027fef47574030ac085eb5184ffffefbf2ea5ed196e120000"
+        },
+        {
+          "utc_s": 1151264804,
+          "age_days": 2.3037195205688478e-07,
+          "elevation_deg": 26.012870795297363,
+          "rf_hz": 435004360,
+          "polls": [
+            [
+              257439,
+              389596
+            ],
+            [
+              94170,
+              144745
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "bc90790d3de170402de01c804b033a404e88fd7674818a40632ca009e90308c0ec51b81e85eb8e3ec4a3ed1904110000"
+        },
+        {
+          "utc_s": 1151264805,
+          "age_days": 1.1804446026130959e-05,
+          "elevation_deg": 26.139438760079948,
+          "rf_hz": 435004280,
+          "polls": [
+            [
+              257464,
+              389553
+            ],
+            [
+              94151,
+              144796
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "67af89e117e9704092563242b2233a40ab7f2bd9a3698a40cb3484dda79d07c0713249b576c1e83e7ba3ed19bb100000"
+        },
+        {
+          "utc_s": 1152474403,
+          "age_days": 13.999988656297878,
+          "elevation_deg": 35.720892421289996,
+          "rf_hz": 435003320,
+          "polls": [
+            [
+              258872,
+              391783
+            ],
+            [
+              109258,
+              166789
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "08f3858728297140f9afee3346dc41400391784c59478540e0657b2a344702c03b575e83feff2b40b39fed19f30c0000"
+        },
+        {
+          "utc_s": 1152474404,
+          "age_days": 14.000000230371953,
+          "elevation_deg": 35.88091137614042,
+          "rf_hz": 435000000,
+          "polls": [
+            [
+              259363,
+              392440
+            ],
+            [
+              108745,
+              166055
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "e81a554371347140469937b4c1f0414038c6819357358540679b681121bc01c048e1ba0700002c40519fed19910c0000"
+        }
+      ],
+      "load_tle": [
+        265035,
+        397942
+      ],
+      "ft8": {
+        "capture_blocks": 1179,
+        "min_capture_instructions": 110161,
+        "max_capture_instructions": 227595,
+        "max_capture_cycles_min": 255517,
+        "capture_instructions": 254342498,
+        "capture_trace_sha256": "d021c11dc95066fcc13028e16f37ca5c699b73dac11b31e8fb83b0a409dd82f1",
+        "final_block": [
+          7130225,
+          9524791
+        ],
+        "decoder_timer_adc_dma": [
+          0,
+          0,
+          0
+        ],
+        "messages": [
+          [
+            9875,
+            1440,
+            27,
+            "GJ0KYZ RK9AX MO05"
+          ]
+        ],
+        "next_slot_started": true
+      },
+      "capture_blocks_matching_baseline": 1179
+    },
+    {
+      "elf_sha256": "bff0ca3799435bbf657bd046d65f8b5d1827ef4a7a32a1f908030a703bf0ef81",
+      "orbit": null,
+      "radio": [
+        {
+          "utc_s": 1151178403,
+          "age_days": -1.000011343702122,
+          "elevation_deg": 35.8129862478265,
+          "rf_hz": 435000000,
+          "polls": [
+            [
+              259523,
+              392771
+            ],
+            [
+              104381,
+              157729
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "9335001b453d71409c41f1ee0fe84140e8cd357b8e4b8340212f8156918d0ac02a460de50b00f0bf90a5ed19d0120000"
+        },
+        {
+          "utc_s": 1151178404,
+          "age_days": -0.9999997696280479,
+          "elevation_deg": 36.0714160039262,
+          "rf_hz": 435004720,
+          "polls": [
+            [
+              259409,
+              392613
+            ],
+            [
+              109020,
+              166384
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "f7d43de81832714014a3dc2824094240574172a14531834027fef47574030ac085eb5184ffffefbf2ea5ed196e120000"
+        },
+        {
+          "utc_s": 1151264804,
+          "age_days": 2.3037195205688478e-07,
+          "elevation_deg": 26.012870795297363,
+          "rf_hz": 435004360,
+          "polls": [
+            [
+              257439,
+              389596
+            ],
+            [
+              94170,
+              144745
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "bc90790d3de170402de01c804b033a404e88fd7674818a40632ca009e90308c0ec51b81e85eb8e3ec4a3ed1904110000"
+        },
+        {
+          "utc_s": 1151264805,
+          "age_days": 1.1804446026130959e-05,
+          "elevation_deg": 26.139438760079948,
+          "rf_hz": 435004280,
+          "polls": [
+            [
+              257464,
+              389553
+            ],
+            [
+              94151,
+              144796
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "67af89e117e9704092563242b2233a40ab7f2bd9a3698a40cb3484dda79d07c0713249b576c1e83e7ba3ed19bb100000"
+        },
+        {
+          "utc_s": 1152474403,
+          "age_days": 13.999988656297878,
+          "elevation_deg": 35.720892421289996,
+          "rf_hz": 435003320,
+          "polls": [
+            [
+              258872,
+              391783
+            ],
+            [
+              109258,
+              166789
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "08f3858728297140f9afee3346dc41400391784c59478540e0657b2a344702c03b575e83feff2b40b39fed19f30c0000"
+        },
+        {
+          "utc_s": 1152474404,
+          "age_days": 14.000000230371953,
+          "elevation_deg": 35.88091137614042,
+          "rf_hz": 435000000,
+          "polls": [
+            [
+              259363,
+              392440
+            ],
+            [
+              108745,
+              166055
+            ],
+            [
+              59,
+              103
+            ]
+          ],
+          "bytes_hex": "e81a554371347140469937b4c1f0414038c6819357358540679b681121bc01c048e1ba0700002c40519fed19910c0000"
+        }
+      ],
+      "load_tle": [
+        265035,
+        397942
+      ],
+      "ft8": {
+        "capture_blocks": 1179,
+        "min_capture_instructions": 110161,
+        "max_capture_instructions": 227595,
+        "max_capture_cycles_min": 255517,
+        "capture_instructions": 254342498,
+        "capture_trace_sha256": "d021c11dc95066fcc13028e16f37ca5c699b73dac11b31e8fb83b0a409dd82f1",
+        "final_block": [
+          7130225,
+          9524791
+        ],
+        "decoder_timer_adc_dma": [
+          0,
+          0,
+          0
+        ],
+        "messages": [
+          [
+            9875,
+            1440,
+            27,
+            "GJ0KYZ RK9AX MO05"
+          ]
+        ],
+        "next_slot_started": true
+      },
+      "capture_blocks_matching_baseline": 1179
+    }
+  ]
+}

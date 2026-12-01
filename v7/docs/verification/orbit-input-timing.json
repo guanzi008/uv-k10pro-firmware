@@ -1,0 +1,880 @@
+[
+  {
+    "elf_sha256": "b8673183e54c99a5b06facd19462aae334267539df296a16de7a3b793c39e6d7",
+    "cases": [
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            13.512,
+            false
+          ],
+          [
+            23.011,
+            false
+          ],
+          [
+            33.011,
+            false
+          ],
+          [
+            43.011,
+            false
+          ],
+          [
+            53.011,
+            false
+          ],
+          [
+            63.011,
+            false
+          ],
+          [
+            73.011,
+            false
+          ],
+          [
+            83.011,
+            false
+          ],
+          [
+            93.011,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 12,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            13.5,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1368,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          13
+        ],
+        "keypad_pc13": [
+          [
+            13.512,
+            false
+          ],
+          [
+            23.011,
+            false
+          ],
+          [
+            33.011,
+            false
+          ],
+          [
+            43.011,
+            false
+          ],
+          [
+            53.011,
+            false
+          ],
+          [
+            63.011,
+            false
+          ],
+          [
+            73.011,
+            false
+          ],
+          [
+            83.011,
+            false
+          ],
+          [
+            93.011,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 12,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            13.5,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1368,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          13,
+          15
+        ],
+        "keypad_pc13": [
+          [
+            13.512,
+            true
+          ],
+          [
+            23.011,
+            false
+          ],
+          [
+            33.011,
+            false
+          ],
+          [
+            43.011,
+            false
+          ],
+          [
+            53.011,
+            false
+          ],
+          [
+            63.011,
+            false
+          ],
+          [
+            73.011,
+            false
+          ],
+          [
+            83.011,
+            false
+          ],
+          [
+            93.011,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 12,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            13.5,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1368,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          65
+        ],
+        "keypad_pc13": [
+          [
+            13.512,
+            true
+          ],
+          [
+            23.011,
+            true
+          ],
+          [
+            33.011,
+            true
+          ],
+          [
+            43.011,
+            true
+          ],
+          [
+            53.011,
+            true
+          ],
+          [
+            63.011,
+            true
+          ],
+          [
+            73.011,
+            false
+          ],
+          [
+            83.011,
+            false
+          ],
+          [
+            93.011,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 12,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            13.5,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1368,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 115200,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            13.685,
+            false
+          ],
+          [
+            23.011,
+            false
+          ],
+          [
+            33.011,
+            false
+          ],
+          [
+            43.011,
+            false
+          ],
+          [
+            53.011,
+            false
+          ],
+          [
+            63.011,
+            false
+          ],
+          [
+            73.011,
+            false
+          ]
+        ],
+        "uart_bytes": 183,
+        "uart_ring_peak": 127,
+        "uart_dropped": 19,
+        "first_tune": [
+          [
+            13.5,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264806.067,
+        "stack_bytes": 1368,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      }
+    ],
+    "lifecycle": null
+  },
+  {
+    "elf_sha256": "0c821c041b6ba396f3c71870c9aa089fffcbf1daf6d49a5aa5d0556c70c573bf",
+    "cases": [
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          13
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            true
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1360,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          13,
+          15
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          65
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            true
+          ],
+          [
+            21.012,
+            true
+          ],
+          [
+            31.012,
+            true
+          ],
+          [
+            41.012,
+            true
+          ],
+          [
+            51.012,
+            true
+          ],
+          [
+            61.012,
+            true
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1360,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 115200,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            11.776,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ]
+        ],
+        "uart_bytes": 183,
+        "uart_ring_peak": 81,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.677,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264807.064,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      }
+    ],
+    "lifecycle": [
+      "lost_fix_mid_update",
+      "expiry_mid_update",
+      "bad_tle_preserves_pending",
+      "new_tle_abandons_pending",
+      "change_page_and_return",
+      "millisecond_wrap"
+    ]
+  },
+  {
+    "elf_sha256": "4ca86901e662ee5d2327eaf0d4f737115c69b46f5a76f54161cb2963fbc4c210",
+    "cases": [
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          13
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            true
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1360,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          13,
+          15
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264805.037,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 9600,
+        "pulse_ms": [
+          10,
+          65
+        ],
+        "keypad_pc13": [
+          [
+            11.012,
+            true
+          ],
+          [
+            21.012,
+            true
+          ],
+          [
+            31.012,
+            true
+          ],
+          [
+            41.012,
+            true
+          ],
+          [
+            51.012,
+            true
+          ],
+          [
+            61.012,
+            true
+          ],
+          [
+            71.012,
+            false
+          ],
+          [
+            81.012,
+            false
+          ],
+          [
+            91.012,
+            false
+          ]
+        ],
+        "uart_bytes": 61,
+        "uart_ring_peak": 6,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.0,
+            435004360
+          ]
+        ],
+        "latest_utc": null,
+        "stack_bytes": 1360,
+        "rx_mode": 0,
+        "pa_ever_on": false
+      },
+      {
+        "baud": 115200,
+        "pulse_ms": [
+          0,
+          0
+        ],
+        "keypad_pc13": [
+          [
+            11.776,
+            false
+          ],
+          [
+            21.012,
+            false
+          ],
+          [
+            31.012,
+            false
+          ],
+          [
+            41.012,
+            false
+          ],
+          [
+            51.012,
+            false
+          ],
+          [
+            61.012,
+            false
+          ],
+          [
+            71.012,
+            false
+          ]
+        ],
+        "uart_bytes": 183,
+        "uart_ring_peak": 81,
+        "uart_dropped": 0,
+        "first_tune": [
+          [
+            11.677,
+            435004360
+          ]
+        ],
+        "latest_utc": 1151264807.064,
+        "stack_bytes": 1360,
+        "rx_mode": 2,
+        "pa_ever_on": false
+      }
+    ],
+    "lifecycle": [
+      "lost_fix_mid_update",
+      "expiry_mid_update",
+      "bad_tle_preserves_pending",
+      "new_tle_abandons_pending",
+      "change_page_and_return",
+      "millisecond_wrap"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "mapping_and_edge_comparisons": 192,
+  "clock_counter_and_zone_cases": 56,
+  "bluetooth_transitions": 3,
+  "vox_calibration_and_irq_sequences": 12,
+  "power_change_cycles": 90,
+  "background_gnss_uart": false,
+  "cold_rtc_start": true,
+  "hardware_capture": false
+}

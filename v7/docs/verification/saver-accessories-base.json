@@ -1,0 +1,137 @@
+{
+  "physical_hardware": false,
+  "samples": "Reset_Handler, main, matrix GPIO, PC13, BK, PA6, UART/DMA",
+  "state_columns": [
+    "ms",
+    "BK_sleep",
+    "menu",
+    "ADC_DMA",
+    "PA6_speaker"
+  ],
+  "states": [
+    [
+      0,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      10000,
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      10100,
+      false,
+      true,
+      false,
+      false
+    ],
+    [
+      10250,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      20350,
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      20750,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      20840,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      21160,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      31160,
+      true,
+      false,
+      false,
+      false
+    ]
+  ],
+  "stock_matrix_dispatch": [
+    [
+      10100,
+      17,
+      1,
+      0
+    ],
+    [
+      10200,
+      17,
+      0,
+      0
+    ],
+    [
+      10250,
+      18,
+      1,
+      0
+    ],
+    [
+      10350,
+      18,
+      0,
+      0
+    ]
+  ],
+  "qualified_call": [
+    21000,
+    "CALL ALICE"
+  ],
+  "module_update_while_sleeping": [
+    true,
+    false,
+    "SAVER-BT-1.9"
+  ],
+  "module_update_during_call": "CALL-BT-2.0",
+  "uart_rx_dma_buffer": "0x200005d0",
+  "audio_dma_buffer": "0x0",
+  "boot_again": [
+    true,
+    false,
+    ""
+  ],
+  "nor_program_or_erase": [],
+  "pc13_held_across_boot": [
+    [
+      0,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      20060,
+      true,
+      false,
+      false,
+      false
+    ]
+  ],
+  "radio_pa_enabled": false
+}

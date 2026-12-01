@@ -1,0 +1,26 @@
+{
+  "images": {
+    "stock": {
+      "bytes": 120812,
+      "end": "0x801f7ec",
+      "sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+      "cps_256_byte_blocks": 472
+    },
+    "v6": {
+      "bytes": 122268,
+      "end": "0x801fd9c",
+      "sha256": "3805e2e1b8a8d1dbd2eeabd8fd1e8a4de04e6228e14ac7c407748f127acb8c36",
+      "cps_256_byte_blocks": 478
+    },
+    "v7": {
+      "bytes": 122224,
+      "end": "0x801fd70",
+      "sha256": "0e8565659fcb5977a6c6f34aa52e1be1393efb3b11e3a18ef4c0b019c64f69b3",
+      "cps_256_byte_blocks": 478
+    }
+  },
+  "bytes_after_v6": 612,
+  "last_valid_length_accepted": true,
+  "one_extra_byte_rejected": true,
+  "physical_flash": false
+}

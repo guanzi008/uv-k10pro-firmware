@@ -1,0 +1,18 @@
+{
+  "factory_type_filter_and_storage_cases": 104,
+  "archive_page_interruption_cases": {
+    "empty": 9,
+    "occupied": 114
+  },
+  "clear_history": {
+    "clear_interruption_cases": 48,
+    "journal_reuse_cases": 6,
+    "external_update_preserved_cases": 3,
+    "foreign_journal_preserved": true,
+    "invalid_ring_rejected": true
+  },
+  "operator_history_pages": 3,
+  "existing_factory_records": 11,
+  "ring_wrap_reads": 192,
+  "nor_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d"
+}

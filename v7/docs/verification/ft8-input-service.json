@@ -1,0 +1,10 @@
+{
+  "sync_search_service_points": 120,
+  "maximum_row_cycles_lower_bound": 47165,
+  "keypad_scan_period_ms": 10,
+  "queued_rmc_processed_during_decode": true,
+  "deferred_key": "PTT",
+  "decode_aborted": true,
+  "new_transmission_started": false,
+  "radio_pa_opened": false
+}

@@ -1,0 +1,127 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "transitions": [
+    {
+      "sentence": "GPGSA",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GNRMC",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GPGSA",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GNRMC",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GNGGA",
+      "stock_dimension": 2,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GNRMC",
+      "stock_dimension": 2,
+      "stock_motion": [
+        13,
+        215
+      ],
+      "v7_navigation_row": [
+        "2D",
+        "13KT",
+        "215DEG"
+      ]
+    },
+    {
+      "sentence": "GPGSA",
+      "stock_dimension": 2,
+      "stock_motion": [
+        13,
+        215
+      ],
+      "v7_navigation_row": [
+        "2D",
+        "13KT",
+        "215DEG"
+      ]
+    },
+    {
+      "sentence": "GNGGA",
+      "stock_dimension": 3,
+      "stock_motion": [
+        13,
+        215
+      ],
+      "v7_navigation_row": [
+        "3D",
+        "13KT",
+        "215DEG"
+      ]
+    },
+    {
+      "sentence": "GNRMC",
+      "stock_dimension": 3,
+      "stock_motion": [
+        0,
+        359
+      ],
+      "v7_navigation_row": [
+        "3D",
+        "0KT",
+        "359DEG"
+      ]
+    },
+    {
+      "sentence": "GPGSA",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        359
+      ],
+      "v7_navigation_row": []
+    },
+    {
+      "sentence": "GNRMC",
+      "stock_dimension": 1,
+      "stock_motion": [
+        0,
+        0
+      ],
+      "v7_navigation_row": []
+    }
+  ],
+  "stock_module_commands_for_two_gsv": [
+    "$PCAS03,1,1,1,0,1,1,1,1*03"
+  ],
+  "v7_matching_usart_bytes": 28,
+  "v7_rejects_bad_checksum": true,
+  "v7_tc_busy_and_gpio_restore_after_exit": true,
+  "v7_rmc_only_blank_fields_expiry_and_gsa_acquisition": true
+}

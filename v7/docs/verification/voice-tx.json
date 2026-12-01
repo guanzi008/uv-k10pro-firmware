@@ -1,0 +1,485 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "physical_transmission": false,
+  "cases": {
+    "tone_0_0": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "tone_1_600": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 21
+    },
+    "tone_1_2600": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 21
+    },
+    "tone_2_23": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 23
+    },
+    "tone_3_23": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 23
+    },
+    "tone_4_8383937": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 23
+    },
+    "tone_5_12574995": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 23
+    },
+    "power_0_430000000": {
+      "hz": 430000000,
+      "pa": 12696,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_0_433500020": {
+      "hz": 433500020,
+      "pa": 13208,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_0_435000000": {
+      "hz": 435000000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_0_439200010": {
+      "hz": 439200010,
+      "pa": 14232,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_0_440000000": {
+      "hz": 440000000,
+      "pa": 14488,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_1_430000000": {
+      "hz": 430000000,
+      "pa": 16792,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_1_433500020": {
+      "hz": 433500020,
+      "pa": 17304,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_1_435000000": {
+      "hz": 435000000,
+      "pa": 17816,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_1_439200010": {
+      "hz": 439200010,
+      "pa": 18584,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_1_440000000": {
+      "hz": 440000000,
+      "pa": 18840,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_2_430000000": {
+      "hz": 430000000,
+      "pa": 21144,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_2_433500020": {
+      "hz": 433500020,
+      "pa": 22168,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_2_435000000": {
+      "hz": 435000000,
+      "pa": 22680,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_2_439200010": {
+      "hz": 439200010,
+      "pa": 23448,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "power_2_440000000": {
+      "hz": 440000000,
+      "pa": 23704,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_0_37500000": {
+      "hz": 37500000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_0_63000000": {
+      "hz": 63000000,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_1_115000000": {
+      "hz": 115000000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_1_128999950": {
+      "hz": 128999950,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_2_141000000": {
+      "hz": 141000000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_2_159999950": {
+      "hz": 159999950,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_3_218000000": {
+      "hz": 218000000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_3_305999950": {
+      "hz": 305999950,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_4_362500000": {
+      "hz": 362500000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_4_387499950": {
+      "hz": 387499950,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_5_417500000": {
+      "hz": 417500000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_5_452499950": {
+      "hz": 452499950,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_6_497500000": {
+      "hz": 497500000,
+      "pa": 26008,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "cal_bank_6_552500000": {
+      "hz": 552500000,
+      "pa": 13976,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "vfo_offset_side_0": {
+      "hz": 435600000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "vfo_offset_side_1": {
+      "hz": 435625000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "rx_only": "TX BAND BLOCKED",
+    "band_off": "TX BAND BLOCKED",
+    "am": "TX MODE BLOCKED",
+    "usb": "TX MODE BLOCKED",
+    "outside_lock_429999990": "TX BAND BLOCKED",
+    "outside_lock_440000010": "TX BAND BLOCKED",
+    "voltage_1500": "BATTERY LOW",
+    "voltage_1501": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "voltage_2600": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "voltage_2601": "BATTERY HIGH",
+    "repeater_reverse_0": {
+      "hz": 434950000,
+      "pa": 13208,
+      "half_seconds": 120,
+      "register_writes_compared": 23
+    },
+    "repeater_reverse_1": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 21
+    },
+    "busy_lock": "BUSY LOCK",
+    "busy_lock_no_carrier": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "timeout_field_0": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 0,
+      "register_writes_compared": 20
+    },
+    "timeout_field_1": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "timeout_field_10": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 1200,
+      "register_writes_compared": 20
+    },
+    "timeout_field_11": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "timeout_field_255": {
+      "hz": 435550000,
+      "pa": 13464,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    },
+    "archived_machine_policy_and_calibration": {
+      "hz": 435550000,
+      "pa": 18111,
+      "half_seconds": 120,
+      "register_writes_compared": 20
+    }
+  },
+  "v7_interlocks": {
+    "timeout_and_held": true,
+    "raw_without_debounce": true,
+    "low_at_boot": true,
+    "adc_timeout": "BATTERY UNAVAILABLE",
+    "bad_calibration": "PA CAL MISSING",
+    "occupied_menu": true,
+    "frequency_readback": "TX NOT STARTED",
+    "invalid_tone": "TX TONE INVALID",
+    "stale_memory": "RESELECT CHANNEL",
+    "exit_cps_held_low_requires_new_press": true,
+    "programming_cable": true,
+    "release_before_startup": "TX NOT STARTED",
+    "release_during_settle": "TX NOT STARTED",
+    "release_before_pa": "TX NOT STARTED"
+  },
+  "scrambler": {
+    "field_1_policy_1": {
+      "rx_word": 26844,
+      "tx_writes_compared": 21
+    },
+    "field_2_policy_1": {
+      "rx_word": 27876,
+      "tx_writes_compared": 21
+    },
+    "field_3_policy_1": {
+      "rx_word": 28908,
+      "tx_writes_compared": 21
+    },
+    "field_4_policy_1": {
+      "rx_word": 29940,
+      "tx_writes_compared": 21
+    },
+    "field_5_policy_1": {
+      "rx_word": 30972,
+      "tx_writes_compared": 21
+    },
+    "field_6_policy_1": {
+      "rx_word": 32004,
+      "tx_writes_compared": 21
+    },
+    "field_7_policy_1": {
+      "rx_word": 33036,
+      "tx_writes_compared": 21
+    },
+    "field_8_policy_1": {
+      "rx_word": 34068,
+      "tx_writes_compared": 21
+    },
+    "field_9_policy_1": {
+      "rx_word": 35100,
+      "tx_writes_compared": 21
+    },
+    "field_10_policy_1": {
+      "rx_word": 36132,
+      "tx_writes_compared": 21
+    },
+    "field_3_policy_0": {
+      "rx_word": null,
+      "tx_writes_compared": 20
+    },
+    "field_3_policy_255": {
+      "rx_word": 28908,
+      "tx_writes_compared": 21
+    },
+    "field_11_policy_1": {
+      "rx_word": null,
+      "tx_writes_compared": 20
+    }
+  },
+  "pc13": {
+    "ticks_10ms": 129,
+    "stock_handler_with_blocking_delay_skipped": [
+      [
+        230,
+        true
+      ],
+      [
+        300,
+        false
+      ],
+      [
+        780,
+        true
+      ],
+      [
+        850,
+        false
+      ]
+    ],
+    "stock_internal_tail_ms": 350,
+    "v7_pa_including_tail": [
+      [
+        230,
+        true
+      ],
+      [
+        640,
+        false
+      ],
+      [
+        780,
+        true
+      ],
+      [
+        1190,
+        false
+      ]
+    ]
+  },
+  "cw": {
+    "carriers": {
+      "side0_vfo0_direction0_reverse0": {
+        "hz": 435550000,
+        "pa": 13464,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      },
+      "side0_vfo0_direction1_reverse0": {
+        "hz": 436150000,
+        "pa": 13464,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      },
+      "side0_vfo0_direction1_reverse1": {
+        "hz": 435550000,
+        "pa": 13464,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      },
+      "side1_vfo0_direction2_reverse0": {
+        "hz": 434975000,
+        "pa": 13208,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      },
+      "side0_vfo1_direction2_reverse0": {
+        "hz": 434400000,
+        "pa": 13208,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      },
+      "side1_vfo1_direction0_reverse0": {
+        "hz": 435025000,
+        "pa": 13464,
+        "half_seconds": 120,
+        "register_writes_compared": 20,
+        "microphone_muted": true,
+        "release_pa_immediate": true,
+        "suppressed_voice_signaling": true
+      }
+    },
+    "interlocks": {
+      "frequency_lock": "TX BAND BLOCKED",
+      "battery_low": "BATTERY LOW",
+      "busy_lock": "BUSY LOCK",
+      "stale_ptt": true,
+      "leave_decoder": true,
+      "timeout": "TX TIMEOUT"
+    }
+  }
+}

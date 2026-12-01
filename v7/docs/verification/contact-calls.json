@@ -1,0 +1,54 @@
+{
+  "contact_calls": [
+    {
+      "mode": "DTMF",
+      "number": "456",
+      "sequence": "456#789",
+      "modulation_writes": 42
+    },
+    {
+      "mode": "Five",
+      "number": "484",
+      "sequence": "484089",
+      "modulation_writes": 26
+    },
+    {
+      "mode": "DTMF",
+      "number": "4",
+      "sequence": "4#789",
+      "modulation_writes": 34
+    },
+    {
+      "mode": "DTMF",
+      "number": "4A6",
+      "sequence": "4A6789",
+      "modulation_writes": 38
+    },
+    {
+      "mode": "Five",
+      "number": "4A6",
+      "sequence": "4A6089",
+      "modulation_writes": 26
+    },
+    {
+      "mode": "Five",
+      "number": "444",
+      "sequence": "444089",
+      "modulation_writes": 26
+    }
+  ],
+  "empty_slot_denied": true,
+  "cancel_or_refuse": [
+    "exit",
+    "timeout",
+    "battery",
+    "busy",
+    "pin",
+    "wrong_format"
+  ],
+  "aprs_combined": [
+    "beacon then contact",
+    "contact then beacon",
+    "released before beacon completed"
+  ]
+}

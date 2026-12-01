@@ -1,0 +1,34 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "frequency_cases_hz": [
+    55000000,
+    119000000,
+    145000000,
+    245000000,
+    360000000,
+    435000000,
+    490000000,
+    900000000
+  ],
+  "profile_comparisons": {
+    "synthetic": 96,
+    "device_snapshot": 96
+  },
+  "event_transitions": 6,
+  "stock_rx_states": [
+    0,
+    3,
+    4,
+    0
+  ],
+  "pa6_open_close": [
+    true,
+    false
+  ],
+  "empty_latch_retry_ms": 180,
+  "switch_discards_old_latch": true,
+  "feature_exit_restores_irq": true,
+  "failed_retune_closes_outputs": true,
+  "manual_monitor_on_calibration_failure": true,
+  "physical_radio": false
+}

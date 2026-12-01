@@ -1,0 +1,43 @@
+{
+  "nor_snapshot_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+  "main_bytes_at_draw_entry": {
+    "present_startup": 64,
+    "present_panel": 64
+  },
+  "stack_bytes_including_main": {
+    "solid": 1188,
+    "welcome": 1264,
+    "voltage": 1264,
+    "bitmap": 1188,
+    "home": 1376,
+    "shortcuts": 1255,
+    "menu_groups": 1424,
+    "menu_items": 1424,
+    "menu_edit": 1424,
+    "channel_save_confirm": 1424,
+    "contact_name": 1424,
+    "contact_number": 1424,
+    "rtc_date_entry": 1424,
+    "rtc_time_entry": 1424,
+    "aprs_filter": 1424,
+    "aprs_clear_confirm": 1424,
+    "aprs_saved_report": 1424,
+    "aprs_preset_sms": 1424,
+    "aprs_fixed_latitude": 1424,
+    "spectrum": 1384,
+    "gnss": 1492,
+    "cw": 1376,
+    "ft8": 1376,
+    "aprs": 1424
+  },
+  "maximum_measured_bytes": 1492,
+  "stack_reservation_bytes": 3840,
+  "unallocated_sram_bytes": 200,
+  "lcd_payload_bytes_per_frame": 1024,
+  "irq_software_stack_bytes": {
+    "SysTick": 0,
+    "USART1": 8,
+    "TIM16": 64
+  },
+  "all_measured_irqs_plus_exception_frames_bytes": 180
+}

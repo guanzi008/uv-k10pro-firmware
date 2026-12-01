@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "mode": 0,
+      "valid_picture": false,
+      "centivolts": 760,
+      "sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+    },
+    {
+      "mode": 1,
+      "valid_picture": false,
+      "centivolts": 760,
+      "sha256": "247a24e7da3ed6863ca6e6245c1aa1bf588752d433ba3e2126eff94ee1e6b533"
+    },
+    {
+      "mode": 2,
+      "valid_picture": false,
+      "centivolts": 760,
+      "sha256": "f27de4efc75a6fbd1d57cd97a73e511c42bba3cb8b09a49dad5463051d1b7f06"
+    },
+    {
+      "mode": 2,
+      "valid_picture": false,
+      "centivolts": 1350,
+      "sha256": "65aa78c3a40a8afcb27fd69634b437bc1f78bf38827456d2614e48385755529d"
+    },
+    {
+      "mode": 3,
+      "valid_picture": true,
+      "centivolts": 760,
+      "sha256": "ff4630db299bd2effd67da0b52a3b9691c74041f3762cf8f02eafdf6fde9c151"
+    },
+    {
+      "mode": 3,
+      "valid_picture": false,
+      "centivolts": 761,
+      "sha256": "93dcb9c615dc8914ba371052f8804eb4bd2f65cd282780a5468814e95164a28b"
+    },
+    {
+      "mode": 4,
+      "valid_picture": false,
+      "centivolts": 760,
+      "sha256": null
+    },
+    {
+      "mode": 255,
+      "valid_picture": false,
+      "centivolts": 825,
+      "sha256": "ed05cfec6b7eb3ef87bb0342d0d5214d77f6bb4071d49cd542587cefb62d9950"
+    }
+  ],
+  "missing_adc_uses_placeholder": true
+}

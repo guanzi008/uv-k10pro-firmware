@@ -1,0 +1,34 @@
+{
+  "physical_transmission": false,
+  "cases": {
+    "complete": {
+      "tim16_ticks": 547,
+      "words": [
+        0,
+        12389,
+        22714
+      ],
+      "rx_hz": 435550000
+    },
+    "cable_during": "RX, same closure cannot start voice",
+    "timeout": "RX, stalled TIM16 after 8000 ms",
+    "exit": "main",
+    "preset_valid": {
+      "tim16_ticks": 547,
+      "words": [
+        0,
+        12389,
+        22714
+      ],
+      "rx_hz": 435550000
+    },
+    "preset_empty": "RX",
+    "preset_outside": "RX",
+    "preset_tone_invalid": "RX",
+    "busy": "RX",
+    "locked_band": "RX",
+    "rx_only": "RX",
+    "cable_before": "RX",
+    "inbox": "RX"
+  }
+}

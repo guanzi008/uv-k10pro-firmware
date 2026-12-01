@@ -1,0 +1,105 @@
+{
+  "nor_base": "0x1ff000",
+  "ram_base": "0x20002e24",
+  "bytes": 104,
+  "results": {
+    "stock": {
+      "raw_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+      "nor_base_literal_words": [
+        "0x80032cc",
+        "0x8003450",
+        "0x80101d0"
+      ],
+      "target_ram_literal_words": [
+        "0x80101cc"
+      ],
+      "replays": {
+        "lock_scheme_count": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "settings": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "fm_settings": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "adjacent_parameter_loader": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 1
+        },
+        "vfo_a": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "vfo_b": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "reset_0": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "reset_1": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "cps_hello": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        }
+      }
+    },
+    "v6": {
+      "raw_sha256": "3805e2e1b8a8d1dbd2eeabd8fd1e8a4de04e6228e14ac7c407748f127acb8c36",
+      "nor_base_literal_words": [
+        "0x80032cc",
+        "0x8003450",
+        "0x80101d0"
+      ],
+      "target_ram_literal_words": [
+        "0x80101cc"
+      ],
+      "replays": {
+        "lock_scheme_count": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "settings": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "fm_settings": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "adjacent_parameter_loader": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 1
+        },
+        "vfo_a": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "vfo_b": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "reset_0": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "reset_1": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        },
+        "cps_hello": {
+          "target_ram_reads": 0,
+          "adjacent_ram_reads": 0
+        }
+      }
+    }
+  }
+}

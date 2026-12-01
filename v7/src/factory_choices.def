@@ -1,0 +1,60 @@
+/* 正数表示英中成对，空中文沿用英文；负数表示两种语言共用全部选项。 */
+CHOICES(SIDEKEY, 13,
+    B("", "")
+    B("TX power", "发射功率")
+    B("Monitor", "监听")
+    B("Scan", "扫描")
+    B("VOX", "声控发射")
+    B("Alarm", "告警")
+    B("FM radio", "收音机")
+    B("1750 Hz", "")
+    B("APRS position", "APRS位置")
+    B("APRS message", "APRS短信")
+    B("GPS", "卫星定位")
+    B("Bluetooth", "蓝牙")
+    B("Clock", "时钟"))
+CHOICES(MODULATION, -4,
+    "FM" "\0" "AM" "\0" "USB" "\0" "CW")
+CHOICES(BOOT_SCREEN, 5,
+    B("LCD", "全亮") B("Text", "开机文字") B("Voltage", "电压") B("Picture", "图片") B("Skip", "跳过"))
+CHOICES(LANGUAGE, -2,
+    "中文" "\0" "English")
+CHOICES(SIGNAL, -2,
+    "DTMF" "\0" "5TONE")
+CHOICES(PTT_ID, 4,
+    B("", "") B("Start", "上线") B("End", "下线") B("Both", "上下线"))
+CHOICES(DECODE_RESPONSE, 4,
+    B("", "") B("Ring", "响铃") B("Reply", "应答") B("Ring + reply", "响铃及应答"))
+CHOICES(ALARM_MODE, 2,
+    B("Local", "本机") B("Radio", "射频"))
+#if K10_FEATURE_APRS
+CHOICES(POSITION_FORMAT, -2,
+    "APRS" "\0" "Mic-E")
+#endif
+#if K10_FEATURE_APRS
+CHOICES(POSITION_SOURCE, 3,
+    B("GPS", "卫星定位") B("Fixed", "固定位置") B("Phone", "手机位置"))
+#endif
+CHOICES(BANDWIDTH, 2,
+    B("Wide", "宽带") B("Narrow", "窄带"))
+CHOICES(DIRECTION, 3,
+    B("", "") B("+", "") B("-", ""))
+CHOICES(SCAN_RESUME, 3,
+    B("Time", "时间") B("Carrier", "载波") B("Stop", "停止"))
+CHOICES(CHANNEL_VIEW, 4,
+    B("Frequency", "频率") B("CH ID", "信道编号") B("CH name", "信道名称") B("Frequency + name", "频率和名称"))
+CHOICES(WATCH, 3,
+    B("", "") B("A", "") B("B", ""))
+CHOICES(SWITCH, 2,
+    B("", "") B("On", "开启"))
+CHOICES(FIVE_STANDARD, 6,
+    B("EIA", "") B("EEA", "") B("CCIR", "") B("ZVEI1", "") B("ZVEI2", "") B("USER DEF", "用户自定义"))
+#if K10_FEATURE_SI4732
+CHOICES(FM_BAND, -2,
+    "76 - 88 MHz" "\0" "86 - 108 MHz")
+#endif
+#if K10_FEATURE_SI4732
+CHOICES(FM_PRIORITY, 2,
+    B("Radio priority", "对讲优先") B("FM priority", "收音优先"))
+#endif
+CHOICES(RESET, 2, B("VFO", "") B("All", "全部"))

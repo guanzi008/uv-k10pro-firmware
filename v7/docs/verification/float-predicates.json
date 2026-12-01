@@ -1,0 +1,15 @@
+{
+  "predicate_comparisons": {
+    "__aeabi_fcmplt": 1348,
+    "__aeabi_fcmple": 1348,
+    "__aeabi_fcmpgt": 1348,
+    "__aeabi_fcmpge": 1348,
+    "__aeabi_fcmpun": 1348,
+    "__aeabi_dcmpeq": 1348,
+    "__aeabi_dcmplt": 1348,
+    "__aeabi_dcmple": 1348,
+    "__aeabi_dcmpgt": 1348,
+    "__aeabi_dcmpge": 1348,
+    "__aeabi_dcmpun": 1348
+  }
+}

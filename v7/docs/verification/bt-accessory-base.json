@@ -1,0 +1,59 @@
+{
+  "original_confirm_path": {
+    "3": [
+      "0x8010910",
+      "0x8010912",
+      "0x8010914",
+      "0x8010916",
+      "0x8010918",
+      "0x801091a",
+      "0x801091c",
+      "0x801091e",
+      "0x8010920",
+      "0x8010928"
+    ],
+    "4": [
+      "0x8010910",
+      "0x8010912",
+      "0x8010914",
+      "0x8010916",
+      "0x8010918",
+      "0x801091a",
+      "0x801091c",
+      "0x801091e",
+      "0x8010920",
+      "0x8010928"
+    ]
+  },
+  "versions": [
+    "UVK-BT.1.2.3",
+    "UVK-BT-012345678"
+  ],
+  "lat_lon_as_drawn": [
+    [
+      "S3112'20\"",
+      "W12049'00\""
+    ],
+    [
+      "N000'00\"",
+      "E000'00\""
+    ],
+    [
+      "N9000'00\"",
+      "E18000'00\""
+    ],
+    [
+      "N9000'00\"",
+      "E18000'00\""
+    ]
+  ],
+  "crc_invalid_rejected": true,
+  "no_fix": "无定位信息",
+  "full_version_bytes": 16,
+  "background_config_read_write": false,
+  "cps_page_dma_owner_restored": true,
+  "busy_dma_preserved": true,
+  "protected_responds_to_handshake": false,
+  "nor_operations": 0,
+  "physical_transmission": false
+}

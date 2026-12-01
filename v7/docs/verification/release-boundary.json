@@ -1,0 +1,60 @@
+{
+  "source": "v7 复位路径中间工作树快照，后续功能覆盖已变化，此大小仅适用于列出的摘要",
+  "checkout_head": "15eeafae79c09bace508519c82e51b79d5e5a354",
+  "working_tree_diff_sha256": "e226454dcfe22b69a6c0f37f9b66e2cac605b4941c1f7fec6b5556858f4ed3f5",
+  "official_cps_exe_sha256": "79c9b3429187f7fca13cc8971d0e5fd46184f078127f149f333a267b99815132",
+  "cps_archive_sha256": "4a61d69d342b261175dd5d005fa4d014db5d292f4b5d14161e6ba0a4d77bfaa7",
+  "applications": {
+    "stock": {
+      "bytes": 120812,
+      "end": "0x801f7ec",
+      "sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+      "cps_256_byte_blocks": 472
+    },
+    "v6": {
+      "bytes": 122268,
+      "end": "0x801fd9c",
+      "sha256": "3805e2e1b8a8d1dbd2eeabd8fd1e8a4de04e6228e14ac7c407748f127acb8c36",
+      "cps_256_byte_blocks": 478
+    },
+    "v7": {
+      "bytes": 121816,
+      "end": "0x801fbd8",
+      "sha256": "cd5a28645e6ceef3fa598437a47547f390fdad75c58ae497fc8a1e22f6da96c7",
+      "cps_256_byte_blocks": 476
+    }
+  },
+  "v7_package": {
+    "bytes": 121834,
+    "sha256": "f81edb280b7e8f34e99d54b10d29c7eb55a8ccd0663d33df2286e11f9cca9d3c",
+    "version": "K10V7",
+    "initial_sp": "0x20004000",
+    "reset_vector": "0x801c8cd",
+    "cps_padding_to_256": 40,
+    "cps_block_extent_if_application_relative": "0x801fc00",
+    "offline_official_parsers": [
+      "wfm_firmware accepted K10PRO_V7_CPS.bin, version K10V7, 121816 application bytes match",
+      "wfm_progress accepted K10PRO_V7_CPS.bin, version K10V7, 121816 application bytes match"
+    ]
+  },
+  "cps_normal_model_metadata": {
+    "K7.param_string.GetRadioChipTypes": "0x060002cd",
+    "choices": [
+      "BK1080",
+      "Si4732"
+    ],
+    "K7.main.UpdateFmTree": "0x060003b0",
+    "branch": "index 1 enables expanded broadcast tree; other removes LW, MW, SW"
+  },
+  "cps_version_evidence": {
+    "container_version_bytes": 16,
+    "second_container_product_id_observed": false,
+    "normal_pc_check_boot_ver_sources": [
+      "multi_protocol_struct.packetFileEx: boot_version",
+      "protocol_struct.packetFileEx: boot_version",
+      "wfm_progress.downloadFileEx: boot_version"
+    ],
+    "published_third_party_version_range_in_local_materials": null
+  },
+  "v7_hardware_update_or_boot_measured": false
+}

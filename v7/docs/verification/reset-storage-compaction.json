@@ -1,0 +1,75 @@
+{
+  "baseline_bytes": 121848,
+  "candidate_bytes": 121472,
+  "saved_bytes": 376,
+  "linker_limit": 122268,
+  "declared_stack_bytes": 3840,
+  "actual_reset_stack_bytes": [
+    1092,
+    1092,
+    1092,
+    1092
+  ],
+  "baseline_sha256": "6fcb98e96d7c6375850ba1406338be51385a8273009c0a7abc3355dd95af9fa0",
+  "candidate_sha256": "af9cbc1e348ed9e001f17c9aafa53f23259d68b2a459b985074ca3f8b39cd13f",
+  "arm_spi_commands_and_complete_nor_equal": [
+    {
+      "fixture": "archive",
+      "mode": 0,
+      "compared_nor_bytes": 2093056,
+      "spi_commands": 37,
+      "sha256": "70133d119b3a116de307a86e567edc5d6bfe77c0c2b238041d6924d0a61a04d8"
+    },
+    {
+      "fixture": "archive",
+      "mode": 1,
+      "compared_nor_bytes": 2093056,
+      "spi_commands": 105,
+      "sha256": "7b3569ba00e8b7b41ae29e164642e8b058f27608f8900262321c71d393647c82"
+    },
+    {
+      "fixture": "varied",
+      "mode": 0,
+      "compared_nor_bytes": 2093056,
+      "spi_commands": 37,
+      "sha256": "9d66d5825a6cc2c8375011d36a3899e60c09d49c0c0653951b72b686c19e1d78"
+    },
+    {
+      "fixture": "varied",
+      "mode": 1,
+      "compared_nor_bytes": 2093056,
+      "spi_commands": 109,
+      "sha256": "4ee3f99df9df7a5b4c657eaee69637554865974932a9de8f87725d5bf07f3701"
+    }
+  ],
+  "old_storage_report_equal": true,
+  "power_cut_scenarios": 414,
+  "cps": {
+    "aligned_public_shape_cases": 5013504,
+    "usb_device": "36b7:0001",
+    "endpoints": [
+      "0x02 bulk 64",
+      "0x81 bulk 64",
+      "0x83 interrupt 8"
+    ],
+    "stock_configuration_bytes": 75,
+    "cdc_line_baud": 38400,
+    "stock_matched_read_frames": 32,
+    "stock_matched_write_frames": 10,
+    "public_group_read_frames": 202,
+    "public_group_write_frames": 202,
+    "snapshot_active_channels": 24,
+    "upper_channel": 999,
+    "omitted_table_tail_bytes": 25,
+    "malformed_or_out_of_scope_rejections": 27,
+    "public_block_power_loss_cases": 39,
+    "image_write_frames": 9,
+    "image_power_loss_cases": 234,
+    "hello_version": "K10V7",
+    "hello_bulk_packets": [
+      64,
+      0
+    ],
+    "actual_device_connected": false
+  }
+}

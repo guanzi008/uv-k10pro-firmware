@@ -1,0 +1,48 @@
+{
+  "factory": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "uart": "USART3 / PB10 TX / PB11 RX / AF4",
+  "baud_brr_48mhz": 417,
+  "dma_channel": 6,
+  "dma_bytes": 200,
+  "factory_ring_wraps": 8,
+  "v7_ring_wraps": 14,
+  "module_name_exchange": true,
+  "module_states": [
+    1,
+    2,
+    3,
+    2
+  ],
+  "normal_writes": 8,
+  "normal_readback_families": [
+    "channel",
+    "64-byte VFO",
+    "bookmark",
+    "side key",
+    "welcome text",
+    "BLE device name",
+    "contact",
+    "MW"
+  ],
+  "rehandshake_after_disconnect_and_uart_fault": true,
+  "usb_released_while_ble_active": true,
+  "panel_exit": {
+    "sides": [
+      23,
+      16
+    ],
+    "hz": [
+      433125000,
+      146525000
+    ],
+    "active": "B",
+    "tuned_hz": 146525000
+  },
+  "hardware_capture": false,
+  "cross_page_power_loss_cases": 75,
+  "android": {
+    "apk_sha256": "0395fa0332d025da73a39aad49b01eaedfe59e8296f17df56fa937ff9b83b326",
+    "profile": "K8",
+    "native_crc_cases": 6
+  }
+}

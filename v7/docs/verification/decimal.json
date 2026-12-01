@@ -1,0 +1,9 @@
+{
+  "cases": {
+    "format_decimal": 94,
+    "decimal_bytes": 940,
+    "format_number": 940,
+    "format_frequency": 97
+  },
+  "guarded_bytes_sha256": "b622493f46aa8b3defd73d4941d326041fc4bb6d9a5796b38fe0891ddfb3a6dd"
+}

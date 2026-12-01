@@ -1,0 +1,362 @@
+{
+  "revision": "45c0dc1",
+  "working_tree_host_harness_addition": "tools/replay_cps.py includes board/companion.c",
+  "hardware_run": false,
+  "compiler": "GNU Arm Embedded 14.3.Rel1",
+  "flash_limit": 122268,
+  "raw_bytes": {
+    "revision": 122224,
+    "compressed": 120792,
+    "compressed_and_shared_bluetooth": 120872
+  },
+  "bss_bytes": {
+    "revision": 15864,
+    "compressed": 15848,
+    "compressed_and_shared_bluetooth": 15768
+  },
+  "reserved_main_stack_bytes": 3840,
+  "flash_diffs": {
+    "pure_gcc": -1432,
+    "optional_shared_bluetooth_increment": 80
+  },
+  "margin_between_static_allocation_and_reserved_stack": {
+    "revision": 496,
+    "compressed": 512,
+    "compressed_and_shared_bluetooth": 592
+  },
+  "checks": {
+    "全部功能": {
+      "count": 59,
+      "passed": [
+        "compare_stock",
+        "compile_menu",
+        "replay_alarm",
+        "replay_aprs",
+        "replay_aprs_history",
+        "replay_aprs_panel",
+        "replay_aprs_ptt",
+        "replay_aprs_reply",
+        "replay_aprs_schedule",
+        "replay_arm",
+        "replay_backlight",
+        "replay_battery",
+        "replay_bluetooth",
+        "replay_boot_timing",
+        "replay_broadcast",
+        "replay_bt_accessory",
+        "replay_call_channel",
+        "replay_channel_fonts",
+        "replay_channel_scan",
+        "replay_channel_views",
+        "replay_cps",
+        "replay_cps_panel",
+        "replay_decimal",
+        "replay_decode_response",
+        "replay_display_stack",
+        "replay_dtmf",
+        "replay_factory_menu",
+        "replay_fm_priority",
+        "replay_fm_radio",
+        "replay_fp_compare",
+        "replay_gnss_fix",
+        "replay_idiv",
+        "replay_key_beep",
+        "replay_keypad",
+        "replay_memory",
+        "replay_panel",
+        "replay_ptt_id",
+        "replay_radio_presets",
+        "replay_rtc_menu",
+        "replay_rx_saver",
+        "replay_rx_tones",
+        "replay_saver_accessories",
+        "replay_screen_timeout",
+        "replay_selected_contact",
+        "replay_settings",
+        "replay_side_keys",
+        "replay_signal_meter",
+        "replay_softfp",
+        "replay_spectrum_bars",
+        "replay_squelch",
+        "replay_startup_channels",
+        "replay_startup_screen",
+        "replay_talk_beep",
+        "replay_tx_dial",
+        "replay_tx_signals",
+        "replay_voice_tx",
+        "replay_vox",
+        "replay_watch",
+        "replay_weather"
+      ]
+    },
+    "关闭七个选配功能": {
+      "count": 46,
+      "passed": [
+        "compare_stock",
+        "compile_menu",
+        "replay_alarm",
+        "replay_arm",
+        "replay_backlight",
+        "replay_battery",
+        "replay_bluetooth",
+        "replay_boot_timing",
+        "replay_bt_accessory",
+        "replay_call_channel",
+        "replay_channel_fonts",
+        "replay_channel_scan",
+        "replay_channel_views",
+        "replay_cps",
+        "replay_cps_panel",
+        "replay_decimal",
+        "replay_decode_response",
+        "replay_display_stack",
+        "replay_dtmf",
+        "replay_factory_menu",
+        "replay_fp_compare",
+        "replay_idiv",
+        "replay_key_beep",
+        "replay_keypad",
+        "replay_memory",
+        "replay_panel",
+        "replay_ptt_id",
+        "replay_rtc_menu",
+        "replay_rx_saver",
+        "replay_rx_tones",
+        "replay_saver_accessories",
+        "replay_screen_timeout",
+        "replay_selected_contact",
+        "replay_settings",
+        "replay_side_keys",
+        "replay_signal_meter",
+        "replay_softfp",
+        "replay_squelch",
+        "replay_startup_channels",
+        "replay_startup_screen",
+        "replay_talk_beep",
+        "replay_tx_dial",
+        "replay_tx_signals",
+        "replay_voice_tx",
+        "replay_vox",
+        "replay_watch"
+      ]
+    }
+  },
+  "gates": [
+    "GNSS RMC/GGA UTC, invalid fix, altitude, clock wrap: OK",
+    "Doppler 49.245 deg az, -37.541 deg el, 8410.594 km, -1309 Hz, range derivative: OK",
+    "Spectrum post-tune settle, complete traces, peak hold, clock wrap and RX restoration: OK",
+    "CW 8 WPM / 650 Hz: CQ SOS1?",
+    "CW 20 WPM / 700 Hz: CQ SOS1?",
+    "CW 35 WPM / 550 Hz: CQ SOS1?",
+    "FT8 +560 ms 1234.375 Hz  39: CQ K1ABC FN42",
+    "FT8 +1440 ms 1234.375 Hz  27: GJ0KYZ RK9AX MO05",
+    "PASS nor-normal",
+    "PASS nor-unknown",
+    "PASS nor-absent",
+    "PASS nor-timeout",
+    "PASS nor-fault",
+    "PASS nor-transfer-timeout",
+    "PASS nor-busy",
+    "PASS si-normal",
+    "PASS si-absent",
+    "PASS si-stuck",
+    "PASS si-stretch-timeout",
+    "PASS si-cts-timeout",
+    "PASS si-command-error",
+    "PASS si-wrong-part",
+    "PASS si-tune-timeout",
+    "PASS si-tune-mismatch"
+  ],
+  "cps_shape_tests": {
+    "aligned_public_shape_cases": 5013504,
+    "usb_device": "36b7:0001",
+    "endpoints": [
+      "0x02 bulk 64",
+      "0x81 bulk 64",
+      "0x83 interrupt 8"
+    ],
+    "stock_configuration_bytes": 75,
+    "cdc_line_baud": 38400,
+    "stock_matched_read_frames": 32,
+    "stock_matched_write_frames": 10,
+    "public_group_read_frames": 202,
+    "public_group_write_frames": 202,
+    "snapshot_active_channels": 24,
+    "upper_channel": 999,
+    "omitted_table_tail_bytes": 25,
+    "malformed_or_out_of_scope_rejections": 27,
+    "public_block_power_loss_cases": 39,
+    "image_write_frames": 9,
+    "image_power_loss_cases": 234,
+    "hello_version": "K10V7",
+    "hello_bulk_packets": [
+      64,
+      0
+    ],
+    "actual_device_connected": false
+  },
+  "optional_shared_bluetooth_tests": {
+    "current-ble-build-aprs": true,
+    "current-ble-build-bluetooth": true,
+    "current-ble-build-bt_accessory": true,
+    "current-ble-build-cps_panel": true,
+    "current-ble-build-display_stack": true,
+    "current-ble-min-bluetooth": true,
+    "current-ble-min-bt_accessory": true,
+    "current-ble-min-cps_panel": true,
+    "current-ble-min-display_stack": true,
+    "host_cps": true
+  },
+  "bluetooth_dma": {
+    "factory": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+    "uart": "USART3 / PB10 TX / PB11 RX / AF4",
+    "baud_brr_48mhz": 417,
+    "dma_channel": 6,
+    "dma_bytes": 200,
+    "factory_ring_wraps": 8,
+    "v7_ring_wraps": 14,
+    "module_name_exchange": true,
+    "module_states": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "normal_writes": 8,
+    "normal_readback_families": [
+      "channel",
+      "64-byte VFO",
+      "bookmark",
+      "side key",
+      "welcome text",
+      "BLE device name",
+      "contact",
+      "MW"
+    ],
+    "rehandshake_after_disconnect_and_uart_fault": true,
+    "usb_released_while_ble_active": true,
+    "panel_exit": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        433125000,
+        146525000
+      ],
+      "active": "B",
+      "tuned_hz": 146525000
+    },
+    "hardware_capture": false,
+    "cross_page_power_loss_cases": 75
+  },
+  "background_and_foreground": {
+    "original_confirm_path": {
+      "3": [
+        "0x8010910",
+        "0x8010912",
+        "0x8010914",
+        "0x8010916",
+        "0x8010918",
+        "0x801091a",
+        "0x801091c",
+        "0x801091e",
+        "0x8010920",
+        "0x8010928"
+      ],
+      "4": [
+        "0x8010910",
+        "0x8010912",
+        "0x8010914",
+        "0x8010916",
+        "0x8010918",
+        "0x801091a",
+        "0x801091c",
+        "0x801091e",
+        "0x8010920",
+        "0x8010928"
+      ]
+    },
+    "versions": [
+      "UVK-BT.1.2.3",
+      "UVK-BT-012345678"
+    ],
+    "lat_lon_as_drawn": [
+      [
+        "S3112'20\"",
+        "W12049'00\""
+      ],
+      [
+        "N000'00\"",
+        "E000'00\""
+      ],
+      [
+        "N9000'00\"",
+        "E18000'00\""
+      ],
+      [
+        "N9000'00\"",
+        "E18000'00\""
+      ]
+    ],
+    "crc_invalid_rejected": true,
+    "no_fix": "无定位信息",
+    "full_version_bytes": 16,
+    "background_config_read_write": false,
+    "cps_page_dma_owner_restored": true,
+    "busy_dma_preserved": true,
+    "protected_responds_to_handshake": false,
+    "nor_operations": 0,
+    "physical_transmission": false
+  },
+  "packages": {
+    "current-build": {
+      "raw_bytes": 120792,
+      "raw_sha256": "33b3b72bd646086b1a69a5739504ab1e78e5dcd86869758ed5efe7e2591048b2",
+      "container_bytes": 120810,
+      "container_sha256": "e2d9d080a7c81b24184701c2512a6b33738f2561c970cff461509599d13baa60",
+      "version": "K10V7",
+      "roundtrip": true,
+      "vectors": {
+        "format": "raw-cortex-m0plus-application",
+        "bytes": 120792,
+        "sha256": "33b3b72bd646086b1a69a5739504ab1e78e5dcd86869758ed5efe7e2591048b2",
+        "application_base": "0x08002000",
+        "image_end_exclusive": "0x0801f7d8",
+        "checked_flash_limit": "0x0801fd9c",
+        "initial_sp": "0x20004000",
+        "reset_vector": "0x0801c5b5",
+        "vector_count": 48,
+        "reserved_irq30_zero": true,
+        "structural_checks": "passed",
+        "hardware_validation": "not performed by this tool"
+      }
+    },
+    "current-ble-build": {
+      "raw_bytes": 120872,
+      "raw_sha256": "5a1b6ae4a6cb12b70fe8e7b1eda942b4e295c4e41fdb542ba2c3d7131d9d6f53",
+      "container_bytes": 120890,
+      "container_sha256": "716ea1645a1df07570ba6a2d651564101b35ccb29ce9faf1aafe549ba1f4b56a",
+      "version": "K10V7",
+      "roundtrip": true,
+      "vectors": {
+        "format": "raw-cortex-m0plus-application",
+        "bytes": 120872,
+        "sha256": "5a1b6ae4a6cb12b70fe8e7b1eda942b4e295c4e41fdb542ba2c3d7131d9d6f53",
+        "application_base": "0x08002000",
+        "image_end_exclusive": "0x0801f828",
+        "checked_flash_limit": "0x0801fd9c",
+        "initial_sp": "0x20004000",
+        "reset_vector": "0x0801c609",
+        "vector_count": 48,
+        "reserved_irq30_zero": true,
+        "structural_checks": "passed",
+        "hardware_validation": "not performed by this tool"
+      }
+    }
+  },
+  "patch_sha256": {
+    "compact-45c0dc1.patch": "c7264dcc8eb05aaf62bfc9f7383293555d2fd7cf0942ea63147aca7abfb21ddf",
+    "compact-45c0dc1-ble.patch": "d2d039812980b0c6e9c9e598a324b48836a25b9972f28a2db92f948ea1ec7706"
+  }
+}

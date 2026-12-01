@@ -1,0 +1,6 @@
+4a61d69d342b261175dd5d005fa4d014db5d292f4b5d14161e6ba0a4d77bfaa7  UV-K10 Pro(0.56 客户版).rar
+79c9b3429187f7fca13cc8971d0e5fd46184f078127f149f333a267b99815132  UV-K10 Pro.exe
+wfm_firmware accepted K10PRO_CHI_v8.01.49_publish.bin, version 8.01.49, 120812 application bytes match
+wfm_progress accepted K10PRO_CHI_v8.01.49_publish.bin, version 8.01.49, 120812 application bytes match
+wfm_firmware accepted K10PRO_ENG_v8.02.16_publish.bin, version 8.02.16, 118956 application bytes match
+wfm_progress accepted K10PRO_ENG_v8.02.16_publish.bin, version 8.02.16, 118956 application bytes match

@@ -1,0 +1,247 @@
+{
+  "stock_version": "8.01.49",
+  "container_sha256": "e9f1779cb1017aeba22dd5d5299c351399bb0ee409ed72e45b7bc203e30f50fd",
+  "raw_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "raw_bytes": 120812,
+  "checks": {
+    "channel_step": {
+      "stock_pc": "0x0800F02A..0x0800F03E",
+      "byte_inputs_compared": 256,
+      "valid_hz": [
+        1000,
+        1500,
+        2000,
+        2500,
+        5000,
+        6250,
+        8330,
+        9000,
+        10000,
+        12500,
+        15000,
+        20000,
+        25000
+      ],
+      "fallback_hz": 25000
+    },
+    "stock_band": {
+      "stock_pc": "0x08005834",
+      "frequencies_compared": 53,
+      "boundary_unit_hz": 10
+    },
+    "demodulation": {
+      "stock_pc": [
+        "0x080067C2..0x080067E2",
+        "0x080104A4..0x080104B8"
+      ],
+      "compared_registers": 10,
+      "initial_patterns": [
+        0,
+        13229,
+        65535
+      ],
+      "registers_at_0x33ad": {
+        "FM": {
+          "31": "33A0",
+          "51": "0000",
+          "24": "0000",
+          "52": "028F",
+          "42": "6B5A",
+          "2A": "7400",
+          "2B": "0000",
+          "2F": "9890",
+          "3D": "2AAB",
+          "47": "6142"
+        },
+        "AM": {
+          "31": "33A1",
+          "51": "0000",
+          "24": "0000",
+          "52": "028F",
+          "42": "6F5C",
+          "2A": "7434",
+          "2B": "0400",
+          "2F": "9990",
+          "3D": "2AAB",
+          "47": "6142"
+        },
+        "USB": {
+          "31": "33A1",
+          "51": "0000",
+          "24": "0000",
+          "52": "028F",
+          "42": "6F5C",
+          "2A": "7434",
+          "2B": "0400",
+          "2F": "9990",
+          "3D": "0000",
+          "47": "6542"
+        },
+        "CW": {
+          "31": "33A1",
+          "51": "0000",
+          "24": "0000",
+          "52": "028F",
+          "42": "6F5C",
+          "2A": "7434",
+          "2B": "0400",
+          "2F": "9990",
+          "3D": "0000",
+          "47": "6542"
+        }
+      }
+    },
+    "rx_bandwidth": {
+      "stock_pc": [
+        "0x0800F01E..0x0800F02A",
+        "0x08006740..0x08006752"
+      ],
+      "channel_byte_0x0d": [
+        0,
+        1,
+        2,
+        255
+      ],
+      "reg43_in_input_order": {
+        "FM": [
+          "3028",
+          "4048",
+          "3028",
+          "3028"
+        ],
+        "AM": [
+          "345C",
+          "345C",
+          "345C",
+          "345C"
+        ],
+        "USB": [
+          "005C",
+          "005C",
+          "005C",
+          "005C"
+        ],
+        "CW": [
+          "005C",
+          "005C",
+          "005C",
+          "005C"
+        ]
+      }
+    },
+    "rx_tuning": {
+      "stock_pc": "0x080189E0",
+      "frequency_hz": [
+        145525000,
+        145537500,
+        435075000,
+        435087500
+      ],
+      "compared_write_registers": [
+        "38",
+        "39",
+        "30",
+        "30"
+      ]
+    },
+    "cw_offset": {
+      "stock_pc": [
+        "0x0800F7F2..0x0800FA9A",
+        "0x08006774..0x080067C2"
+      ],
+      "vfo_nominal_hz": 145612500,
+      "channel_nominal_hz": 145525000,
+      "cases": [
+        {
+          "nor_value_hz": 0,
+          "stock_loaded_hz": 800,
+          "cw_vfo_rf_hz": 145613300,
+          "cw_channel_rf_hz": 145525800
+        },
+        {
+          "nor_value_hz": 399,
+          "stock_loaded_hz": 800,
+          "cw_vfo_rf_hz": 145613300,
+          "cw_channel_rf_hz": 145525800
+        },
+        {
+          "nor_value_hz": 400,
+          "stock_loaded_hz": 400,
+          "cw_vfo_rf_hz": 145612900,
+          "cw_channel_rf_hz": 145525400
+        },
+        {
+          "nor_value_hz": 409,
+          "stock_loaded_hz": 409,
+          "cw_vfo_rf_hz": 145612900,
+          "cw_channel_rf_hz": 145525400
+        },
+        {
+          "nor_value_hz": 410,
+          "stock_loaded_hz": 410,
+          "cw_vfo_rf_hz": 145612910,
+          "cw_channel_rf_hz": 145525410
+        },
+        {
+          "nor_value_hz": 799,
+          "stock_loaded_hz": 799,
+          "cw_vfo_rf_hz": 145613290,
+          "cw_channel_rf_hz": 145525790
+        },
+        {
+          "nor_value_hz": 800,
+          "stock_loaded_hz": 800,
+          "cw_vfo_rf_hz": 145613300,
+          "cw_channel_rf_hz": 145525800
+        },
+        {
+          "nor_value_hz": 1499,
+          "stock_loaded_hz": 1499,
+          "cw_vfo_rf_hz": 145613990,
+          "cw_channel_rf_hz": 145526490
+        },
+        {
+          "nor_value_hz": 1500,
+          "stock_loaded_hz": 1500,
+          "cw_vfo_rf_hz": 145614000,
+          "cw_channel_rf_hz": 145526500
+        },
+        {
+          "nor_value_hz": 1501,
+          "stock_loaded_hz": 800,
+          "cw_vfo_rf_hz": 145613300,
+          "cw_channel_rf_hz": 145525800
+        },
+        {
+          "nor_value_hz": 65535,
+          "stock_loaded_hz": 800,
+          "cw_vfo_rf_hz": 145613300,
+          "cw_channel_rf_hz": 145525800
+        }
+      ],
+      "decoder_menu_keys_checked": [
+        3,
+        4
+      ],
+      "nor_read_failure_rf_hz": 145613300
+    }
+  },
+  "stock_text_first_occurrence": {
+    "宽带": "0x0801E8F0",
+    "窄带": "0x0801E8F5",
+    "信道名称": "0x0801E9AE",
+    "收音机": "0x0801EB75",
+    "卫星": "0x0801EB99",
+    "定位": "0x0801EB9D",
+    "蓝牙": "0x0801EBA2",
+    "APRS": "0x08016FB4",
+    "DTMF": "0x08015B88",
+    "5TONE": "0x08016640",
+    "VOX": "0x0801EAEE",
+    "SSB": "0x0801E937",
+    "CW": "0x0801E93B",
+    "RMC": "0x080196E8",
+    "GGA": "0x080196F0",
+    "GSV": "0x080196F8"
+  }
+}

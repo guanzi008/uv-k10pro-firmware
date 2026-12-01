@@ -1,0 +1,22 @@
+{
+  "stock": {
+    "gb2312": 7445,
+    "ascii": 94,
+    "lcd_ink_pixels": 466107,
+    "previously_clipped": 7167,
+    "ink_preserved": true,
+    "full_eight_character_name": true,
+    "anchor": "c07c54d6547cc048"
+  },
+  "v6": {
+    "gb2312": 7445,
+    "ascii": 94,
+    "lcd_ink_pixels": 379822,
+    "previously_clipped": 0,
+    "ink_preserved": true,
+    "full_eight_character_name": true,
+    "anchor": "80f098f08080d0b0"
+  },
+  "v6_zip_sha256": "a8a4ae3709bb68079eb5b1274fabab94c4de35cbafd0802d0e41117d05e87e60",
+  "unknown_font_whole_glyph_scroll": true
+}

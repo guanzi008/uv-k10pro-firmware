@@ -1,0 +1,212 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "physical_radio": false,
+  "cases": {
+    "voice_and_second_call": {
+      "ticks": 930,
+      "factory_priority_ram": 0,
+      "edges": [
+        [
+          110,
+          0,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          120,
+          4,
+          true,
+          true,
+          0,
+          [
+            17
+          ]
+        ],
+        [
+          200,
+          8,
+          false,
+          false,
+          0,
+          []
+        ],
+        [
+          4100,
+          4,
+          true,
+          true,
+          0,
+          []
+        ],
+        [
+          4300,
+          8,
+          false,
+          false,
+          0,
+          []
+        ],
+        [
+          9300,
+          0,
+          true,
+          false,
+          1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "fm_priority_ignores_carrier": {
+      "ticks": 530,
+      "factory_priority_ram": 1,
+      "edges": [
+        [
+          110,
+          0,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          120,
+          4,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          200,
+          8,
+          true,
+          false,
+          1,
+          []
+        ]
+      ]
+    },
+    "invalid_setting_uses_fm_priority": {
+      "ticks": 530,
+      "factory_priority_ram": 1,
+      "edges": [
+        [
+          110,
+          0,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          120,
+          4,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          200,
+          8,
+          true,
+          false,
+          1,
+          []
+        ]
+      ]
+    },
+    "ctcss_code_required": {
+      "ticks": 540,
+      "factory_priority_ram": 0,
+      "edges": [
+        [
+          110,
+          0,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          120,
+          4,
+          true,
+          true,
+          1,
+          []
+        ],
+        [
+          250,
+          64,
+          true,
+          true,
+          0,
+          [
+            17
+          ]
+        ],
+        [
+          350,
+          8,
+          false,
+          false,
+          0,
+          []
+        ],
+        [
+          5350,
+          0,
+          true,
+          false,
+          1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "ctcss_carrier_only": {
+      "ticks": 540,
+      "factory_priority_ram": 0,
+      "edges": [
+        [
+          110,
+          0,
+          true,
+          false,
+          1,
+          []
+        ],
+        [
+          120,
+          4,
+          true,
+          true,
+          1,
+          []
+        ],
+        [
+          300,
+          8,
+          true,
+          false,
+          1,
+          []
+        ]
+      ]
+    }
+  },
+  "interruption": {
+    "ptt_mode_0": "RX",
+    "ptt_mode_1": "FM",
+    "stop_retry": "passed",
+    "resume_retry": "passed",
+    "exit_hold": "passed",
+    "tune_after_resume": "passed"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "nor_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+  "fixtures": [
+    {
+      "fixture": "archive",
+      "mode": 0,
+      "stock_erased": [
+        "0x10000",
+        "0x13000",
+        "0x15000",
+        "0x1e000"
+      ],
+      "stock_write_requests": 17,
+      "stock_changed": {
+        "0x10000": 18,
+        "0x13000": 48,
+        "0x15000": 10,
+        "0x1e000": 3
+      },
+      "preserved_differences": {},
+      "projected_sha256": "6fa8e4d4fe1db53b88d060eb68687de24289bccaadf239a16f043d49f1fe31e0",
+      "cancel_no_write": true,
+      "arm": {
+        "row": "复位",
+        "prompt": "确认复位? MENU / EXIT",
+        "reboot_aircr": "0x5fa0004",
+        "commands": 37,
+        "stack_bytes": 1092,
+        "cold_state": {
+          "sides": [
+            "VFO",
+            "VFO"
+          ],
+          "hz": [
+            435025000,
+            145025000
+          ],
+          "active": "A",
+          "tuned_hz": 435025000
+        }
+      },
+      "power_cut": {
+        "complete_operations": 35,
+        "cases": 105,
+        "patterns": [
+          "before",
+          "partial_bits",
+          "after"
+        ]
+      }
+    },
+    {
+      "fixture": "archive",
+      "mode": 1,
+      "stock_erased": [
+        "0x0",
+        "0x10000",
+        "0x11000",
+        "0x12000",
+        "0x13000",
+        "0x15000",
+        "0x16000",
+        "0x1e000"
+      ],
+      "stock_write_requests": 35,
+      "stock_changed": {
+        "0x10000": 18,
+        "0x13000": 48,
+        "0x15000": 10,
+        "0x1e000": 3,
+        "0x0": 136,
+        "0x11000": 21,
+        "0x12000": 429,
+        "0x16000": 1036
+      },
+      "preserved_differences": {
+        "0x12000": 32,
+        "0x16000": 384
+      },
+      "projected_sha256": "12cb26f8646c2476eb16c989c382b34db5ab64acc13088f2fc1340927f7e8ffa",
+      "cancel_no_write": true,
+      "arm": {
+        "row": "复位",
+        "prompt": "确认复位? MENU / EXIT",
+        "reboot_aircr": "0x5fa0004",
+        "commands": 105,
+        "stack_bytes": 1092,
+        "cold_state": {
+          "sides": [
+            "VFO",
+            "VFO"
+          ],
+          "hz": [
+            435025000,
+            145025000
+          ],
+          "active": "A",
+          "tuned_hz": 435025000
+        }
+      },
+      "power_cut": {
+        "complete_operations": 103,
+        "cases": 309,
+        "patterns": [
+          "before",
+          "partial_bits",
+          "after"
+        ]
+      }
+    },
+    {
+      "fixture": "mixed",
+      "mode": 0,
+      "stock_erased": [
+        "0x10000",
+        "0x13000",
+        "0x15000",
+        "0x1e000"
+      ],
+      "stock_write_requests": 17,
+      "stock_changed": {
+        "0x10000": 19,
+        "0x13000": 44,
+        "0x15000": 11,
+        "0x1e000": 9
+      },
+      "preserved_differences": {
+        "0x10000": 1,
+        "0x13000": 2,
+        "0x15000": 1,
+        "0x1e000": 2
+      },
+      "projected_sha256": "dbaf9e55f014b7aae44129aa735dc5a824313c089c1d31073c15b7b7379508c9",
+      "cancel_no_write": true,
+      "arm": {
+        "row": "RESET",
+        "prompt": "Confirm? MENU / EXIT",
+        "reboot_aircr": "0x5fa0004",
+        "commands": 37,
+        "stack_bytes": 1092,
+        "cold_state": {
+          "sides": [
+            1,
+            1
+          ],
+          "hz": [
+            430025000,
+            430025000
+          ],
+          "active": "A",
+          "tuned_hz": 430025000
+        }
+      }
+    },
+    {
+      "fixture": "mixed",
+      "mode": 1,
+      "stock_erased": [
+        "0x0",
+        "0x10000",
+        "0x11000",
+        "0x12000",
+        "0x13000",
+        "0x15000",
+        "0x16000",
+        "0x1e000"
+      ],
+      "stock_write_requests": 35,
+      "stock_changed": {
+        "0x10000": 19,
+        "0x13000": 44,
+        "0x15000": 11,
+        "0x1e000": 9,
+        "0x0": 136,
+        "0x11000": 23,
+        "0x12000": 431,
+        "0x16000": 1036
+      },
+      "preserved_differences": {
+        "0x10000": 1,
+        "0x13000": 2,
+        "0x15000": 1,
+        "0x1e000": 2,
+        "0x11000": 2,
+        "0x12000": 34,
+        "0x16000": 384
+      },
+      "projected_sha256": "402273e35c8759553310a42745ae9dcc44987f76234df06c8343d8da4bbe08e0",
+      "cancel_no_write": true,
+      "arm": {
+        "row": "RESET",
+        "prompt": "Confirm? MENU / EXIT",
+        "reboot_aircr": "0x5fa0004",
+        "commands": 109,
+        "stack_bytes": 1092,
+        "cold_state": {
+          "sides": [
+            1,
+            1
+          ],
+          "hz": [
+            434775000,
+            434775000
+          ],
+          "active": "A",
+          "tuned_hz": 434775000
+        }
+      }
+    }
+  ],
+  "invalid_and_foreign": {
+    "invalid_mode_no_writes": true,
+    "write_protected_no_writes": true,
+    "foreign_workspaces": [
+      "0xc0000",
+      "0xc1064",
+      "0xc2fff",
+      "0xc3800"
+    ],
+    "crc_rejects": [
+      "task",
+      "proof",
+      "image"
+    ],
+    "foreign_future_target_preserved": true,
+    "first_claim_power_cuts": [
+      {
+        "operation": 1,
+        "tear": 0,
+        "retry": true
+      },
+      {
+        "operation": 1,
+        "tear": 1,
+        "retry": false
+      },
+      {
+        "operation": 1,
+        "tear": 2,
+        "retry": true
+      },
+      {
+        "operation": 2,
+        "tear": 0,
+        "retry": true
+      },
+      {
+        "operation": 2,
+        "tear": 1,
+        "retry": false
+      },
+      {
+        "operation": 2,
+        "tear": 2,
+        "retry": true
+      }
+    ]
+  },
+  "mutated_patterns": {
+    "fixtures": [
+      "all_ff",
+      "zero",
+      51,
+      101,
+      65001
+    ],
+    "modes": [
+      0,
+      1
+    ],
+    "bytewise_matched": true
+  },
+  "preset_windows": [
+    {
+      "custom": false,
+      "selected_group": 0,
+      "flag": 0,
+      "low": 43000000,
+      "high": 44000000,
+      "stored": [
+        43502500,
+        43502500,
+        43502500,
+        43502500
+      ]
+    },
+    {
+      "custom": false,
+      "selected_group": 1,
+      "flag": 1,
+      "low": 43000000,
+      "high": 44000000,
+      "stored": [
+        42999999,
+        43000000,
+        44000000,
+        44000001
+      ]
+    },
+    {
+      "custom": true,
+      "selected_group": 0,
+      "flag": 0,
+      "low": 43000000,
+      "high": 44000000,
+      "stored": [
+        43502500,
+        43502500,
+        43502500,
+        43502500
+      ]
+    },
+    {
+      "custom": true,
+      "selected_group": 0,
+      "flag": 2,
+      "low": 43000000,
+      "high": 44000000,
+      "stored": [
+        43502500,
+        43000000,
+        44000000,
+        43502500
+      ]
+    },
+    {
+      "custom": true,
+      "selected_group": 1,
+      "flag": 1,
+      "low": 44000000,
+      "high": 43000000,
+      "stored": [
+        42999999,
+        43000000,
+        44000000,
+        44000001
+      ]
+    },
+    {
+      "custom": true,
+      "selected_group": 1,
+      "flag": 1,
+      "low": 0,
+      "high": 0,
+      "stored": [
+        42999999,
+        43000000,
+        44000000,
+        44000001
+      ]
+    },
+    {
+      "custom": true,
+      "selected_group": 1,
+      "flag": 1,
+      "low": 43000000,
+      "high": 44000000,
+      "stored": [
+        43502500,
+        43000000,
+        44000000,
+        43502500
+      ]
+    }
+  ]
+}

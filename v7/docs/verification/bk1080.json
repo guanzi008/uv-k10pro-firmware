@@ -1,0 +1,424 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "cases": [
+    {
+      "region": 0,
+      "saved_step": 0,
+      "actual_step_khz": 100,
+      "vfo_10khz": 8500,
+      "matched_writes": 42
+    },
+    {
+      "region": 0,
+      "saved_step": 1,
+      "actual_step_khz": 100,
+      "vfo_10khz": 8500,
+      "matched_writes": 42
+    },
+    {
+      "region": 0,
+      "saved_step": 2,
+      "actual_step_khz": 100,
+      "vfo_10khz": 8500,
+      "matched_writes": 42
+    },
+    {
+      "region": 0,
+      "saved_step": 255,
+      "actual_step_khz": 100,
+      "vfo_10khz": 8500,
+      "matched_writes": 42
+    },
+    {
+      "region": 1,
+      "saved_step": 0,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 1,
+      "saved_step": 1,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 1,
+      "saved_step": 2,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 1,
+      "saved_step": 255,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 255,
+      "saved_step": 0,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 255,
+      "saved_step": 1,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 255,
+      "saved_step": 2,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    },
+    {
+      "region": 255,
+      "saved_step": 255,
+      "actual_step_khz": 100,
+      "vfo_10khz": 9650,
+      "matched_writes": 42
+    }
+  ],
+  "priority_edges": [
+    [
+      110,
+      [
+        2,
+        577
+      ]
+    ],
+    [
+      5400,
+      [
+        3,
+        32973
+      ]
+    ]
+  ],
+  "presets": {
+    "saved_slot": 1,
+    "post_boot_fm_10khz": 8750,
+    "preset_wrap": [
+      32,
+      1
+    ],
+    "non_fm_data_preserved": true,
+    "reopened_by_side_key": true
+  },
+  "ptt_without_pa": {
+    "two_way_priority": "RX",
+    "broadcast_priority": "FM"
+  },
+  "stock_seek_gate": [
+    {
+      "snr": 0,
+      "rssi": 30,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 1,
+      "rssi": 30,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 30,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 9,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": true,
+      "offset": 100,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 279,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 280,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 3815,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 3816,
+      "last_100khz": 965,
+      "last_offset": 100,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 964,
+      "last_offset": 19,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 964,
+      "last_offset": 20,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 964,
+      "last_offset": 2047,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 964,
+      "last_offset": 2048,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 966,
+      "last_offset": 2047,
+      "accept": false
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 966,
+      "last_offset": 2048,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 966,
+      "last_offset": 4075,
+      "accept": true
+    },
+    {
+      "snr": 2,
+      "rssi": 10,
+      "afc_limit": false,
+      "offset": 100,
+      "last_100khz": 966,
+      "last_offset": 4076,
+      "accept": false
+    }
+  ],
+  "scan_first": {
+    "first_10khz": 9660,
+    "last_10khz": 9690,
+    "samples": 4,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [],
+    "read_count": 6,
+    "matched_nor_bytes": 0,
+    "max_stack_bytes": 800
+  },
+  "scan_no_hit": {
+    "first_10khz": 10790,
+    "last_10khz": 10800,
+    "samples": 2,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [],
+    "read_count": 3,
+    "matched_nor_bytes": 0,
+    "max_stack_bytes": 800
+  },
+  "scan_wrap": {
+    "first_10khz": 8600,
+    "last_10khz": 8600,
+    "samples": 1,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [],
+    "read_count": 3,
+    "matched_nor_bytes": 0,
+    "max_stack_bytes": 784
+  },
+  "scan_collect": {
+    "first_10khz": 8600,
+    "last_10khz": 8600,
+    "samples": 221,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [
+      8600,
+      8620,
+      8660,
+      10800
+    ],
+    "read_count": 226,
+    "matched_nor_bytes": 265,
+    "max_stack_bytes": 2696
+  },
+  "scan_collect_full": {
+    "first_10khz": 8600,
+    "last_10khz": 8600,
+    "samples": 32,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [
+      8600,
+      8610,
+      8620,
+      8630,
+      8640,
+      8650,
+      8660,
+      8670,
+      8680,
+      8690,
+      8700,
+      8710,
+      8720,
+      8730,
+      8740,
+      8750,
+      8760,
+      8770,
+      8780,
+      8790,
+      8800,
+      8810,
+      8820,
+      8830,
+      8840,
+      8850,
+      8860,
+      8870,
+      8880,
+      8890,
+      8900,
+      8910
+    ],
+    "read_count": 65,
+    "matched_nor_bytes": 265,
+    "max_stack_bytes": 2696
+  },
+  "scan_collect_empty": {
+    "first_10khz": 8600,
+    "last_10khz": 9650,
+    "samples": 221,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [],
+    "read_count": 222,
+    "matched_nor_bytes": 265,
+    "max_stack_bytes": 2696
+  },
+  "scan_collect_low_band": {
+    "first_10khz": 7600,
+    "last_10khz": 7600,
+    "samples": 121,
+    "first_delay_ms": 300,
+    "step_delay_ms": 100,
+    "writes": [
+      7600,
+      8800
+    ],
+    "read_count": 124,
+    "matched_nor_bytes": 265,
+    "max_stack_bytes": 2696
+  },
+  "scan_interruptions": {
+    "cancel_before_scan": true,
+    "cancel_with_collected_station": true,
+    "direction_change": true,
+    "read_failed_restores_frequency": true,
+    "call_priority_restarts_settle": true,
+    "ptt_exits_without_saving_or_transmitting": true,
+    "unavailable_journal_preserves_all_presets": true
+  },
+  "scan_storage": {
+    "spi_operations": 41,
+    "power_cuts": 123,
+    "recovery_works_without_bk1080": true,
+    "si4732_arm_recovery": true,
+    "second_old_page_crc_checked": true
+  },
+  "failures": [
+    "missing",
+    "wrong_id",
+    "stuck",
+    "power_down"
+  ],
+  "physical_radio": false
+}

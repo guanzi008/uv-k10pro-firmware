@@ -1,0 +1,283 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "register_and_sector_replay": [
+    {
+      "key": 13,
+      "initial_index": 15,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        17
+      ],
+      "reboot_hz": 435400000
+    },
+    {
+      "key": 13,
+      "initial_index": 1004,
+      "stock_requested_write": [
+        [
+          66240,
+          64,
+          0
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "VFO"
+      ],
+      "reboot_hz": 435037500
+    },
+    {
+      "key": 13,
+      "initial_index": 1007,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "WX-03"
+      ],
+      "reboot_hz": 162475000
+    },
+    {
+      "key": 12,
+      "initial_index": 1007,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "WX-01"
+      ],
+      "reboot_hz": 162550000
+    },
+    {
+      "initial_dual_watch": 0,
+      "main": 0,
+      "watch": 0,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_dual_watch": 1,
+      "main": 1,
+      "watch": 2,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_dual_watch": 2,
+      "main": 0,
+      "watch": 1,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    }
+  ],
+  "snapshot_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+  "factory_backup_replay": [
+    {
+      "key": 13,
+      "initial_index": 15,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        17
+      ],
+      "reboot_hz": 438100000
+    },
+    {
+      "key": 13,
+      "initial_index": 1004,
+      "stock_requested_write": [
+        [
+          66240,
+          64,
+          0
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "VFO"
+      ],
+      "reboot_hz": 435050000
+    },
+    {
+      "key": 13,
+      "initial_index": 1007,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "WX-03"
+      ],
+      "reboot_hz": 162475000
+    },
+    {
+      "key": 12,
+      "initial_index": 1007,
+      "stock_requested_write": [
+        [
+          86016,
+          16,
+          1
+        ]
+      ],
+      "reboot_indices": [
+        23,
+        "WX-01"
+      ],
+      "reboot_hz": 162550000
+    },
+    {
+      "initial_dual_watch": 0,
+      "main": 0,
+      "watch": 0,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_dual_watch": 1,
+      "main": 1,
+      "watch": 2,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    },
+    {
+      "initial_dual_watch": 2,
+      "main": 0,
+      "watch": 1,
+      "stock_requested_write": [
+        [
+          77824,
+          296,
+          1
+        ]
+      ]
+    }
+  ],
+  "v7_arm_keys_and_cold_boot": [
+    {
+      "keys": [
+        10
+      ],
+      "side": "A",
+      "display": [
+        23,
+        16
+      ],
+      "hz": 435550000
+    },
+    {
+      "keys": [
+        17,
+        6,
+        0,
+        1,
+        6,
+        17
+      ],
+      "side": "A",
+      "display": [
+        16,
+        16
+      ],
+      "hz": 145375000
+    },
+    {
+      "keys": [
+        17,
+        7,
+        4,
+        3,
+        5,
+        1,
+        5,
+        0,
+        17
+      ],
+      "side": "A",
+      "display": [
+        "VFO",
+        16
+      ],
+      "hz": 435150000
+    },
+    {
+      "keys": [
+        17,
+        0,
+        0,
+        9
+      ],
+      "side": "A",
+      "display": [
+        "WX-09",
+        16
+      ],
+      "hz": 161775000
+    }
+  ],
+  "spi_fault_replay": {
+    "cut_and_reboot_cases": 231,
+    "busy_erase_ms": 160,
+    "full_sector_neighbor_bytes": 4080,
+    "foreign_areas_rejected": 4,
+    "read_faults": 4,
+    "write_protected": true,
+    "later_factory_changes_preserved": true,
+    "torn_first_owner_read_only": true,
+    "key_lock_and_side_single_commit": true,
+    "radio_switches_single_commit": true,
+    "channel_and_vfo_power_verified": true
+  }
+}

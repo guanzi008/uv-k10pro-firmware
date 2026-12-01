@@ -1,0 +1,23 @@
+{
+  "stock_interval_cases": 7,
+  "gate_cases": {
+    "boot_cable": "RX",
+    "cps_cable": "RX",
+    "menu": "RX",
+    "factory_menu": "RX",
+    "scan": "RX",
+    "carrier": "RX",
+    "low_battery": "RX",
+    "calibration": "RX",
+    "no_band": "RX",
+    "bad_source": "RX",
+    "bad_direction": "RX",
+    "invalid_gap": "RX",
+    "no_fix": "RX",
+    "no_companion": "RX",
+    "clock": "RX",
+    "minimum_gap_and_cable_abort": "4000ms, restored RX"
+  },
+  "first_eligible_after_splash_ms": 2500,
+  "physical_transmission": false
+}

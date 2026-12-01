@@ -1,0 +1,58 @@
+{
+  "enabled": [
+    "APRS",
+    "BK_SPECTRUM",
+    "CW",
+    "DOPPLER",
+    "FT8",
+    "SI4732",
+    "WX"
+  ],
+  "cpu": "ARMv6S-M Thumb (Unicorn Cortex-M0 instruction model)",
+  "flash_bytes": 122224,
+  "static_ram_including_fault_stack_bytes": 12344,
+  "reserved_main_stack_bytes": 3840,
+  "unallocated_ram_bytes": 200,
+  "physical_capture": false,
+  "spectrum": {
+    "bins": 128,
+    "sweep_start_hz": 145100000,
+    "sweep_end_hz": 146687500,
+    "initial_peak_hz": 145787500,
+    "initial_peak_model_dbm": -36,
+    "same_band_tune_transactions": 4,
+    "verified_restore_transactions": 7,
+    "first_complete_sweep_model_ms": 768,
+    "spectrum_screen_thumb_instructions": 39159,
+    "animated_sweeps": 7,
+    "hold_cursor_pan_bus_error_and_nor_fallback": "passed",
+    "pan_frequency_readback_fault_recovery_cases": 2
+  },
+  "doppler_corrected_frequency_hz": 435004360,
+  "cw": "SOS",
+  "ft8_stack_watermark_bytes": 3036,
+  "ft8_capture_block_instructions_96_samples": 214993,
+  "ft8_final_block_and_slot_decode_instructions": 7130225,
+  "ft8_public_recording": "GJ0KYZ RK9AX MO05",
+  "ft8_three_signals": {
+    "decoded": [
+      "CQ G4ABC IO91",
+      "CQ W9XYZ EN51",
+      "CQ K1ABC FN42"
+    ],
+    "visible": [
+      "CQ G4ABC IO91",
+      "CQ W9XYZ EN51"
+    ]
+  },
+  "ft8_deferred_key": {
+    "sync_search_service_points": 120,
+    "maximum_row_cycles_lower_bound": 47165,
+    "keypad_scan_period_ms": 10,
+    "queued_rmc_processed_during_decode": true,
+    "deferred_key": "PTT",
+    "decode_aborted": true,
+    "new_transmission_started": false,
+    "radio_pa_opened": false
+  }
+}

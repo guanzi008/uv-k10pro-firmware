@@ -1,0 +1,109 @@
+{
+  "images": {
+    "Chinese": {
+      "package": {
+        "format": "quansheng-xor128-crc16xmodem",
+        "container_bytes": 120830,
+        "container_sha256": "e9f1779cb1017aeba22dd5d5299c351399bb0ee409ed72e45b7bc203e30f50fd",
+        "version": "8.01.49",
+        "crc16_xmodem": "0x9ba2",
+        "crc_valid": true,
+        "raw": {
+          "format": "raw-cortex-m0plus-application",
+          "bytes": 120812,
+          "sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+          "application_base": "0x08002000",
+          "image_end_exclusive": "0x0801f7ec",
+          "checked_flash_limit": "0x08020000",
+          "initial_sp": "0x20003f20",
+          "reset_vector": "0x080020d5",
+          "vector_count": 48,
+          "reserved_irq30_zero": true,
+          "structural_checks": "passed",
+          "hardware_validation": "not performed by this tool"
+        },
+        "fits_120KiB_application_window": true
+      },
+      "usb_vid_pid": "36b7:0001",
+      "application_replay": {
+        "cps_hello": "8.01.49",
+        "cps_nor_read_addresses": [
+          "0x050000",
+          "0x056300",
+          "0x056c00",
+          "0x0a3e00",
+          "0x0aff80"
+        ],
+        "large_latin_a_nor_reads": [
+          [
+            "0x0567c0",
+            7
+          ],
+          [
+            "0x0567c7",
+            7
+          ]
+        ],
+        "large_zhong_nor_reads": [
+          [
+            "0x07e0a0",
+            16
+          ],
+          [
+            "0x07e0b0",
+            16
+          ]
+        ]
+      }
+    },
+    "English": {
+      "package": {
+        "format": "quansheng-xor128-crc16xmodem",
+        "container_bytes": 118974,
+        "container_sha256": "aa33d01a06c5f013ef46afb6c6a37dd16b15318d0e6409bbadfaba53bdb5ad5b",
+        "version": "8.02.16",
+        "crc16_xmodem": "0xc486",
+        "crc_valid": true,
+        "raw": {
+          "format": "raw-cortex-m0plus-application",
+          "bytes": 118956,
+          "sha256": "061759672cc69a1b00420ce6fae67b0756d3db111f8fa4329cadc940dcd17f17",
+          "application_base": "0x08002000",
+          "image_end_exclusive": "0x0801f0ac",
+          "checked_flash_limit": "0x08020000",
+          "initial_sp": "0x20003e20",
+          "reset_vector": "0x080020d5",
+          "vector_count": 48,
+          "reserved_irq30_zero": true,
+          "structural_checks": "passed",
+          "hardware_validation": "not performed by this tool"
+        },
+        "fits_120KiB_application_window": true
+      },
+      "usb_vid_pid": "36b7:0001",
+      "application_replay": {
+        "cps_hello": "8.02.16",
+        "cps_nor_read_addresses": [
+          "0x050000",
+          "0x056300",
+          "0x056c00",
+          "0x0a3e00",
+          "0x0aff80"
+        ],
+        "large_latin_a_nor_reads": [
+          [
+            "0x0567c0",
+            7
+          ],
+          [
+            "0x0567c7",
+            7
+          ]
+        ],
+        "large_zhong_nor_reads": []
+      }
+    }
+  },
+  "bootloader_available": false,
+  "physical_device": false
+}

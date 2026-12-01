@@ -1,0 +1,110 @@
+{
+  "original_half_second_counts": [
+    {
+      "stored": 0,
+      "half_second_ticks": 17
+    },
+    {
+      "stored": 7,
+      "half_second_ticks": 17
+    },
+    {
+      "stored": 8,
+      "half_second_ticks": 17
+    },
+    {
+      "stored": 9,
+      "half_second_ticks": 19
+    },
+    {
+      "stored": 30,
+      "half_second_ticks": 61
+    },
+    {
+      "stored": 60,
+      "half_second_ticks": 121
+    },
+    {
+      "stored": 126,
+      "half_second_ticks": 253
+    },
+    {
+      "stored": 127,
+      "half_second_ticks": 255
+    },
+    {
+      "stored": 128,
+      "half_second_ticks": 1
+    },
+    {
+      "stored": 129,
+      "half_second_ticks": 3
+    },
+    {
+      "stored": 199,
+      "half_second_ticks": 143
+    },
+    {
+      "stored": 200,
+      "half_second_ticks": 145
+    },
+    {
+      "stored": 201,
+      "half_second_ticks": 145
+    },
+    {
+      "stored": 255,
+      "half_second_ticks": 145
+    }
+  ],
+  "reset_to_menu_timeout": {
+    "50": [
+      0,
+      0
+    ],
+    "100": [
+      17,
+      0
+    ],
+    "200": [
+      17,
+      1
+    ],
+    "3500": [
+      10,
+      1
+    ],
+    "4000": [
+      16,
+      1
+    ],
+    "8000": [
+      8,
+      1
+    ],
+    "11000": [
+      2,
+      1
+    ],
+    "12000": [
+      0,
+      0
+    ],
+    "12500": [
+      0,
+      0
+    ]
+  },
+  "other_pages": {
+    "cancelled": [
+      "channel save",
+      "frequency digits",
+      "shortcut menu"
+    ],
+    "continuous_modes": [
+      7,
+      4
+    ],
+    "cps_cable_ptt_kept_pa_off": true
+  }
+}

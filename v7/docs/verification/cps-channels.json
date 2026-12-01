@@ -1,0 +1,27 @@
+{
+  "usb_device": "36b7:0001",
+  "endpoints": [
+    "0x02 bulk 64",
+    "0x81 bulk 64",
+    "0x83 interrupt 8"
+  ],
+  "stock_configuration_bytes": 75,
+  "cdc_line_baud": 38400,
+  "stock_matched_read_frames": 32,
+  "stock_matched_write_frames": 10,
+  "public_group_read_frames": 202,
+  "public_group_write_frames": 202,
+  "snapshot_active_channels": 24,
+  "upper_channel": 999,
+  "omitted_table_tail_bytes": 25,
+  "malformed_or_out_of_scope_rejections": 27,
+  "public_block_power_loss_cases": 39,
+  "image_write_frames": 9,
+  "image_power_loss_cases": 234,
+  "hello_version": "K10V7",
+  "hello_bulk_packets": [
+    64,
+    0
+  ],
+  "actual_device_connected": false
+}

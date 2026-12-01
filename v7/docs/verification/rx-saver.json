@@ -1,0 +1,1281 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "physical_current_measured": false,
+  "power_amplifier_enabled": false,
+  "cases": {
+    "ratio_0_dual_0": {
+      "ticks": 1029,
+      "state_sha256": "8d595f877c6f088f56ce43f7480fdf43ade62a1de1fb31faa51b81d084716937",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 0,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_0_dual_1": {
+      "ticks": 1059,
+      "state_sha256": "0d70e2d5449dad57982e19dc2645cd8ea6439cdbc58066ffa4a9a2d0c71530ac",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 0,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_1_dual_0": {
+      "ticks": 1059,
+      "state_sha256": "4e261b6bbcd654aa0ff8fce1bfa8d64044f25f260d4275c80d46e413f0019cbe",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 30,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_1_dual_1": {
+      "ticks": 1089,
+      "state_sha256": "ffac9b57b53754edbe28bbd63757aab86d1f45440f1f642644be34ef8039b33b",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 30,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10100,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10700,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10800,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_2_dual_0": {
+      "ticks": 1089,
+      "state_sha256": "240e90c45695195fe783ba83869f17a270cce07d569a92fa17000124da5949f4",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 60,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10800,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_2_dual_1": {
+      "ticks": 1119,
+      "state_sha256": "78a6b5b9584468b2caa1fbdfd7d3a6e58493fc51b047959873aaaf9ad6c98790",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 60,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10700,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10800,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11100,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_3_dual_0": {
+      "ticks": 1119,
+      "state_sha256": "dbd58013e60297ff6c425cfb57972d8cecbbceb076f7d9d2073dffa25cf20472",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 90,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10700,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10800,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11100,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_3_dual_1": {
+      "ticks": 1149,
+      "state_sha256": "3b12ea5354cae401e8caaa9591a49874c4c7d57b65fba7606c6232e1d73006e7",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 90,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10800,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11300,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11400,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_4_dual_0": {
+      "ticks": 1149,
+      "state_sha256": "eb17bd206734367e1cd560e8146bedf6688d508fca5f463104e9df8aa4d3b90b",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 120,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11400,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_4_dual_1": {
+      "ticks": 1179,
+      "state_sha256": "8f4742da101007cdd45250804b813e9c548250ecd6714b44e0d498fbd8d3ba9a",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 120,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11600,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11700,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_255_dual_0": {
+      "ticks": 1149,
+      "state_sha256": "eb17bd206734367e1cd560e8146bedf6688d508fca5f463104e9df8aa4d3b90b",
+      "wake_ticks_from_10s": 30,
+      "sleep_ticks_from_10s": 120,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11400,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ratio_255_dual_1": {
+      "ticks": 1179,
+      "state_sha256": "8f4742da101007cdd45250804b813e9c548250ecd6714b44e0d498fbd8d3ba9a",
+      "wake_ticks_from_10s": 60,
+      "sleep_ticks_from_10s": 120,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10400,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11000,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11600,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          11700,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "voice_single": {
+      "ticks": 2060,
+      "state_sha256": "8eae90d5b8f9d58cb751d6519d174f06955bb9bd2f155a8f7d31f399fcbaca63",
+      "wake_ticks_from_10s": 1030,
+      "sleep_ticks_from_10s": 31,
+      "heard": true,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10220,
+          "receive",
+          435000000,
+          true
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          20500,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "voice_dual": {
+      "ticks": 2060,
+      "state_sha256": "6c549df8605f53b2f83653437ff2655065f2f17175cebe77dedfefae8e883a9c",
+      "wake_ticks_from_10s": 1030,
+      "sleep_ticks_from_10s": 31,
+      "heard": true,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10220,
+          "receive",
+          145375000,
+          true
+        ],
+        [
+          10500,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          20500,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ctcss_carrier": {
+      "ticks": 2060,
+      "state_sha256": "6a35e1996716bf15635c1577f9d6dc361d6171a157eb63d55cbe137520a02c1d",
+      "wake_ticks_from_10s": 1030,
+      "sleep_ticks_from_10s": 31,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10220,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          20500,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "ctcss_call": {
+      "ticks": 2060,
+      "state_sha256": "b23f7d659f4a7098929154ea2732e33584d74a179f11692c386175a56a79067f",
+      "wake_ticks_from_10s": 1030,
+      "sleep_ticks_from_10s": 31,
+      "heard": true,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10220,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          10260,
+          "receive",
+          145375000,
+          true
+        ],
+        [
+          10500,
+          "receive",
+          145375000,
+          false
+        ],
+        [
+          20500,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "short_during_sleep": {
+      "ticks": 2060,
+      "state_sha256": "fc4f98423fbb78953c832bd2473b6f17bd2f5e79e2e2d5e5e15f1b11d10db185",
+      "wake_ticks_from_10s": 350,
+      "sleep_ticks_from_10s": 711,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10800,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10900,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          11700,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          11800,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          12000,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          12100,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          12300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          12400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          12600,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          12700,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          12900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          13000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          13200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          13300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          13500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          13600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          13800,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          13900,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          14100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          14200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          14400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          14500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          14700,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          14800,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          15000,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          15100,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          15300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          15400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          15600,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          15700,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          15900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          16000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          16200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          16300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          16500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          16600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          16800,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          16900,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          17100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          17200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          17400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          17500,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          17700,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          17800,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          18000,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          18100,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          18300,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          18400,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          18600,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          18700,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          18900,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          19000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          19200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          19300,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          19500,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          19600,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          19800,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          19900,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          20100,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          20200,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          20400,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          20500,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "key_interrupt": {
+      "ticks": 2006,
+      "state_sha256": "08f86ff251c0d97e34d47af9ba52af8247618a5c137c6af55e936ab23b2e669e",
+      "wake_ticks_from_10s": 999,
+      "sleep_ticks_from_10s": 8,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10060,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          20050,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "weather_search": {
+      "ticks": 1200,
+      "state_sha256": "25f9481538a05f8028d884e56d2fc94b304779fba73ab1c5468dd49cfb66678e",
+      "wake_ticks_from_10s": 201,
+      "sleep_ticks_from_10s": 0,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "receive",
+          162525000,
+          false
+        ]
+      ]
+    },
+    "menu_blocks_sleep": {
+      "ticks": 1200,
+      "state_sha256": "bcbc45a7940edd32edc4565ea473a5be604052bfc84bf97cade672d6bbea4171",
+      "wake_ticks_from_10s": 201,
+      "sleep_ticks_from_10s": 0,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "receive",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "short_vox_window": {
+      "ticks": 1070,
+      "state_sha256": "45317d07cf16325c3c8aa7df40091acf90a7d6af57f95cc916442b61db4f7684",
+      "wake_ticks_from_10s": 42,
+      "sleep_ticks_from_10s": 29,
+      "heard": false,
+      "edges": [
+        [
+          10000,
+          "sleep",
+          435000000,
+          false
+        ],
+        [
+          10200,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10220,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10240,
+          "receive",
+          435000000,
+          false
+        ],
+        [
+          10620,
+          "sleep",
+          435000000,
+          false
+        ]
+      ]
+    },
+    "memory_scan": {
+      "ticks": 1200,
+      "tuned_hz": [
+        145250000,
+        435025000,
+        435075000,
+        435100000,
+        435550000
+      ],
+      "sleep_ticks_from_10s": 0
+    }
+  }
+}

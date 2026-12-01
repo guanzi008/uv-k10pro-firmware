@@ -1,0 +1,242 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "nor_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+  "stock_v7_matches": {
+    "factory_backup": {
+      "matched_original": true,
+      "check": "selected channel and BK4829 tuning"
+    },
+    "main_0_watch_0": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "A",
+      "tuned_hz": 435550000
+    },
+    "main_1_watch_0": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "B",
+      "tuned_hz": 145375000
+    },
+    "main_1_watch_1": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "A",
+      "tuned_hz": 435550000
+    },
+    "main_0_watch_2": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "B",
+      "tuned_hz": 145375000
+    },
+    "main_1_watch_255": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "A",
+      "tuned_hz": 435550000
+    },
+    "main_255_watch_0": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "A",
+      "tuned_hz": 435550000
+    },
+    "two_vfo": {
+      "sides": [
+        "VFO",
+        "VFO"
+      ],
+      "hz": [
+        119000000,
+        435025000
+      ],
+      "active": "B",
+      "tuned_hz": 435025000
+    },
+    "memory_and_vfo": {
+      "sides": [
+        2,
+        "VFO"
+      ],
+      "hz": [
+        435025000,
+        119025000
+      ],
+      "active": "B",
+      "tuned_hz": 119025000
+    },
+    "vfo_disabled": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "B",
+      "tuned_hz": 145375000
+    },
+    "forced_memory": {
+      "sides": [
+        23,
+        16
+      ],
+      "hz": [
+        435550000,
+        145375000
+      ],
+      "active": "B",
+      "tuned_hz": 145375000
+    },
+    "invalid_memory_bookmark": {
+      "sides": [
+        1,
+        1
+      ],
+      "hz": [
+        435000000,
+        435000000
+      ],
+      "active": "B",
+      "tuned_hz": 435000000
+    },
+    "skip_disabled_band": {
+      "sides": [
+        11,
+        11
+      ],
+      "hz": [
+        145250000,
+        145250000
+      ],
+      "active": "B",
+      "tuned_hz": 145250000
+    },
+    "inline_band_table": {
+      "sides": [
+        11,
+        11
+      ],
+      "hz": [
+        145250000,
+        145250000
+      ],
+      "active": "B",
+      "tuned_hz": 145250000
+    },
+    "absent_group": {
+      "sides": [
+        11,
+        11
+      ],
+      "hz": [
+        145250000,
+        145250000
+      ],
+      "active": "B",
+      "tuned_hz": 145250000
+    },
+    "empty_band_table": {
+      "sides": [
+        17,
+        17
+      ],
+      "hz": [
+        435400000,
+        435400000
+      ],
+      "active": "B",
+      "tuned_hz": 435400000
+    },
+    "band_table_disabled": {
+      "sides": [
+        10,
+        11
+      ],
+      "hz": [
+        435225000,
+        145250000
+      ],
+      "active": "B",
+      "tuned_hz": 145250000
+    },
+    "empty_saved_slot": {
+      "sides": [
+        1,
+        1
+      ],
+      "hz": [
+        435000000,
+        435000000
+      ],
+      "active": "B",
+      "tuned_hz": 435000000
+    },
+    "end_channel": {
+      "sides": [
+        999,
+        999
+      ],
+      "hz": [
+        145375000,
+        145375000
+      ],
+      "active": "B",
+      "tuned_hz": 145375000
+    }
+  },
+  "menu7_saved_vfo_hz": [
+    119000000,
+    435025000
+  ],
+  "v7_blank_fallback": {
+    "sides": [
+      "VFO",
+      "VFO"
+    ],
+    "hz": [
+      145500000,
+      435000000
+    ],
+    "active": "A",
+    "tuned_hz": 145500000
+  }
+}

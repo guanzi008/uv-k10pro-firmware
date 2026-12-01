@@ -1,0 +1,42 @@
+{
+  "input": "MENU, DOWN, CDC SET_CONFIGURATION, CPS handshake/write, EXIT",
+  "same_content": {
+    "sides": [
+      23,
+      16
+    ],
+    "hz": [
+      435550000,
+      145375000
+    ],
+    "active": "A",
+    "tuned_hz": 435550000
+  },
+  "memory_changed": {
+    "sides": [
+      23,
+      16
+    ],
+    "hz": [
+      433125000,
+      145375000
+    ],
+    "active": "A",
+    "tuned_hz": 433125000
+  },
+  "general_and_bookmarks": {
+    "sides": [
+      23,
+      15
+    ],
+    "hz": [
+      433125000,
+      145350000
+    ],
+    "active": "B",
+    "tuned_hz": 145350000
+  },
+  "key_lock": true,
+  "backlight_reload_requests": 1,
+  "side_key_1_action": 12
+}

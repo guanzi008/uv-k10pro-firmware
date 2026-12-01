@@ -1,0 +1,68 @@
+{
+  "physical_transmission": false,
+  "key_edges": 476,
+  "register_writes": {
+    "dtmf_sidetone_0": 320,
+    "dtmf_sidetone_1": 320,
+    "five_0_sidetone_0": 285,
+    "five_0_sidetone_1": 285,
+    "five_1_sidetone_0": 285,
+    "five_1_sidetone_1": 285,
+    "five_2_sidetone_0": 285,
+    "five_2_sidetone_1": 285,
+    "five_3_sidetone_0": 285,
+    "five_3_sidetone_1": 285,
+    "five_4_sidetone_0": 285,
+    "five_4_sidetone_1": 285,
+    "five_5_sidetone_0": 285,
+    "five_5_sidetone_1": 285
+  },
+  "cw_key_edges": 136,
+  "cw_register_writes": {
+    "dtmf_sidetone_0": 304,
+    "dtmf_sidetone_1": 304,
+    "five_sidetone_0": 270,
+    "five_sidetone_1": 270
+  },
+  "interruption": {
+    "no_ptt": true,
+    "releasing_during_prepare": true,
+    "timeout": true,
+    "end_while_digit": true,
+    "other_release": true,
+    "cw_end_during_digit_removes_pa_first": true
+  },
+  "main_gpio": {
+    "keypad_enabled": true,
+    "pa_and_tone_transitions_ms": [
+      [
+        0,
+        false,
+        null
+      ],
+      [
+        390,
+        true,
+        null
+      ],
+      [
+        740,
+        true,
+        [
+          7196,
+          15249
+        ]
+      ],
+      [
+        950,
+        true,
+        null
+      ],
+      [
+        1500,
+        false,
+        null
+      ]
+    ]
+  }
+}

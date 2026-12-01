@@ -1,0 +1,28 @@
+{
+  "local": {
+    "matched_pitch_ticks": 1026,
+    "pa_transitions": [],
+    "returned_rx_hz": 435550000
+  },
+  "radio": {
+    "matched_pitch_ticks": 1026,
+    "pa_transitions": [
+      [
+        512,
+        false
+      ],
+      [
+        1024,
+        true
+      ]
+    ],
+    "returned_rx_hz": 435550000
+  },
+  "guards": [
+    "locked_band",
+    "ptt_abort_requires_release",
+    "band_rechecked_after_silent_phase",
+    "timeout"
+  ],
+  "physical_transmission": false
+}

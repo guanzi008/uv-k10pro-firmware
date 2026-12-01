@@ -1,0 +1,12 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "ordered_radio_profiles": 67,
+  "custom_frequencies_hz_exhaustive": 3151,
+  "irq_characters_compared": 148,
+  "selective_call_sequences": 16,
+  "scan_call_bypass_sequences": 2,
+  "register_irq_bit": 11,
+  "digit_window": 16,
+  "clear_after_half_second_ticks": 5,
+  "hardware_capture": false
+}

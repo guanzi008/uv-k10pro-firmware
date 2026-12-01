@@ -1,0 +1,38 @@
+[
+  {
+    "blank_nor": false,
+    "expected_rf_transitions": 14,
+    "lcd_frames": 43,
+    "nor_reads": 207,
+    "fm_tune_calls": 115,
+    "menu_rows": [
+      "K10 PRO V7   MENU MEM",
+      "1 RF SPECTRUM",
+      "2 SATELLITE / GPS",
+      "3 CW       4 FT8",
+      "5 FM SPECTRUM",
+      "6 MEMORY   7 VFO",
+      "8 MONITOR  9 MODE",
+      "0 WX   UP SCAN   EXIT"
+    ],
+    "feature_key_checks": 12
+  },
+  {
+    "blank_nor": true,
+    "expected_rf_transitions": 2,
+    "lcd_frames": 3,
+    "nor_reads": 42,
+    "fm_tune_calls": 0,
+    "menu_rows": [
+      "K10 PRO V7   MENU MEM",
+      "1 RF SPECTRUM",
+      "2 SATELLITE / GPS",
+      "3 CW       4 FT8",
+      "5 FM SPECTRUM",
+      "6 MEMORY   7 VFO",
+      "8 MONITOR  9 MODE",
+      "0 WX   UP SCAN   EXIT"
+    ],
+    "feature_key_checks": 0
+  }
+]

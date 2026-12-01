@@ -1,0 +1,1347 @@
+{
+  "original_groups": 12,
+  "original_bilingual_item_slots": 360,
+  "named_item_coverage": [
+    {
+      "group": "基本设置",
+      "original_named": 21,
+      "verified": 21,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "信道设置",
+      "original_named": 22,
+      "verified": 22,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "业务设置",
+      "original_named": 16,
+      "verified": 16,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "频率扫描",
+      "original_named": 15,
+      "verified": 15,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "信道扫描",
+      "original_named": 5,
+      "verified": 5,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "DTMF设置",
+      "original_named": 14,
+      "verified": 14,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "5TONE设置",
+      "original_named": 15,
+      "verified": 15,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "NOAA设置",
+      "original_named": 2,
+      "verified": 2,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "APRS设置",
+      "original_named": 29,
+      "verified": 29,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "附件",
+      "original_named": 5,
+      "verified": 5,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "主机信息",
+      "original_named": 5,
+      "verified": 5,
+      "remaining_menu_rows": []
+    },
+    {
+      "group": "特殊设置",
+      "original_named": 11,
+      "verified": 0,
+      "remaining_menu_rows": [
+        "锁频开关",
+        "锁频预案",
+        "发射使能",
+        "频段锁定",
+        "接收开始频率",
+        "接收结束频率",
+        "发射开始频率",
+        "发射结束频率",
+        "加密使能",
+        "空口写频次数",
+        "超高功率"
+      ]
+    }
+  ],
+  "aprs_menu_message_frame_hex": "82a0a88aa6a876828262b0b2b47aae92888a624062ae92888a64406503f03a414131595a2d3135203a4d454e557b3432103d",
+  "compared": [
+    {
+      "group": 0,
+      "row": 0,
+      "label": "省电模式",
+      "address": 77835,
+      "value": 2,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 1,
+      "label": "亮屏设置",
+      "address": 77837,
+      "value": 6,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 2,
+      "label": "按键音",
+      "address": 77840,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 3,
+      "label": "信道显示模式",
+      "address": 77833,
+      "value": 3,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 0,
+      "row": 4,
+      "label": "键盘自动锁定",
+      "address": 77846,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 5,
+      "label": "MIC灵敏度",
+      "address": 77831,
+      "value": 3,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 6,
+      "label": "开机显示",
+      "address": 77847,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 0,
+      "row": 7,
+      "label": "界面复位超时",
+      "address": 77865,
+      "value": 17,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 8,
+      "label": "侧键1短按",
+      "address": 77841,
+      "value": 4,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 9,
+      "label": "侧键1长按",
+      "address": 77842,
+      "value": 5,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 10,
+      "label": "侧键2短按",
+      "address": 77843,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 11,
+      "label": "侧键2长按",
+      "address": 77844,
+      "value": 10,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 12,
+      "label": "侧键3短按",
+      "address": 77870,
+      "value": 3,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 13,
+      "label": "侧键3长按",
+      "address": 77871,
+      "value": 7,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 14,
+      "label": "红色亮度",
+      "address": 77860,
+      "value": 76,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 15,
+      "label": "绿色亮度",
+      "address": 77861,
+      "value": 55,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 16,
+      "label": "蓝色亮度",
+      "address": 77862,
+      "value": 43,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 17,
+      "label": "业务背光指示",
+      "address": 77857,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 0,
+      "row": 18,
+      "label": "时区",
+      "address": 77854,
+      "value": 18,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 19,
+      "label": "语言选择",
+      "address": 77859,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 0,
+      "row": 20,
+      "label": "RESET",
+      "confirmation_cancel": true,
+      "reset_replay": "replay_factory_reset.py"
+    },
+    {
+      "group": 1,
+      "row": 0,
+      "label": "SQL",
+      "address": 983,
+      "value": 8,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 1,
+      "label": "STEP",
+      "address": 974,
+      "value": 8,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 2,
+      "label": "TXP",
+      "address": 976,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 3,
+      "label": "TR CTC/DCS",
+      "address": 970,
+      "value": [
+        1,
+        1035
+      ],
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 4,
+      "label": "R CTC/DCS",
+      "address": 970,
+      "value": [
+        2,
+        309
+      ],
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 5,
+      "label": "T CTC/DCS",
+      "address": 971,
+      "value": [
+        3,
+        19
+      ],
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 6,
+      "label": "SFT-D",
+      "address": 972,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 7,
+      "label": "OFFSET",
+      "address": 964,
+      "value": 60000,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 8,
+      "label": "W/N",
+      "address": 973,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 9,
+      "label": "SCR",
+      "address": 975,
+      "value": 6,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 10,
+      "label": "BCL",
+      "address": 977,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 11,
+      "label": "DEMODE",
+      "address": 981,
+      "value": 2,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 12,
+      "label": "SIGNAL",
+      "address": 1020,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 13,
+      "label": "PTT-ID",
+      "address": 980,
+      "value": 3,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 14,
+      "label": "DECODE",
+      "address": 979,
+      "value": 1,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 15,
+      "label": "SEARCH LIST",
+      "address": 982,
+      "value": 12,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 16,
+      "label": "APRS DECODE",
+      "address": 1021,
+      "value": 1,
+      "stack_bytes": 1060
+    },
+    {
+      "group": 1,
+      "row": 17,
+      "label": "APRS PTT",
+      "address": 968,
+      "value": 2,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 18,
+      "label": "APRS TX CH",
+      "address": 969,
+      "value": 8,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 19,
+      "label": "EDIT NAME",
+      "address": 984,
+      "value": "上海无线电中继台",
+      "stack_bytes": 1864
+    },
+    {
+      "group": 1,
+      "row": 20,
+      "label": "MEM-CH",
+      "target": 999,
+      "stack_bytes": 1888,
+      "cancel_preserved": true,
+      "stock_reboot_b": 999
+    },
+    {
+      "group": 1,
+      "row": 21,
+      "label": "DEL-CH",
+      "target": 999,
+      "stack_bytes": 1800,
+      "cancel_preserved": true,
+      "stock_reboot_b": 1
+    },
+    {
+      "group": 2,
+      "row": 0,
+      "label": "VOX",
+      "address": 77829,
+      "value": 0,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 2,
+      "row": 1,
+      "label": "TDR",
+      "address": 77836,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 2,
+      "label": "DW LOCK",
+      "address": 77858,
+      "value": 9,
+      "stack_bytes": 1864
+    },
+    {
+      "group": 2,
+      "row": 3,
+      "label": "TOT",
+      "address": 77826,
+      "value": 4,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 4,
+      "label": "STE",
+      "address": 77851,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 5,
+      "label": "RP-STE",
+      "address": 77850,
+      "value": 2,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 6,
+      "label": "QUICK CALL",
+      "address": 77838,
+      "value": 999,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 7,
+      "label": "TALK BEEP",
+      "address": 77853,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 8,
+      "label": "ROGER",
+      "address": 77849,
+      "value": 2,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 9,
+      "label": "AL-MOD",
+      "address": 77848,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 10,
+      "label": "SBAR",
+      "address": 77864,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 11,
+      "label": "CW PITCH FREQ",
+      "address": 77874,
+      "value": 987,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 12,
+      "label": "RADIO MODE",
+      "address": 77856,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 13,
+      "label": "FM RANGE",
+      "address": 77872,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 2,
+      "row": 14,
+      "label": "SIDE TONE",
+      "address": 77867,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 2,
+      "row": 15,
+      "label": "DECODE RSP",
+      "address": 77868,
+      "value": 3,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 0,
+      "label": "SC-REV",
+      "address": 77845,
+      "value": 2,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 1,
+      "label": "F1 START FREQ",
+      "address": 65648,
+      "value": 5502500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 2,
+      "label": "F1 END FREQ",
+      "address": 65652,
+      "value": 5500017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 3,
+      "label": "F2 START FREQ",
+      "address": 65776,
+      "value": 11902500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 4,
+      "label": "F2 END FREQ",
+      "address": 65780,
+      "value": 11900017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 5,
+      "label": "F3 START FREQ",
+      "address": 65904,
+      "value": 14502500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 6,
+      "label": "F3 END FREQ",
+      "address": 65908,
+      "value": 14500017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 7,
+      "label": "F4 START FREQ",
+      "address": 66032,
+      "value": 24502500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 8,
+      "label": "F4 END FREQ",
+      "address": 66036,
+      "value": 24500017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 9,
+      "label": "F5 START FREQ",
+      "address": 66160,
+      "value": 36002500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 10,
+      "label": "F5 END FREQ",
+      "address": 66164,
+      "value": 36000017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 11,
+      "label": "F6 START FREQ",
+      "address": 66288,
+      "value": 43502500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 12,
+      "label": "F6 END FREQ",
+      "address": 66292,
+      "value": 43500017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 13,
+      "label": "F7 START FREQ",
+      "address": 66416,
+      "value": 49002500,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 3,
+      "row": 14,
+      "label": "F7 END FREQ",
+      "address": 66420,
+      "value": 49000017,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 4,
+      "row": 0,
+      "label": "SEL LIST",
+      "list": 32,
+      "value": 32,
+      "stack_bytes": 164
+    },
+    {
+      "group": 4,
+      "row": 1,
+      "label": "EDIT LIST",
+      "list": 32,
+      "value": 16,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 4,
+      "row": 2,
+      "label": "PRO 1 CHAN",
+      "list": 32,
+      "value": 1000,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 4,
+      "row": 3,
+      "label": "PRO 2 CHAN",
+      "list": 32,
+      "value": 16,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 4,
+      "row": 4,
+      "label": "EDIT NAME",
+      "list": 32,
+      "value": "短波中继试验列表",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 0,
+      "label": "LOCAL ID",
+      "address": 77944,
+      "value": "007",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 1,
+      "label": "UPCODE",
+      "address": 77960,
+      "value": "12ABCD*#012345",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 2,
+      "label": "DWCODE",
+      "address": 77992,
+      "value": "#*D3",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 3,
+      "label": "GRPCODE",
+      "address": 77920,
+      "value": "#",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 4,
+      "label": "DELIMITER",
+      "address": 77888,
+      "value": "-",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 5,
+      "label": "HOLD TIME",
+      "address": 77924,
+      "value": 47,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 6,
+      "label": "PRE TIME",
+      "address": 77928,
+      "value": 311,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 7,
+      "label": "1ST TIME",
+      "address": 77932,
+      "value": 117,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 8,
+      "label": "ON TIME",
+      "address": 77936,
+      "value": 103,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 9,
+      "label": "OFF TIME",
+      "address": 77940,
+      "value": 137,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 5,
+      "row": 10,
+      "label": "SEL CONTACT",
+      "picker_cancel": true,
+      "ptt_replay": "replay_selected_contact.py"
+    },
+    {
+      "group": 5,
+      "row": 11,
+      "label": "EDIT CONTACT",
+      "address": 106856,
+      "slot": 16,
+      "cancel_preserves_table": true,
+      "stock_slot_valid": true,
+      "stock_write_matches_all_24_bytes": true
+    },
+    {
+      "group": 5,
+      "row": 12,
+      "label": "DEL CONTACT",
+      "address": 106856,
+      "slot": 16,
+      "cancel_preserves_table": true,
+      "stock_slot_valid": false,
+      "stock_write_matches_all_24_bytes": true
+    },
+    {
+      "group": 5,
+      "row": 13,
+      "label": "*# TIME",
+      "address": 77890,
+      "value": 793,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 0,
+      "label": "LOCAL ID",
+      "address": 77952,
+      "value": "081",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 1,
+      "label": "UPCODE",
+      "address": 77976,
+      "value": "001ABCDE",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 2,
+      "label": "DWCODE",
+      "address": 78008,
+      "value": "EE9",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 3,
+      "label": "GRPCODE",
+      "address": 77922,
+      "value": "D",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 4,
+      "label": "REPEAT TONE",
+      "address": 77904,
+      "value": "B",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 5,
+      "label": "HOLD TIME",
+      "address": 77925,
+      "value": 36,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 6,
+      "label": "PRE TIME",
+      "address": 77930,
+      "value": 702,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 7,
+      "label": "1ST TIME",
+      "address": 77934,
+      "value": 197,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 8,
+      "label": "ON TIME",
+      "address": 77938,
+      "value": 199,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 9,
+      "label": "OFF TIME",
+      "address": 77942,
+      "value": 0,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 6,
+      "row": 10,
+      "label": "SEL CONTACT",
+      "picker_cancel": true,
+      "ptt_replay": "replay_selected_contact.py"
+    },
+    {
+      "group": 6,
+      "row": 11,
+      "label": "EDIT CONTACT",
+      "address": 108904,
+      "slot": 16,
+      "cancel_preserves_table": true,
+      "stock_slot_valid": true,
+      "stock_write_matches_all_24_bytes": true
+    },
+    {
+      "group": 6,
+      "row": 12,
+      "label": "DEL CONTACT",
+      "address": 108904,
+      "slot": 16,
+      "cancel_preserves_table": true,
+      "stock_slot_valid": false,
+      "stock_write_matches_all_24_bytes": true
+    },
+    {
+      "group": 6,
+      "row": 13,
+      "label": "STANDARD",
+      "address": 77906,
+      "value": 5,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 6,
+      "row": 14,
+      "label": "SYM FREQ",
+      "address": 78068,
+      "value": 3456,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 7,
+      "row": 0,
+      "label": "SCAN",
+      "address": 77827,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 7,
+      "row": 1,
+      "label": "SQL",
+      "address": 77825,
+      "value": 7,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 0,
+      "label": "POS INTER",
+      "address": 122883,
+      "value": 48,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 1,
+      "label": "POS PERIOD",
+      "address": 122914,
+      "value": 6013,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 2,
+      "label": "POS SND FORMAT",
+      "address": 122916,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 3,
+      "label": "POS SOURCE",
+      "address": 122885,
+      "value": 2,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 4,
+      "label": "SIDE TONE",
+      "address": 122888,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 8,
+      "row": 5,
+      "label": "SMS ACK ID",
+      "address": 122884,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 8,
+      "row": 6,
+      "label": "SMS AUTO REPLY",
+      "address": 122917,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 8,
+      "row": 7,
+      "label": "SMS REPLY DELAY",
+      "address": 122918,
+      "value": 7,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 8,
+      "label": "W/N",
+      "address": 122889,
+      "value": 1,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 9,
+      "label": "T CTC/DCS",
+      "address": 122890,
+      "value": [
+        3,
+        309
+      ],
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 10,
+      "label": "TXP",
+      "address": 122891,
+      "value": 1,
+      "stack_bytes": 1236
+    },
+    {
+      "group": 8,
+      "row": 11,
+      "label": "PRE TIME",
+      "address": 122892,
+      "value": 731,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 12,
+      "label": "LOCAL CALLSIGN",
+      "address": 122920,
+      "value": "AA1XYZ",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 13,
+      "label": "LOCAL SSID",
+      "address": 122894,
+      "value": 13,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 14,
+      "label": "TOCALL CALLSIGN",
+      "address": 122928,
+      "value": "APTEST",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 15,
+      "label": "TOCALL SSID",
+      "address": 122895,
+      "value": 11,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 16,
+      "label": "SIGNAL PATH",
+      "address": 122936,
+      "value": "WIDE1-1,WIDE2-2",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 8,
+      "row": 17,
+      "label": "SYMBOL",
+      "address": 122886,
+      "value": 123,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 9,
+      "row": 0,
+      "label": "GNSS",
+      "address": 77863,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 9,
+      "row": 1,
+      "label": "POSTION",
+      "expired_fix_hidden": true,
+      "read_only": true,
+      "rx_hz": 438900000
+    },
+    {
+      "group": 9,
+      "row": 2,
+      "label": "BT",
+      "address": 77852,
+      "value": 0,
+      "stack_bytes": 2040
+    },
+    {
+      "group": 9,
+      "row": 3,
+      "label": "BT VER",
+      "read_only": true
+    },
+    {
+      "group": 9,
+      "row": 4,
+      "label": "BT POS",
+      "read_only": true
+    },
+    {
+      "group": 10,
+      "row": 0,
+      "label": "HOST NAME",
+      "address": 78104,
+      "value": "上海无线电中继台"
+    },
+    {
+      "group": 10,
+      "row": 1,
+      "label": "LOGO1",
+      "address": 78072,
+      "value": "泉盛手台测试台7",
+      "boot_frame_sha256": "d727b02357be60bd3ac46f318aae0432eef3944fc30ea36e0e9a16185a440204",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 10,
+      "row": 2,
+      "label": "LOGO2",
+      "address": 78088,
+      "value": "欢迎使用对讲机7",
+      "boot_frame_sha256": "5d564ec3f812b0fd4199fea73e29aea992830b6c6e7b9be77b61b6361a3c3649",
+      "stack_bytes": 2040
+    },
+    {
+      "group": 10,
+      "row": 3,
+      "label": "TIME",
+      "rtc_local": "2024-02-29 00:00:01",
+      "invalid_partial_cancel_preserved": true
+    },
+    {
+      "group": 10,
+      "row": 4,
+      "label": "VERSION",
+      "value": "K10V7",
+      "read_only": true
+    },
+    {
+      "group": 8,
+      "row": 18,
+      "label": "FIXED POS",
+      "cancel_preserves_all_fields": true,
+      "altitude_and_coordinate_limits_checked": true,
+      "frames_from_saved_nor": {
+        "APRS": "82a0a88aa6a86682826282848678ae92888a62406303f021333435362e3739532f31383030302e3030573e3030302f3030302f413d303032333937204b313097f2",
+        "Mic-E": "a668aa6caeb03082826282848678ae92888a62406303f0276c581c6c201c3e2f223b757d5eec"
+      }
+    },
+    {
+      "group": 8,
+      "row": 19,
+      "label": "EDIT SMS",
+      "review_cancelled_without_tx": true,
+      "confirmed_frame_matches_stock": true,
+      "frame_bytes": 40
+    },
+    {
+      "group": 8,
+      "row": 20,
+      "label": "SMS INBOX",
+      "stock_ring_count": 2,
+      "empty_page_checked": true,
+      "read_only": true
+    },
+    {
+      "group": 8,
+      "row": 22,
+      "label": "SMS OUTBOX",
+      "stock_ring_count": 2,
+      "empty_page_checked": true,
+      "read_only": true
+    },
+    {
+      "group": 8,
+      "row": 25,
+      "label": "INFO BOX",
+      "stock_ring_count": 2,
+      "empty_page_checked": true,
+      "read_only": true
+    },
+    {
+      "group": 8,
+      "row": 27,
+      "label": "FILTER",
+      "address": 122887,
+      "mask": 132,
+      "checked_types": 8,
+      "cancel_preserved": true,
+      "stock_packet_filter_matches": 3,
+      "next_report_address": 139776,
+      "checked_languages": [
+        "中文",
+        "English"
+      ]
+    },
+    {
+      "group": 8,
+      "row": 28,
+      "label": "AUTO REPLY TEXT",
+      "address": 123080,
+      "stock_readback_bytes": 48
+    },
+    {
+      "group": 8,
+      "row": 21,
+      "label": "CLEAR INBOX",
+      "stock_erase_addresses": [
+        155648,
+        159744,
+        163840,
+        167936
+      ],
+      "cold_start_count": 0,
+      "cancel_checked": true,
+      "empty_clear_no_writes": true
+    },
+    {
+      "group": 8,
+      "row": 23,
+      "label": "CLEAR OUTBOX",
+      "stock_erase_addresses": [
+        172032,
+        176128,
+        180224,
+        184320
+      ],
+      "cold_start_count": 0,
+      "cancel_checked": true,
+      "empty_clear_no_writes": true
+    },
+    {
+      "group": 8,
+      "row": 26,
+      "label": "CLEAR INFO BOX",
+      "stock_erase_addresses": [
+        139264,
+        143360,
+        147456,
+        151552
+      ],
+      "cold_start_count": 0,
+      "cancel_checked": true,
+      "empty_clear_no_writes": true
+    },
+    {
+      "group": 8,
+      "row": 24,
+      "label": "PRESET SMS",
+      "first_empty_hides_later_slots": true,
+      "stock_count": 64,
+      "stock_preview_bytes": 22,
+      "full_draft_bytes": 48,
+      "whole_glyph_delete": true,
+      "confirmed_frame_matches_stock": true
+    }
+  ],
+  "contacts": {
+    "long_pc_fields_preserved": true,
+    "empty_id_rejected": true,
+    "slot_zero_rejected": true,
+    "ptt_exit_preserves_sector": true
+  },
+  "memory_selection": {
+    "vfo_b_saved_hz": 435125000,
+    "both_sides_follow_deleted": true,
+    "last_channel_restores_vfo": true,
+    "next_edit_uses_restored_slot": true,
+    "ptt_cancel_no_write_or_tx": true,
+    "occupied_journal_preserved": true
+  },
+  "cancel_preserved": true,
+  "ptt_exit_to_rx": true,
+  "reboot_language": "English",
+  "vfo_b_edit_preserves_a": true
+}

@@ -1,0 +1,43 @@
+{
+  "stock_sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "regions_and_modes": [
+    {
+      "frequency_10kHz": 7625,
+      "step_10kHz": 5,
+      "preset": null
+    },
+    {
+      "frequency_10kHz": 7708,
+      "step_10kHz": 5,
+      "preset": 10
+    },
+    {
+      "frequency_10kHz": 8620,
+      "step_10kHz": 10,
+      "preset": null
+    },
+    {
+      "frequency_10kHz": 8708,
+      "step_10kHz": 10,
+      "preset": 10
+    },
+    {
+      "frequency_10kHz": 8620,
+      "step_10kHz": 10,
+      "preset": null
+    },
+    {
+      "frequency_10kHz": 8708,
+      "step_10kHz": 10,
+      "preset": 10
+    }
+  ],
+  "archived_nor_fm": {
+    "frequency_10kHz": 9780,
+    "step_10kHz": 10,
+    "preset": 8
+  },
+  "reboot_MHz": 87.5,
+  "preset_save_slot": 32,
+  "physical_radio": false
+}

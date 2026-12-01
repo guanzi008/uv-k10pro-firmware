@@ -1,0 +1,5 @@
+{
+  "signed_divmod_cases": 4321,
+  "unsigned_divmod_cases": 4292,
+  "compared_toolchain_elf": true
+}

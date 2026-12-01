@@ -1,0 +1,71 @@
+{
+  "physical_transmission": false,
+  "time_unit": "ms",
+  "tick_comparisons": 3231,
+  "pa_edges": {
+    "one_syllable": [
+      [
+        210,
+        true
+      ],
+      [
+        1850,
+        false
+      ]
+    ],
+    "pulse_190ms": [],
+    "restart_open_debounce": [
+      [
+        350,
+        true
+      ],
+      [
+        2140,
+        false
+      ]
+    ],
+    "short_voice_during_hang": [
+      [
+        210,
+        true
+      ],
+      [
+        1750,
+        false
+      ]
+    ],
+    "qualified_voice_during_hang": [
+      [
+        210,
+        true
+      ],
+      [
+        2160,
+        false
+      ]
+    ],
+    "disabled": [],
+    "machine_inhibits": [],
+    "dual_watch_voice": [
+      [
+        210,
+        true
+      ],
+      [
+        1850,
+        false
+      ]
+    ],
+    "both_irq_bits": []
+  },
+  "interlocks": {
+    "pc13": "cut_and_requires_new_voice",
+    "menu": "no_pa",
+    "carrier": "no_pa",
+    "invalid_irq": "cut_and_requires_new_voice",
+    "timeout": "cut_and_requires_new_voice",
+    "receiver": "no_pa",
+    "no_boot_release": "no_pa",
+    "bad_battery": "no_pa"
+  }
+}

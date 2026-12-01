@@ -1,0 +1,706 @@
+[
+  {
+    "enabled": [
+      "BK1080"
+    ],
+    "app_bytes": 69624,
+    "static_ram_with_fault_stack": 2152,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080"
+    ],
+    "app_bytes": 90092,
+    "static_ram_with_fault_stack": 3112,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "WX"
+    ],
+    "app_bytes": 71032,
+    "static_ram_with_fault_stack": 2168,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "WX"
+    ],
+    "app_bytes": 91520,
+    "static_ram_with_fault_stack": 3120,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "FT8"
+    ],
+    "app_bytes": 85624,
+    "static_ram_with_fault_stack": 11896,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "FT8"
+    ],
+    "app_bytes": 98712,
+    "static_ram_with_fault_stack": 12008,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 87020,
+    "static_ram_with_fault_stack": 11912,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 100148,
+    "static_ram_with_fault_stack": 12024,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW"
+    ],
+    "app_bytes": 74948,
+    "static_ram_with_fault_stack": 2552,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW"
+    ],
+    "app_bytes": 91880,
+    "static_ram_with_fault_stack": 3104,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "WX"
+    ],
+    "app_bytes": 76336,
+    "static_ram_with_fault_stack": 2568,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "WX"
+    ],
+    "app_bytes": 93332,
+    "static_ram_with_fault_stack": 3120,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "FT8"
+    ],
+    "app_bytes": 86744,
+    "static_ram_with_fault_stack": 11888,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "FT8"
+    ],
+    "app_bytes": 99952,
+    "static_ram_with_fault_stack": 12000,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 88132,
+    "static_ram_with_fault_stack": 11904,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 101396,
+    "static_ram_with_fault_stack": 12016,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "DOPPLER"
+    ],
+    "app_bytes": 88780,
+    "static_ram_with_fault_stack": 2848,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "DOPPLER"
+    ],
+    "app_bytes": 102900,
+    "static_ram_with_fault_stack": 3368,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 90184,
+    "static_ram_with_fault_stack": 2864,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 104328,
+    "static_ram_with_fault_stack": 3384,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 97868,
+    "static_ram_with_fault_stack": 12152,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 110988,
+    "static_ram_with_fault_stack": 12264,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 99280,
+    "static_ram_with_fault_stack": 12168,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 112520,
+    "static_ram_with_fault_stack": 12280,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "DOPPLER"
+    ],
+    "app_bytes": 90916,
+    "static_ram_with_fault_stack": 3240,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "DOPPLER"
+    ],
+    "app_bytes": 104236,
+    "static_ram_with_fault_stack": 3368,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 92344,
+    "static_ram_with_fault_stack": 3256,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 105672,
+    "static_ram_with_fault_stack": 3384,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 99044,
+    "static_ram_with_fault_stack": 12152,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 112180,
+    "static_ram_with_fault_stack": 12264,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 100456,
+    "static_ram_with_fault_stack": 12168,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "CW",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 113704,
+    "static_ram_with_fault_stack": 12280,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM"
+    ],
+    "app_bytes": 73812,
+    "static_ram_with_fault_stack": 2472,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM"
+    ],
+    "app_bytes": 93756,
+    "static_ram_with_fault_stack": 3416,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "WX"
+    ],
+    "app_bytes": 75076,
+    "static_ram_with_fault_stack": 2480,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "WX"
+    ],
+    "app_bytes": 95184,
+    "static_ram_with_fault_stack": 3432,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "FT8"
+    ],
+    "app_bytes": 89600,
+    "static_ram_with_fault_stack": 11912,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "FT8"
+    ],
+    "app_bytes": 102752,
+    "static_ram_with_fault_stack": 12016,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 90972,
+    "static_ram_with_fault_stack": 11928,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 104172,
+    "static_ram_with_fault_stack": 12032,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW"
+    ],
+    "app_bytes": 78884,
+    "static_ram_with_fault_stack": 2864,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW"
+    ],
+    "app_bytes": 95840,
+    "static_ram_with_fault_stack": 3424,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "WX"
+    ],
+    "app_bytes": 80240,
+    "static_ram_with_fault_stack": 2888,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "WX"
+    ],
+    "app_bytes": 97260,
+    "static_ram_with_fault_stack": 3440,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "FT8"
+    ],
+    "app_bytes": 90808,
+    "static_ram_with_fault_stack": 11912,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "FT8"
+    ],
+    "app_bytes": 103960,
+    "static_ram_with_fault_stack": 12016,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 92188,
+    "static_ram_with_fault_stack": 11928,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 105388,
+    "static_ram_with_fault_stack": 12032,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER"
+    ],
+    "app_bytes": 92972,
+    "static_ram_with_fault_stack": 3176,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER"
+    ],
+    "app_bytes": 107100,
+    "static_ram_with_fault_stack": 3696,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 94368,
+    "static_ram_with_fault_stack": 3192,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 108528,
+    "static_ram_with_fault_stack": 3712,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 101996,
+    "static_ram_with_fault_stack": 12176,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 115148,
+    "static_ram_with_fault_stack": 12280,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 103416,
+    "static_ram_with_fault_stack": 12184,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 116584,
+    "static_ram_with_fault_stack": 12296,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER"
+    ],
+    "app_bytes": 95060,
+    "static_ram_with_fault_stack": 3576,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER"
+    ],
+    "app_bytes": 108468,
+    "static_ram_with_fault_stack": 3688,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 96472,
+    "static_ram_with_fault_stack": 3592,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "WX"
+    ],
+    "app_bytes": 109872,
+    "static_ram_with_fault_stack": 3704,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 103132,
+    "static_ram_with_fault_stack": 12168,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "FT8"
+    ],
+    "app_bytes": 116284,
+    "static_ram_with_fault_stack": 12280,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 104544,
+    "static_ram_with_fault_stack": 12184,
+    "checked_keys_and_exits": 14
+  },
+  {
+    "enabled": [
+      "APRS",
+      "BK1080",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "FT8",
+      "WX"
+    ],
+    "app_bytes": 117696,
+    "static_ram_with_fault_stack": 12296,
+    "checked_keys_and_exits": 14
+  }
+]

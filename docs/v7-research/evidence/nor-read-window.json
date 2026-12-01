@@ -1,0 +1,93 @@
+{
+  "scope": "CPU replay with simulated NOR and GPIO",
+  "results": {
+    "stock_8.01.49": {
+      "cps_reads": [
+        {
+          "transport": 0,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        },
+        {
+          "transport": 1,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        },
+        {
+          "transport": 2,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        }
+      ],
+      "spi_headers": {
+        "0x200000": "03 20 00 00",
+        "0x3fffff": "03 3f ff ff"
+      }
+    },
+    "v6_8.01.49": {
+      "cps_reads": [
+        {
+          "transport": 0,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        },
+        {
+          "transport": 1,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        },
+        {
+          "transport": 2,
+          "reads_and_replies": [
+            "0x0",
+            "0x1fef80"
+          ],
+          "requests_without_reply": [
+            "0x1ff000",
+            "0x200000",
+            "0x3fff80"
+          ]
+        }
+      ],
+      "spi_headers": {
+        "0x200000": "03 20 00 00",
+        "0x3fffff": "03 3f ff ff"
+      }
+    }
+  }
+}

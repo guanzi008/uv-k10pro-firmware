@@ -1,0 +1,13 @@
+{
+  "firmware": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "uart_nmea_to_rf_frames": 1,
+  "preset_index_fix_and_stock_rf_parameters": 8,
+  "companion_and_keypad_cases": 3,
+  "ordinary_channel_carrier_cases": 4,
+  "stock_adc_receptions_and_fcs_rejections": 2,
+  "position_frames": 48,
+  "message_frames": 24,
+  "tim16_symbols": 4192,
+  "adc_panel_receptions": 3,
+  "result": "pass"
+}

@@ -1,0 +1,122 @@
+{
+  "stock": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+  "offset": "0x1301d",
+  "cases": {
+    "value_0_id_0_five_0_sidetone_0_roger_0": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [],
+      "start_register_writes": 0,
+      "ending_register_writes": 7,
+      "tx_release_ms": 350
+    },
+    "value_2_id_0_five_0_sidetone_0_roger_0": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [],
+      "start_register_writes": 0,
+      "ending_register_writes": 7,
+      "tx_release_ms": 350
+    },
+    "value_255_id_0_five_0_sidetone_0_roger_0": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [],
+      "start_register_writes": 0,
+      "ending_register_writes": 7,
+      "tx_release_ms": 350
+    },
+    "value_1_id_0_five_0_sidetone_0_roger_0": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [
+        [
+          325,
+          113,
+          15486
+        ],
+        [
+          497,
+          113,
+          12905
+        ]
+      ],
+      "start_register_writes": 22,
+      "ending_register_writes": 7,
+      "tx_release_ms": 350
+    },
+    "value_1_id_1_five_0_sidetone_0_roger_1": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [
+        [
+          1000,
+          113,
+          15486
+        ],
+        [
+          1172,
+          113,
+          12905
+        ]
+      ],
+      "start_register_writes": 58,
+      "ending_register_writes": 22,
+      "tx_release_ms": 560
+    },
+    "value_1_id_3_five_1_sidetone_1_roger_2": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [
+        [
+          700,
+          113,
+          15486
+        ],
+        [
+          872,
+          113,
+          12905
+        ]
+      ],
+      "start_register_writes": 46,
+      "ending_register_writes": 46,
+      "tx_release_ms": 912
+    },
+    "value_1_id_2_five_0_sidetone_1_roger_1": {
+      "physical_gpio": true,
+      "tone_words_at_ms": [
+        [
+          325,
+          113,
+          15486
+        ],
+        [
+          497,
+          113,
+          12905
+        ]
+      ],
+      "start_register_writes": 22,
+      "ending_register_writes": 52,
+      "tx_release_ms": 1222
+    }
+  },
+  "guards": {
+    "busy": "RX",
+    "battery": "RX",
+    "inhibited_band": "RX",
+    "held_from_boot": "RX",
+    "released_during_prepare": "RX",
+    "VOX": "no permission tone",
+    "1750": "no permission tone",
+    "TOT_while_playing": "RX",
+    "DTMF_while_playing": "ignored",
+    "stock_no_physical_PTT_latch": "no permission tone"
+  },
+  "early_release_ms": {
+    "5": "RX",
+    "324": "RX",
+    "326": "RX",
+    "376": "RX",
+    "379": "RX",
+    "425": "RX",
+    "450": "RX",
+    "490": "RX",
+    "511": "RX"
+  }
+}

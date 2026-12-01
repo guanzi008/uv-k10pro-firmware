@@ -1,0 +1,483 @@
+{
+  "toolchain": "Arm GNU Toolchain 14.3.Rel1",
+  "physical_radio": false,
+  "package": {
+    "format": "quansheng-xor128-crc16xmodem",
+    "container_bytes": 122242,
+    "container_sha256": "7394601878324698ba31bfe0ced182585a6b1e596f23dccafcd0f3b5c61810ea",
+    "version": "K10V7",
+    "crc16_xmodem": "0x41d8",
+    "crc_valid": true,
+    "raw": {
+      "format": "raw-cortex-m0plus-application",
+      "bytes": 122224,
+      "sha256": "0e8565659fcb5977a6c6f34aa52e1be1393efb3b11e3a18ef4c0b019c64f69b3",
+      "application_base": "0x08002000",
+      "image_end_exclusive": "0x0801fd70",
+      "checked_flash_limit": "0x08020000",
+      "initial_sp": "0x20004000",
+      "reset_vector": "0x0801caf1",
+      "vector_count": 48,
+      "reserved_irq30_zero": true,
+      "structural_checks": "passed",
+      "hardware_validation": "not performed by this tool"
+    },
+    "fits_project_flash_limit": true
+  },
+  "receiver": {
+    "enabled": [
+      "APRS",
+      "BK_SPECTRUM",
+      "CW",
+      "DOPPLER",
+      "FT8",
+      "SI4732",
+      "WX"
+    ],
+    "cpu": "ARMv6S-M Thumb (Unicorn Cortex-M0 instruction model)",
+    "flash_bytes": 122224,
+    "static_ram_including_fault_stack_bytes": 12344,
+    "reserved_main_stack_bytes": 3840,
+    "unallocated_ram_bytes": 200,
+    "physical_capture": false,
+    "spectrum": {
+      "bins": 128,
+      "sweep_start_hz": 145100000,
+      "sweep_end_hz": 146687500,
+      "initial_peak_hz": 145787500,
+      "initial_peak_model_dbm": -36,
+      "same_band_tune_transactions": 4,
+      "verified_restore_transactions": 7,
+      "first_complete_sweep_model_ms": 768,
+      "spectrum_screen_thumb_instructions": 39159,
+      "animated_sweeps": 7,
+      "hold_cursor_pan_bus_error_and_nor_fallback": "passed",
+      "pan_frequency_readback_fault_recovery_cases": 2
+    },
+    "doppler_corrected_frequency_hz": 435004360,
+    "cw": "SOS",
+    "ft8_stack_watermark_bytes": 3036,
+    "ft8_capture_block_instructions_96_samples": 214993,
+    "ft8_final_block_and_slot_decode_instructions": 7130225,
+    "ft8_public_recording": "GJ0KYZ RK9AX MO05",
+    "ft8_three_signals": {
+      "decoded": [
+        "CQ G4ABC IO91",
+        "CQ W9XYZ EN51",
+        "CQ K1ABC FN42"
+      ],
+      "visible": [
+        "CQ G4ABC IO91",
+        "CQ W9XYZ EN51"
+      ]
+    },
+    "ft8_deferred_key": {
+      "sync_search_service_points": 120,
+      "maximum_row_cycles_lower_bound": 47165,
+      "keypad_scan_period_ms": 10,
+      "queued_rmc_processed_during_decode": true,
+      "deferred_key": "PTT",
+      "decode_aborted": true,
+      "new_transmission_started": false,
+      "radio_pa_opened": false
+    }
+  },
+  "linked_application_limit": "0x0801fd9c",
+  "bytes_free_in_linked_application": 44,
+  "second_clean_build_matches_raw_and_container": true,
+  "size_and_ft8_cost_comparison": {
+    "separate_objects": {
+      "flash_bytes": 116768,
+      "static_ram_including_fault_stack_bytes": 11512,
+      "ft8_stack_watermark_bytes": 2476,
+      "ft8_capture_block_instructions_96_samples": 217687,
+      "ft8_final_block_and_slot_decode_instructions": 7131898
+    },
+    "ft8_only_lto": {
+      "flash_bytes": 115784,
+      "static_ram_including_fault_stack_bytes": 11512,
+      "ft8_stack_watermark_bytes": 2324,
+      "ft8_capture_block_instructions_96_samples": 217687,
+      "ft8_final_block_and_slot_decode_instructions": 7278373
+    },
+    "dsp_and_bk_lto": {
+      "flash_bytes": 114832,
+      "static_ram_including_fault_stack_bytes": 11520,
+      "ft8_stack_watermark_bytes": 2324,
+      "ft8_capture_block_instructions_96_samples": 290647,
+      "ft8_final_block_and_slot_decode_instructions": 7314860
+    },
+    "selected_with_inline_q14": {
+      "flash_bytes": 114728,
+      "static_ram_including_fault_stack_bytes": 11520,
+      "ft8_stack_watermark_bytes": 2324,
+      "ft8_capture_block_instructions_96_samples": 217687,
+      "ft8_final_block_and_slot_decode_instructions": 7278373
+    }
+  },
+  "verified_targets": {
+    "all_features": [
+      "arm",
+      "cps",
+      "test",
+      "verify",
+      "compare-stock",
+      "128 feature configurations"
+    ],
+    "all_features_off": [
+      "arm",
+      "cps",
+      "test",
+      "verify"
+    ],
+    "keypad_off": [
+      "arm",
+      "cps",
+      "test",
+      "verify"
+    ]
+  },
+  "all_seven_off_application_bytes": 65048,
+  "keypad_off_application_bytes": 121464,
+  "feature_configurations_verified": 128,
+  "feature_key_and_exit_checks": 1792,
+  "size_and_ft8_cost_comparison_baseline": "b354dfd",
+  "application_window_bytes_after_v6": 612,
+  "application_transfer_blocks": 478,
+  "source_commit": "f18ac23681c29e9c952b78ebb0d323a860ec13db",
+  "configuration_matrix": {
+    "count": 128,
+    "passed": 128,
+    "min_application_bytes": 65048,
+    "max_application_bytes": 122224,
+    "menu_key_and_exit_checks": 1792
+  },
+  "stack_replay": {
+    "nor_snapshot_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+    "main_bytes_at_draw_entry": {
+      "present_startup": 64,
+      "present_panel": 64
+    },
+    "stack_bytes_including_main": {
+      "solid": 1188,
+      "welcome": 1264,
+      "voltage": 1264,
+      "bitmap": 1188,
+      "home": 1376,
+      "shortcuts": 1255,
+      "menu_groups": 1424,
+      "menu_items": 1424,
+      "menu_edit": 1424,
+      "channel_save_confirm": 1424,
+      "contact_name": 1424,
+      "contact_number": 1424,
+      "rtc_date_entry": 1424,
+      "rtc_time_entry": 1424,
+      "aprs_filter": 1424,
+      "aprs_clear_confirm": 1424,
+      "aprs_saved_report": 1424,
+      "aprs_preset_sms": 1424,
+      "aprs_fixed_latitude": 1424,
+      "spectrum": 1384,
+      "gnss": 1492,
+      "cw": 1376,
+      "ft8": 1376,
+      "aprs": 1424
+    },
+    "maximum_measured_bytes": 1492,
+    "stack_reservation_bytes": 3840,
+    "unallocated_sram_bytes": 200,
+    "lcd_payload_bytes_per_frame": 1024,
+    "irq_software_stack_bytes": {
+      "SysTick": 0,
+      "USART1": 8,
+      "TIM16": 64
+    },
+    "all_measured_irqs_plus_exception_frames_bytes": 180
+  },
+  "image_window": {
+    "images": {
+      "stock": {
+        "bytes": 120812,
+        "end": "0x801f7ec",
+        "sha256": "5f548e8be22ae5547e542a571dc3acfb164f77772abc9222db34072bcdec42d3",
+        "cps_256_byte_blocks": 472
+      },
+      "v6": {
+        "bytes": 122268,
+        "end": "0x801fd9c",
+        "sha256": "3805e2e1b8a8d1dbd2eeabd8fd1e8a4de04e6228e14ac7c407748f127acb8c36",
+        "cps_256_byte_blocks": 478
+      },
+      "v7": {
+        "bytes": 122224,
+        "end": "0x801fd70",
+        "sha256": "0e8565659fcb5977a6c6f34aa52e1be1393efb3b11e3a18ef4c0b019c64f69b3",
+        "cps_256_byte_blocks": 478
+      }
+    },
+    "bytes_after_v6": 612,
+    "last_valid_length_accepted": true,
+    "one_extra_byte_rejected": true,
+    "physical_flash": false
+  },
+  "ft8_last_block_instructions": 7130225,
+  "ft8_last_block_cycles_lower_bound": 9524791,
+  "physical_validation": false,
+  "keypad_off_raw_sha256": "888bd679b1cde219d5e2e6c198f3611166cdd9dda01ff52ea37060f8b99843d3",
+  "git_archive_checkout_matches_raw_and_container": true,
+  "clean_archive_build": {
+    "source_commit": "f18ac23681c29e9c952b78ebb0d323a860ec13db",
+    "targets": [
+      "arm",
+      "cps"
+    ],
+    "raw_sha256": "0e8565659fcb5977a6c6f34aa52e1be1393efb3b11e3a18ef4c0b019c64f69b3",
+    "container_sha256": "7394601878324698ba31bfe0ced182585a6b1e596f23dccafcd0f3b5c61810ea",
+    "matches_current_verified_image": true
+  },
+  "clean_archive_full_regression": {
+    "source_commit": "bf71d43",
+    "targets": [
+      "arm",
+      "cps",
+      "test",
+      "verify",
+      "compare-stock"
+    ],
+    "raw_and_container_match": true
+  },
+  "ft8_input_service_record": "docs/verification/ft8-input-service.json",
+  "latest_worktree_regression": {
+    "source_commit": "f18ac23681c29e9c952b78ebb0d323a860ec13db",
+    "targets": [
+      "arm",
+      "cps",
+      "test",
+      "verify",
+      "compare-stock"
+    ],
+    "broadcast_frontends": [
+      "Si4732",
+      "BK1080"
+    ],
+    "replay_commands": {
+      "current": 54,
+      "final-bk": 50
+    }
+  },
+  "additional_broadcast_profile": {
+    "package": {
+      "format": "quansheng-xor128-crc16xmodem",
+      "container_bytes": 117714,
+      "container_sha256": "b8c7e1b2f73c9e8b48f36ee2df21838ef6940d7f43cfe90d137c452cf211309a",
+      "version": "K10V7",
+      "crc16_xmodem": "0xa626",
+      "crc_valid": true,
+      "raw": {
+        "format": "raw-cortex-m0plus-application",
+        "bytes": 117696,
+        "sha256": "719637a33e5abd2333953c96f84ac296f5824819099edbbea8dd45f6b1e26186",
+        "application_base": "0x08002000",
+        "image_end_exclusive": "0x0801ebc0",
+        "checked_flash_limit": "0x08020000",
+        "initial_sp": "0x20004000",
+        "reset_vector": "0x0801bad9",
+        "vector_count": 48,
+        "reserved_irq30_zero": true,
+        "structural_checks": "passed",
+        "hardware_validation": "not performed by this tool"
+      },
+      "fits_project_flash_limit": true
+    },
+    "configs": 64,
+    "keypad_checks": 896,
+    "configuration_matrix": {
+      "count": 64,
+      "passed": 64,
+      "min_application_bytes": 69624,
+      "max_application_bytes": 117696,
+      "menu_key_and_exit_checks": 896
+    },
+    "bytes_free_in_linked_application": 4572,
+    "receiver": {
+      "enabled": [
+        "APRS",
+        "BK1080",
+        "BK_SPECTRUM",
+        "CW",
+        "DOPPLER",
+        "FT8",
+        "WX"
+      ],
+      "cpu": "ARMv6S-M Thumb (Unicorn Cortex-M0 instruction model)",
+      "flash_bytes": 117696,
+      "static_ram_including_fault_stack_bytes": 12296,
+      "reserved_main_stack_bytes": 3840,
+      "unallocated_ram_bytes": 248,
+      "physical_capture": false,
+      "spectrum": {
+        "bins": 128,
+        "sweep_start_hz": 145100000,
+        "sweep_end_hz": 146687500,
+        "initial_peak_hz": 145787500,
+        "initial_peak_model_dbm": -36,
+        "same_band_tune_transactions": 4,
+        "verified_restore_transactions": 7,
+        "first_complete_sweep_model_ms": 768,
+        "spectrum_screen_thumb_instructions": 39530,
+        "animated_sweeps": 7,
+        "hold_cursor_pan_bus_error_and_nor_fallback": "passed",
+        "pan_frequency_readback_fault_recovery_cases": 2
+      },
+      "doppler_corrected_frequency_hz": 435004360,
+      "cw": "SOS",
+      "ft8_stack_watermark_bytes": 3036,
+      "ft8_capture_block_instructions_96_samples": 214993,
+      "ft8_final_block_and_slot_decode_instructions": 7130225,
+      "ft8_public_recording": "GJ0KYZ RK9AX MO05",
+      "ft8_three_signals": {
+        "decoded": [
+          "CQ G4ABC IO91",
+          "CQ W9XYZ EN51",
+          "CQ K1ABC FN42"
+        ],
+        "visible": [
+          "CQ G4ABC IO91",
+          "CQ W9XYZ EN51"
+        ]
+      },
+      "ft8_deferred_key": {
+        "sync_search_service_points": 120,
+        "maximum_row_cycles_lower_bound": 47165,
+        "keypad_scan_period_ms": 10,
+        "queued_rmc_processed_during_decode": true,
+        "deferred_key": "PTT",
+        "decode_aborted": true,
+        "new_transmission_started": false,
+        "radio_pa_opened": false
+      }
+    },
+    "stack_replay": {
+      "nor_snapshot_sha256": "f79ff74186390f89f40023e262e300dfac6fe1ad4c0637864d30ed033fb6971d",
+      "main_bytes_at_draw_entry": {
+        "present_startup": 64,
+        "present_panel": 64
+      },
+      "stack_bytes_including_main": {
+        "solid": 1188,
+        "welcome": 1264,
+        "voltage": 1264,
+        "bitmap": 1188,
+        "home": 1376,
+        "shortcuts": 1255,
+        "menu_groups": 1424,
+        "menu_items": 1424,
+        "menu_edit": 1424,
+        "channel_save_confirm": 1424,
+        "contact_name": 1424,
+        "contact_number": 1424,
+        "rtc_date_entry": 1424,
+        "rtc_time_entry": 1424,
+        "aprs_filter": 1424,
+        "aprs_clear_confirm": 1424,
+        "aprs_saved_report": 1424,
+        "aprs_preset_sms": 1424,
+        "aprs_fixed_latitude": 1424,
+        "spectrum": 1384,
+        "gnss": 1492,
+        "cw": 1376,
+        "ft8": 1376,
+        "aprs": 1424
+      },
+      "maximum_measured_bytes": 1492,
+      "stack_reservation_bytes": 3840,
+      "unallocated_sram_bytes": 248,
+      "lcd_payload_bytes_per_frame": 1024,
+      "irq_software_stack_bytes": {
+        "SysTick": 0,
+        "USART1": 8,
+        "TIM16": 64
+      },
+      "all_measured_irqs_plus_exception_frames_bytes": 180
+    },
+    "git_archive_build_reproduced": true,
+    "seek_replay": "bk1080.json"
+  },
+  "si4732_seek_replay": "si4732-seek.json",
+  "cw_ptt": {
+    "carrier_cases": 6,
+    "interlock_cases": 6,
+    "manual_tone_key_edges": 136,
+    "standalone_cw_decoder_off": {
+      "carriers": {
+        "side0_vfo0_direction0_reverse0": {
+          "hz": 435550000,
+          "pa": 13464,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        },
+        "side0_vfo0_direction1_reverse0": {
+          "hz": 436150000,
+          "pa": 13464,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        },
+        "side0_vfo0_direction1_reverse1": {
+          "hz": 435550000,
+          "pa": 13464,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        },
+        "side1_vfo0_direction2_reverse0": {
+          "hz": 434975000,
+          "pa": 13208,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        },
+        "side0_vfo1_direction2_reverse0": {
+          "hz": 434400000,
+          "pa": 13208,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        },
+        "side1_vfo1_direction0_reverse0": {
+          "hz": 435025000,
+          "pa": 13464,
+          "half_seconds": 120,
+          "register_writes_compared": 20,
+          "microphone_muted": true,
+          "release_pa_immediate": true,
+          "suppressed_voice_signaling": true
+        }
+      },
+      "interlocks": {
+        "frequency_lock": "TX BAND BLOCKED",
+        "battery_low": "BATTERY LOW",
+        "busy_lock": "BUSY LOCK",
+        "stale_ptt": true,
+        "timeout": "TX TIMEOUT"
+      }
+    },
+    "raw_capture": false,
+    "replay": [
+      "voice-tx.json",
+      "tx-dial.json"
+    ]
+  }
+}
