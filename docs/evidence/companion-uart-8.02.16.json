@@ -1,0 +1,31 @@
+{
+  "raw_sha256": "061759672cc69a1b00420ce6fae67b0756d3db111f8fa4329cadc940dcd17f17",
+  "usart": 3,
+  "pins": {
+    "TX": "PB10 AF4",
+    "RX": "PB11 AF4"
+  },
+  "baud_brr_48mhz": 417,
+  "dma": {
+    "controller": 1,
+    "channel": 6,
+    "request": 11,
+    "circular_bytes": 200,
+    "buffer": "0x200022f8",
+    "wraps": 1
+  },
+  "module_state_sequence": [
+    1,
+    2,
+    3,
+    2,
+    0
+  ],
+  "module_version_and_six_byte_field_copied": true,
+  "name_response_command": "0x0321",
+  "name_response_payload_bytes": 20,
+  "name_response_crc": "CRC-16/X25",
+  "invalid_crc_state_unchanged": true,
+  "bk4829_register_0x33_enabled_bit_mask": 2,
+  "board_wiring_measured": false
+}

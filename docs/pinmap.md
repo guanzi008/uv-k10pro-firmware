@@ -232,7 +232,7 @@ enabled in the experimental firmware on the strength of this model alone.
 | --- | --- | --- |
 | USART1 | `0x40013800`, PA9/PA10 AF1; 38400/115200 configuration paths | No measured baud rate or connector pinout |
 | Native USB | CDC ACM descriptors, VID `36B7`, PID `0001`, data OUT `02`, data IN `81` | Descriptor parse, not physical enumeration |
-| Auxiliary USART3 | `0x40004800`, PB11 AF4; PB10 AF4 configured by a separate function | Bluetooth/GPS module connection not established |
+| Bluetooth companion USART3 | `0x40004800`, PB10 TX and PB11 RX AF4, 115200, DMA1 channel 6 | PY32 instruction replay passed. The PHY6235SC pads remain unmeasured. |
 
 The common framing and each transport's checksum/XOR behavior are documented in
 [programming-protocol.md](programming-protocol.md). A USB VID by itself does not
@@ -268,9 +268,10 @@ this does not change the PY32F071 main-MCU architecture. See
 [Bluetooth hardware and programming links](bluetooth-hardware.md) for the
 family specifications and application-level evidence.
 
-No PHY6235SC package pad, host UART/SPI/USB interface, reset, wake-up or power
-signal has been mapped to the K10 board. In particular, the USART3/PB10/PB11
-stock configuration above is not sufficient to assign that UART to Bluetooth.
+The stock USART3/PB10/PB11 exchange reproduces the Bluetooth module version,
+advertised name, and connection states. BK4829 REG33 bit 1 changes with the
+module switch. Which PHY6235SC package pads and power or reset circuit those
+signals reach remains open. [Module exchange replay](bluetooth-hardware.md#21-主控侧-usart3-模块协议)
 The 2026-11-28 manufacturer-datasheet review now supplies an SC/SOP16 device
 pin reference in [bluetooth-hardware.md](bluetooth-hardware.md); these device
 pins are not measured board connections. The same investigation confirms the
