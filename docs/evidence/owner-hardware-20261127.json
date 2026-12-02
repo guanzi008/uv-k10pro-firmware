@@ -28,14 +28,6 @@
       "audio_routing": null
     },
     {
-      "reported_model": "CS6150XC",
-      "manufacturer": null,
-      "function": null,
-      "pinout": null,
-      "host_interface": null,
-      "official_exact_model_source": null
-    },
-    {
       "reported_model": "PHY6235SC",
       "reported_role": "bluetooth_soc",
       "reported_protocol": "BLE 5.4",
@@ -48,6 +40,17 @@
       "mcu_pin_mapping": null,
       "reset_wake_power_mapping": null,
       "on_chip_firmware_obtained": false
+    }
+  ],
+  "corrections": [
+    {
+      "corrected_on": "2026-12-02",
+      "subject": "CS6150XC",
+      "finding": "The marking was a silkscreen/identification misread adjacent to BK4829; no separate CS6150XC device exists on the board.",
+      "supersedes_components": [
+        "CS6150XC"
+      ],
+      "preserve_historical_statement": true
     }
   ],
   "role_clarification": {

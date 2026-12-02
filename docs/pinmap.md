@@ -260,7 +260,7 @@ resistor has been mapped to these MCU pins. Package pad numbers are not
 assigned without the exact MCU suffix. See [the audio analysis](bluetooth-audio-feasibility.md)
 and [byte anchors](evidence/ble-audio-static-anchors.json).
 
-## PHY6235SC Bluetooth SoC and unresolved CS6150XC
+## PHY6235SC Bluetooth SoC
 
 The owner identified **PHY6235SC**, **BLE 5.4** and **RISC-V** on 2026-11-27.
 The [PHY6235 family page][phy6235] supports BLE 5.4 and a 32-bit RISC-V CPU;
@@ -276,8 +276,10 @@ pin reference in [bluetooth-hardware.md](bluetooth-hardware.md); these device
 pins are not measured board connections. The same investigation confirms the
 stock USART3 initialization argument of 115200 and an ADC/DMA-to-APRS packet
 path; see [bluetooth-audio-feasibility.md](bluetooth-audio-feasibility.md).
-The separate owner-reported marking **CS6150XC** remains functionally unresolved;
-no pin or peripheral definition is assigned to it.
+The earlier owner-reported marking **CS6150XC** was corrected on 2026-12-02:
+it was a silkscreen/identification misread next to **BK4829**, and no separate
+CS6150XC device exists on the board. It therefore has no pin or peripheral
+definition and is not a reverse-engineering target.
 
 ## Owner-reported GNSS, crystal and antenna components
 
