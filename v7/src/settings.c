@@ -116,6 +116,8 @@ static bool valid_patch(uint32_t address, unsigned length)
         return (address & (PAGE - 1u)) == 0;
     if (address == K10_FM_STATE && length == FM_BANK_BYTES)
         return true;
+    if (address == K10_SETTINGS_RADIO && length == 1)
+        return true;
     if (address == K10_PICTURE_BASE && length == K10_PICTURE_BYTES)
         return true;
     if (cps_config_group(address, length) != CPS_NO_GROUP || cps_phone_group(address,length) != CPS_NO_GROUP)
@@ -507,6 +509,11 @@ bool settings_fm_preset(uint8_t index, uint16_t frequency)
 {
     struct radio_station station = {.frequency = frequency * 1000u, .reserved = 0xff};
     return settings_radio_preset(0, index, &station);
+}
+
+bool settings_radio_band(uint8_t group)
+{
+    return group <= 3u && settings_recover_committed() && update(K10_SETTINGS_RADIO, &group, 1);
 }
 
 static bool valid_station(unsigned group, const struct radio_station *station)

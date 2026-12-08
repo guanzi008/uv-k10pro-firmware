@@ -471,12 +471,7 @@ static bool choose_feature(uint8_t key, struct side *side, uint32_t now)
         option = 192u;  /* FT8 频格间隔为 6.25 Hz，第 192 格从 1200 Hz 起。 */
         break;
 #endif
-#if K10_FEATURE_SI4732
-    case RECEIVE_FM:
-        frequency = 87500000u;
-        option = 200000u;
-        break;
-#elif K10_FEATURE_BK1080
+#if K10_HAS_FM_RADIO
     case RECEIVE_FM:
         key = RECEIVE_FM_RADIO;
         break;
@@ -1032,7 +1027,7 @@ void panel_matrix_key(uint8_t key, uint8_t events, uint32_t now)
     }
     if (feedback && (first || (held && (lock_key || (accepted && key <= 9u)))) &&
         key_beep_available())
-        bk4829_beep(rejected || (key == 16u && !factory_menu_active()) ? BK_BEEP_REJECT : BK_BEEP_KEY, now);
+        bk4829_beep(rejected || (key == KEYPAD_BAND && !factory_menu_active()) ? BK_BEEP_REJECT : BK_BEEP_KEY, now);
 }
 
 void panel_screen_key(void)
@@ -1925,10 +1920,8 @@ void panel_draw(uint8_t *framebuffer, uint32_t now)
 #elif K10_FEATURE_FT8
             "4 FT8",
 #endif
-#if K10_FEATURE_SI4732
-            "5 FM SPECTRUM",
-#elif K10_FEATURE_BK1080
-            "5 FM RADIO",
+#if K10_HAS_FM_RADIO
+            "5 RADIO",
 #endif
             "6 MEMORY 7 VFO DN CPS", "8 MONITOR  9 MODE",
 #if K10_FEATURE_WX

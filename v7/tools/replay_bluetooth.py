@@ -287,6 +287,77 @@ def check_android(apk):
     return dict(apk_sha256=digest,profile='K8',native_crc_cases=len(tests))
 
 
+def compare_android_nor(raw, elf, snapshot, apk):
+    with zipfile.ZipFile(apk) as package:
+        table = json.loads(package.read('assets/flutter_assets/assets/K8.json'))['table']
+    stock = Factory(raw, bytearray(snapshot))
+    dev = Radio(elf, bytearray(snapshot))
+    dev.enter()
+    dev.bluetooth()
+    info = frame(0x320, b'Module'.ljust(24, b'\0'))
+    assert dev.send(info) == stock.send(info)
+    for message in (frame(0x322), frame(0x323, b'\1\0\0\0')):
+        assert not dev.send(message) and not stock.send(message)
+    hello = frame(700, struct.pack('<II16x', SESSION, 0))
+    observed, reference = unpack(dev.send(hello)), unpack(stock.send(hello))
+    assert observed[0] == reference[0] == 701 and observed[1][16:20] == reference[1][16:20]
+
+    attrs = snapshot[0x11000:0x11000 + 999]
+    active = [index for index, attr in enumerate(attrs) if (attr & 15) < 7]
+    cases = {(64 * index, 64) for index in active}
+    cases.update((0x11000 + offset, min(128, 999 - offset)) for offset in range(0, 999, 128))
+    for key in ('vfo', 'scanning_list', 'dtmfLinkman', 'toenLinkman'):
+        group = table[key]
+        size = group['byteSize']
+        cases.update((int(group['addr'], 16) + size * index, size) for index in range(group['maxCount']))
+    cases.add((0x1e007, 1))
+    for key in ('startup_settings', 'keyboard_settings', 'noaa', 'gen_freq', 'general_settings',
+                'channel_settings', 'radio_settings', 'basic_settings', 'simulated_settings',
+                'simulated_frequency_settings', 'tone', 'dtmf', 'FM_settings', 'LW_settings',
+                'MW_settings', 'SW_settings'):
+        for item in table[key]['fields']:
+            addr = int(item['addr'], 16) + item['offset']
+            if 0x14000 <= addr < 0x15000 and addr != 0x14060:
+                continue
+            for offset in range(0, item['length'], 128):
+                cases.add((addr + offset, min(128, item['length'] - offset)))
+    for addr, count in sorted(cases):
+        request = config(addr, count)
+        packet = dev.send(request)
+        assert packet and packet == stock.send(request), (hex(addr), count)
+        assert unpack(packet)[1][8:] == snapshot[addr:addr + count], (hex(addr), count)
+    assert dev.nor == snapshot and stock.nor == snapshot
+
+    # Copy a real frequency from another saved record in the same band.
+    first, second = next((a, b) for a in active for b in active
+                         if (attrs[a] & 15) == (attrs[b] & 15) and
+                         snapshot[a*64:a*64+4] != snapshot[b*64:b*64+4])
+    edited = snapshot[second*64:second*64 + 4] + snapshot[first*64 + 4:(first + 1)*64]
+    fields = (
+        (first*64, edited),
+        (0x11000 + first, bytes([attrs[first] & 15])),
+        (0x13010, bytes([0 if snapshot[0x13010] else 1])),
+        (0x1e007, bytes([snapshot[0x1e007] ^ 4])),
+        (0x1e0a8, edited[:4]),
+    )
+    for addr, data in fields:
+        request = config(addr, len(data), data)
+        assert unpack(dev.send(request)) == unpack(stock.send(request)) == (710, WORD.pack(addr))
+        request = config(addr, len(data))
+        packet = dev.send(request)
+        assert packet == stock.send(request)
+        assert unpack(packet)[1][8:] == data
+
+    # Exercise the keep-high-nibble rule in a separate in-memory scenario.
+    address = 0x11000 + first
+    dev.nor[address] |= 0xa0
+    request = config(address, 1, bytes([attrs[first] & 15]))
+    assert unpack(dev.send(request)) == (710, WORD.pack(address))
+    assert dev.nor[address] == (attrs[first] & 15) | 0xa0
+    return dict(stock_nor_read_cases=len(cases), write_readbacks=len(fields),
+                matching_band_preserves_high_bits=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stock',type=Path)
@@ -301,6 +372,7 @@ def main():
     result['cross_page_power_loss_cases']=cuts(image)
     if args.apk:
         result['android']=check_android(args.apk)
+        result['android'].update(compare_android_nor(raw,args.elf,image,args.apk))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 

@@ -69,6 +69,8 @@ class PanelModel(Lab):
         self.replace('hal_idle', self.idle)
         if 'SI4732' in self.enabled:
             self.replace('si4732_init', lambda: 1)
+            self.replace('si4732_fm_setup', lambda: 1)
+            self.replace('si4732_fm_listen_tune', self.fm_tune)
             self.replace('si4732_fm_tune', self.fm_tune)
             self.replace('si4732_fm_rssi', self.fm_rssi)
         if 'BK1080' in self.enabled:
@@ -178,10 +180,14 @@ class PanelModel(Lab):
                 self.keys[now + 8] = (key, False)
                 bk_fm = key == 5 and 'BK1080' in self.enabled
                 enabled = feature in self.enabled or bk_fm
-                self.feature_states[now + 8] = (8 if bk_fm else key if enabled else 0, not enabled)
+                self.feature_states[now + 8] = (0 if not enabled else 8 if key == 5 else key, not enabled)
                 self.gnss_states[now + 8] = enabled and feature in ('FT8', 'DOPPLER')
                 # 禁用键保留菜单；EXIT 退出菜单。已启用的 CW 用原始 PTT 路径退出。
-                exit_at = now + (1808 if feature == 'SI4732' and not bk_fm and enabled else 32)
+                exit_at = now + 32
+                if feature == 'SI4732' and feature in self.enabled:
+                    self.keys[now + 16] = (8, False)
+                    self.feature_states[now + 16] = (5, False)
+                    exit_at = now + 1824
                 self.keys[exit_at] = (17, True) if key == 3 and enabled else (18, False)
                 self.feature_states[exit_at] = (0, False)
                 self.gnss_states[exit_at] = False
@@ -223,16 +229,16 @@ class PanelModel(Lab):
             assert (0x2f, 0x9990) in self.rf_writes
             assert self.read32(0x40014000) == 0
             if 'SI4732' in self.enabled:
-                assert self.fm_frequencies[:65] == [8750] + list(range(8750, 10011, 20))
+                assert self.fm_frequencies[:66] == [8600, 8750] + list(range(8750, 10011, 20))
             elif 'BK1080' in self.enabled:
                 assert self.fm_frequencies == [8600]
             else:
                 assert not self.fm_frequencies
             assert ((0x0bff00, 148) in self.reads) == ('DOPPLER' in self.enabled)
             menu = ' '.join(self.menu_rows)
-            for feature, label in zip(FEATURE_MODES, ('1 RF SPECTRUM', '2 SATELLITE', '3 CW', '4 FT8', '5 FM SPECTRUM')):
+            for feature, label in zip(FEATURE_MODES, ('1 RF SPECTRUM', '2 SATELLITE', '3 CW', '4 FT8')):
                 assert (label in menu) == (feature in self.enabled), (feature, menu)
-            assert ('5 FM RADIO' in menu) == ('BK1080' in self.enabled)
+            assert ('5 RADIO' in menu) == bool(self.enabled & {'SI4732', 'BK1080'})
             exit_row = '0 WX   UP SCAN   EXIT' if 'WX' in self.enabled else 'UP SCAN    EXIT'
             assert self.menu_rows[-3:] == ['6 MEMORY 7 VFO DN CPS', '8 MONITOR  9 MODE', exit_row]
             name_frames = [frame for stamp, frame in self.frames if 24 <= stamp < 1272]

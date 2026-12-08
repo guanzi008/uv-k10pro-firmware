@@ -6,7 +6,7 @@ KEYPAD ?= 1
 HSE_HZ ?= 16000000
 FW_VERSION := K10V7
 BK_SPECTRUM ?= 1
-DOPPLER ?= 1
+DOPPLER ?= 0
 CW ?= 1
 FT8 ?= 1
 BK1080 ?= 0
@@ -17,12 +17,10 @@ FEATURES = BK_SPECTRUM DOPPLER CW FT8 SI4732 WX APRS
 ENABLED = $(foreach name,$(FEATURES),$(if $(filter 1,$($(name))),$(name)))
 # 严格检查设置，避免拼错开关值后仍然产生一个看似可用的升级包。
 $(foreach name,$(FEATURES) BK1080 KEYPAD,$(if $(and $(filter 1,$(words $($(name)))),$(filter 0 1,$($(name)))),,$(error $(name) must be 0 or 1)))
-ifeq ($(SI4732)$(BK1080),11)
-$(error Select one broadcast frontend: SI4732 or BK1080)
-endif
 STOCK ?= ../reference/K10PRO_CHI_v8.01.49_publish.bin
 NOR ?=
 V6_FONTS ?=
+APK ?=
 
 FT8_LIB = third_party/ft8_lib
 LOSEHU = third_party/losehu
@@ -79,7 +77,7 @@ ELF = $(BUILD)/k10pro-v7.elf
 RAW = $(BUILD)/k10pro-v7.raw.bin
 CPS = $(BUILD)/K10PRO_V7_CPS.bin
 
-.PHONY: all arm cps test verify features verify-configs compare-stock FORCE
+.PHONY: all arm cps test verify features verify-configs compare-stock replay-stock-aircopy FORCE
 .DELETE_ON_ERROR:
 all: arm
 
@@ -191,6 +189,9 @@ verify: $(ELF)
 verify-configs:
 	$(PYTHON) -B tools/verify_configs.py --make="$(MAKE)" --cross-compile="$(CROSS_COMPILE)" --keypad="$(KEYPAD)" --bk1080="$(BK1080)"
 
+replay-stock-aircopy:
+	$(PYTHON) -B tools/replay_stock_aircopy.py "$(STOCK)" $(if $(NOR),--nor "$(NOR)")
+
 compare-stock: $(ELF)
 	$(PYTHON) -B tools/compare_stock.py "$(STOCK)" "$(ELF)"
 ifeq ($(BK_SPECTRUM),1)
@@ -232,7 +233,7 @@ ifneq ($(strip $(NOR)),)
 	$(PYTHON) -B tools/replay_channel_views.py "$(STOCK)" "$(ELF)" "$(NOR)"
 	$(PYTHON) -B tools/replay_display_stack.py "$(ELF)" "$(NOR)"
 	$(PYTHON) -B tools/replay_startup_screen.py "$(STOCK)" "$(ELF)" "$(NOR)"
-	$(PYTHON) -B tools/replay_bluetooth.py "$(STOCK)" "$(ELF)" "$(NOR)"
+	$(PYTHON) -B tools/replay_bluetooth.py "$(STOCK)" "$(ELF)" "$(NOR)" $(if $(strip $(APK)),--apk "$(APK)")
 	$(PYTHON) -B tools/replay_bt_accessory.py "$(STOCK)" "$(ELF)" "$(NOR)"
 	$(PYTHON) -B tools/replay_cps.py --stock "$(STOCK)" --nor "$(NOR)"
 	$(PYTHON) -B tools/replay_channel_fonts.py "$(ELF)" "$(NOR)" $(if $(V6_FONTS),--v6 "$(V6_FONTS)")

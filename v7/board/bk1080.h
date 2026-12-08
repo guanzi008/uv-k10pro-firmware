@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 /* 普通广播 FM。频率以 10 kHz 表示，芯片以 100 kHz 调谐。 */
+bool bk1080_probe(void);
 bool bk1080_tune(uint16_t frequency);
 bool bk1080_power_down(void);
 

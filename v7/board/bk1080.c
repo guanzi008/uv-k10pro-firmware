@@ -102,13 +102,8 @@ bool bk1080_power_down(void)
     return ok;
 }
 
-static bool power_up(void)
+bool bk1080_probe(void)
 {
-    uint16_t outputs = bk4829_read_register(0x33);
-    if (outputs == 0xffff)
-        return false;
-    previous_output = (outputs & (1u << 2)) != 0;
-    bk4829_set_output(OUTPUT, true); /* 原厂 0x080186B0 经 REG33 bit 2 选择广播通路。 */
     mmio_modify32(K10_RCC_BASE + 0x34u, 0, 2u);
     (void)mmio_read32(K10_RCC_BASE + 0x34u);
     mmio_modify32(OTYPER, 0, BUS);
@@ -117,7 +112,17 @@ static bool power_up(void)
     mmio_modify32(MODER, 0x000f0000, 0x00050000);
 
     uint16_t id;
-    if (!transfer(1, &id, true) || id != 0x1080) {
+    return transfer(1, &id, true) && id == 0x1080;
+}
+
+static bool power_up(void)
+{
+    uint16_t outputs = bk4829_read_register(0x33);
+    if (outputs == 0xffff)
+        return false;
+    previous_output = (outputs & (1u << 2)) != 0;
+    bk4829_set_output(OUTPUT, true); /* 原厂 0x080186B0 经 REG33 bit 2 选择广播通路。 */
+    if (!bk1080_probe()) {
         bk4829_set_output(OUTPUT, previous_output);
         initialized = false;
         return false;

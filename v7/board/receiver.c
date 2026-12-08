@@ -367,6 +367,10 @@ static enum receiver_result begin_spectrum(enum receive_mode cmd, uint32_t start
     scan->restore_pending = false;
     if (!radio.tune_rx_hz(NULL, hold) || (K10_FEATURE_BK_SPECTRUM && !fm && !bk4829_begin_sweep()) ||
         !spectrum_begin(scan, radio, start, step, bins, fm ? 18 : 6, hold)) {
+#if K10_FEATURE_SI4732
+        if (fm)
+            (void)si4732_power_down();
+#endif
         if (K10_FEATURE_BK_SPECTRUM && !fm) {
             bk4829_end_sweep();
             bk4829_rx_off();
@@ -450,8 +454,8 @@ enum receiver_result receiver_start(enum receive_mode cmd, uint32_t arg0, uint32
         if (!stop_for(cmd))
             return RECEIVER_IO_ERROR;
         if (!fm_radio_open(&acquisition.fm_radio)) {
-#if K10_FEATURE_SI4732
-            (void)si4732_power_down();
+            (void)fm_radio_close(&acquisition.fm_radio);
+#if K10_FEATURE_SI4732 && !K10_FEATURE_BK1080
             return RECEIVER_NO_SI4732;
 #else
             return RECEIVER_IO_ERROR;
@@ -893,6 +897,16 @@ static void spectrum_key(uint8_t key)
 }
 #endif
 
+#if K10_FEATURE_SI4732
+static void reopen_radio(void)
+{
+    if (receiver_start(RECEIVE_FM_RADIO, 0, 0, hal_millis()) != RECEIVER_OK) {
+        memset(&acquisition.fm_radio, 0, sizeof acquisition.fm_radio);
+        mode = RECEIVE_FM_RADIO;
+    }
+}
+#endif
+
 void receiver_key(uint8_t key)
 {
 #if K10_FEATURE_BK_SPECTRUM
@@ -929,16 +943,20 @@ void receiver_key(uint8_t key)
 #endif
 #if K10_HAS_FM_RADIO
     if (mode == RECEIVE_FM_RADIO) {
+#if K10_FEATURE_SI4732
+        if (key == 8u && fm_radio_si_controls_ready(&acquisition.fm_radio)) {
+            if (begin_spectrum(RECEIVE_FM, 87500000u, 200000u) != RECEIVER_OK)
+                reopen_radio();
+            return;
+        }
+#endif
         fm_radio_key(&acquisition.fm_radio, key);
         return;
     }
 #endif
 #if K10_FEATURE_SI4732
     if (mode == RECEIVE_FM && key == 1u) {
-        if (receiver_start(RECEIVE_FM_RADIO, 0, 0, hal_millis()) != RECEIVER_OK) {
-            memset(&acquisition.fm_radio, 0, sizeof acquisition.fm_radio);
-            mode = RECEIVE_FM_RADIO;
-        }
+        reopen_radio();
         return;
     }
     if (mode == RECEIVE_BROADCAST) {
@@ -949,7 +967,7 @@ void receiver_key(uint8_t key)
                 broadcast_fm_failed();
             }
         } else {
-            broadcast_key(key);
+            broadcast_key(key, false);
         }
         return;
     }
@@ -1141,7 +1159,7 @@ static void draw_spectrum(uint8_t *fb)
         literal(end, unit == 1000u ? "K" : "M");
         frontpanel_draw_text_at(fb, 1, 0, line, false);
         if (mode == RECEIVE_FM)
-            strcpy(line, "1 FM 2-6 BAND");
+            strcpy(line, "1 RADIO 2-6");
         else
             literal(format_number(line, scan->bins, 1), "PT");
         frontpanel_draw_text_at(fb, 1, mode == RECEIVE_FM ? 33 : 50, line, false);
@@ -1195,7 +1213,7 @@ bool receiver_draw(uint8_t *fb, uint32_t now)
 #endif
 #if K10_FEATURE_SI4732
     if (mode == RECEIVE_BROADCAST) {
-        broadcast_draw(fb);
+        broadcast_draw(fb, false, NULL);
         return true;
     }
 #endif

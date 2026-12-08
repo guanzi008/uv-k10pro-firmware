@@ -47,7 +47,7 @@ class Original(StockStartup):
 
 
 class Radio(PanelStartup):
-    def __init__(self, elf, nor):
+    def __init__(self, elf, nor, *, open_page=True, spectrum=False):
         super().__init__(elf)
         self.commands = []
         self.freq_word = 0
@@ -61,7 +61,10 @@ class Radio(PanelStartup):
             address = self.symbol[name] & ~1
             self.uc.hook_add(UC_HOOK_CODE, action, begin=address, end=address)
         self.start(nor)
-        self.keys(17, 5)
+        if open_page:
+            self.keys(17, 5)
+        if spectrum:
+            self.keys(8)
 
     def keys(self, *keys):
         for key in keys:
@@ -127,7 +130,7 @@ def main():
         for key, demod, khz in ((2, 1, 198), (3, 1, 999), (4, 1, 6000), (5, 2, 7100), (6, 3, 14200)):
             if demod != 1 and (not args.nor or refclk != 32768):
                 continue
-            cand = Radio(args.elf, nor)
+            cand = Radio(args.elf, nor, spectrum=True)
             cand.commands.clear()
             orig = stock.start_mode(demod, khz)
             cand.keys(key)
@@ -173,7 +176,7 @@ def main():
                                   '匹配补丁包数': sum(c[0] in (0x15, 0x16) for c in effective)}
     damaged = bytearray(nor)
     damaged[PATCH + 4] ^= 1
-    cand = Radio(args.elf, damaged)
+    cand = Radio(args.elf, damaged, spectrum=True)
     cand.keys(6)
     cand.advance((SIZE + 127) // 128)
     assert 'PATCH CRC ERROR' in cand.screen() and not cand.gate()
@@ -185,7 +188,7 @@ def main():
     cand.advance(2)
     assert not cand.gate() and cand.freq == 145375000
     if args.nor:
-        cand = Radio(args.elf, nor)
+        cand = Radio(args.elf, nor, spectrum=True)
         cand.keys(5)
         cand.advance((SIZE + 127) // 128 + 2)
         cand.fault_cmd = 0x16

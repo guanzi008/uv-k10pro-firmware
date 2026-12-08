@@ -8,6 +8,7 @@
 #include "settings_picture.h"
 #include "aprs.h"
 #include "cps_bluetooth.h"
+#include "receive_board.h"
 #include "k10/spi_nor.h"
 
 #include <string.h>
@@ -35,10 +36,21 @@ bool cps_access_allowed(void)
 
 void cps_stream_reset(struct cps_stream *s) { memset(s, 0, sizeof *s); }
 
+static bool same_attribute(bool ble, uint8_t existing, uint8_t requested)
+{
+    /* Android calculates the band from the just-written channel. The high
+     * half of the actual NOR attribute belongs to the radio. */
+    return requested == existing ||
+           (ble && requested < BK4829_STOCK_BANDS && requested == (existing & 15u));
+}
+
 /* 原厂 PC 按 128 字节发送整个 1024 字节表，最后 25 字节含 VFO/预留。
  * 先预检整包，已存在的普通信道属性由记录事务生成，删除仅标记该槽。 */
 static bool channel_block(bool ble, bool write, uint32_t address, unsigned count, uint8_t *data)
 {
+    if (ble && !write && ((address == 0x14060u && count == 16u) ||
+                          (address == 0x17000u && count == 4u && cps_access_allowed())))
+        return spi_nor_read(address, data, count);
     if (address >= K10_PICTURE_BASE && address < K10_PICTURE_BASE + K10_PICTURE_BYTES)
         return write && settings_picture_block(address-K10_PICTURE_BASE,data,count);
     if (cps_config_group(address, count) != CPS_NO_GROUP || (ble && cps_phone_group(address,count) != CPS_NO_GROUP))
@@ -53,7 +65,8 @@ static bool channel_block(bool ble, bool write, uint32_t address, unsigned count
         if (!write)
             return spi_nor_read(address,data,1);
         return spi_nor_read(address,&existing,1) &&
-               (*data == existing || (*data == 0xffu && settings_delete_memory(address-ATTR)));
+               (same_attribute(true, existing, *data) ||
+                (*data == 0xffu && settings_delete_memory(address-ATTR)));
     }
     if (address < ATTR || address >= ATTR + CHANNEL_COUNT || (address - ATTR) % BLOCK != 0)
         return false;
@@ -67,12 +80,12 @@ static bool channel_block(bool ble, bool write, uint32_t address, unsigned count
     if ((count != BLOCK && !(ble && count == used)) || !spi_nor_read(address, current, count))
         return false;
     for (unsigned i = 0; i < used; ++i)
-        if (data[i] != current[i] && data[i] != 0xff)
+        if (data[i] != 0xff && !same_attribute(ble, current[i], data[i]))
             return false;
     if (memcmp(data + used, current + used, count - used))
         return false;
     for (unsigned i = 0; i < used; ++i)
-        if (data[i] != current[i] && !settings_delete_memory(first + i))
+        if (data[i] == 0xff && current[i] != 0xff && !settings_delete_memory(first + i))
             return false;
     return true;
 }

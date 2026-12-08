@@ -7,21 +7,67 @@
 #include "settings.h"
 #include "k10/frontpanel.h"
 #include "k10/hal.h"
+#include "k10/keypad.h"
 #include "k10/nor_settings.h"
 #include "k10/spi_nor.h"
 #include <string.h>
 
-#if K10_FEATURE_BK1080
-#define fm_tune bk1080_tune
-#define fm_power_down bk1080_power_down
-#define fm_prepare() true
-#else
+#if K10_FEATURE_SI4732
 #include "broadcast.h"
 #include "k10/si4732.h"
-#define fm_tune si4732_fm_listen_tune
-#define fm_power_down si4732_power_down
-#define fm_prepare() (si4732_init() && si4732_fm_setup(broadcast_reference_clock()))
+#include "radio_memory.h"
 #endif
+
+#if K10_FEATURE_SI4732 && K10_FEATURE_BK1080
+/* 原厂双芯片板用 BK1080 听 FM，用 Si4732 听 AM 和 SSB。 */
+static bool use_bk1080;
+#else
+#define use_bk1080 K10_FEATURE_BK1080
+#endif
+
+static bool fm_tune(uint16_t frequency)
+{
+#if K10_FEATURE_BK1080
+    if (use_bk1080)
+        return bk1080_tune(frequency);
+#endif
+#if K10_FEATURE_SI4732
+    return si4732_fm_listen_tune(frequency);
+#else
+    return false;
+#endif
+}
+
+static bool fm_power_down(void)
+{
+#if K10_FEATURE_BK1080
+    if (use_bk1080)
+        return bk1080_power_down();
+#endif
+#if K10_FEATURE_SI4732
+    return si4732_power_down();
+#else
+    return true;
+#endif
+}
+
+static bool fm_setup(void)
+{
+#if K10_FEATURE_SI4732
+    return use_bk1080 || si4732_fm_setup(broadcast_reference_clock());
+#else
+    return true;
+#endif
+}
+
+static bool fm_prepare(void)
+{
+#if K10_FEATURE_SI4732
+    if (!use_bk1080 && !si4732_init())
+        return false;
+#endif
+    return fm_setup();
+}
 
 enum { NORMAL, FREQUENCY, SAVE_PRESET };
 enum fm_audio { PLAYING, IN_CALL, HOLD, STOP_FAILED, START_FAILED };
@@ -34,10 +80,9 @@ static bool in_band(const struct fm_radio *r, uint32_t word)
 static bool station(struct fm_radio *r, uint16_t freq)
 {
     bk4829_set_audio_gate(false);
-#if K10_FEATURE_BK1080
     /* 原厂芯片将 10 kHz 频率字向下折算成 100 kHz 信道。显示与保存使用实际频点。 */
-    freq -= freq % 10u;
-#endif
+    if (use_bk1080)
+        freq -= freq % 10u;
     if (!fm_tune(freq)) {
         r->notice = "TUNE FAILED";
         return false;
@@ -104,12 +149,14 @@ static void scan_tune(struct fm_radio *r, uint16_t frequency, uint32_t due)
     }
     r->scan.frequency = frequency;
 #if K10_FEATURE_SI4732
-    r->scan.busy = true;
-    if (!si4732_fm_seek(r->low, r->high, r->step, r->scan.direction > 0)) {
-        scan_failed(r, "SCAN TUNE FAILED");
-        return;
+    if (!use_bk1080) {
+        r->scan.busy = true;
+        if (!si4732_fm_seek(r->low, r->high, r->step, r->scan.direction > 0)) {
+            scan_failed(r, "SCAN TUNE FAILED");
+            return;
+        }
+        due = hal_millis() + SI_SEEK_TIMEOUT_MS;
     }
-    due = hal_millis() + SI_SEEK_TIMEOUT_MS;
 #endif
     r->scan.due = due;
 }
@@ -135,7 +182,7 @@ static void scan_begin(struct fm_radio *r, bool all)
     bk4829_set_audio_gate(false);
 #if K10_FEATURE_BK1080
     /* 原厂由当前频点（全搜时由下限）初始化相邻台判定，再开始扫描。 */
-    if (!bk1080_seek_seed(&scan->recent, all ? r->low : r->frequency)) {
+    if (use_bk1080 && !bk1080_seek_seed(&scan->recent, all ? r->low : r->frequency)) {
         scan_failed(r, "SCAN READ FAILED");
         return;
     }
@@ -149,31 +196,39 @@ static void scan_poll(struct fm_radio *r, uint32_t now)
     struct fm_scan *scan = &r->scan;
     if (scan->mode < SCAN_ONE)
         return;
+    bool hit, ended;
 #if K10_FEATURE_BK1080
-    if ((int32_t)(now - scan->due) < 0)
-        return;
-    enum bk1080_station sample = bk1080_seek_test(&scan->recent, scan->frequency, r->low);
-    if (sample == BK1080_READ_FAILED) {
-        scan_failed(r, "SCAN READ FAILED");
-        return;
-    }
-    bool hit = sample == BK1080_STATION;
-    bool ended = scan->frequency == r->high;
-#else
-    uint16_t frequency;
-    int sample = si4732_fm_seek_poll(&frequency);
-    /* 无信号且 50 kHz 步进时，整段 22 MHz 最坏约 35 秒。 */
-    if (!sample && (int32_t)(now - scan->due) < 0)
-        return;
-    if (sample <= 0 || frequency < r->low || frequency > r->high) {
-        scan_failed(r, "SCAN READ FAILED");
-        return;
-    }
-    scan->busy = false;
-    scan->frequency = frequency;
-    bool hit = sample == 2;
-    bool ended = !hit || frequency == r->high;
+    if (use_bk1080) {
+        if ((int32_t)(now - scan->due) < 0)
+            return;
+        enum bk1080_station sample = bk1080_seek_test(&scan->recent, scan->frequency, r->low);
+        if (sample == BK1080_READ_FAILED) {
+            scan_failed(r, "SCAN READ FAILED");
+            return;
+        }
+        hit = sample == BK1080_STATION;
+        ended = scan->frequency == r->high;
+    } else
 #endif
+    {
+#if K10_FEATURE_SI4732
+        uint16_t frequency;
+        int sample = si4732_fm_seek_poll(&frequency);
+        /* 无信号且 50 kHz 步进时，整段 22 MHz 最坏约 35 秒。 */
+        if (!sample && (int32_t)(now - scan->due) < 0)
+            return;
+        if (sample <= 0 || frequency < r->low || frequency > r->high) {
+            scan_failed(r, "SCAN READ FAILED");
+            return;
+        }
+        scan->busy = false;
+        scan->frequency = frequency;
+        hit = sample == 2;
+        ended = !hit || frequency == r->high;
+#else
+        return;
+#endif
+    }
     if (scan->mode == SCAN_ALL) {
         if (hit)
             scan->stations[scan->count++] = scan->frequency;
@@ -198,13 +253,10 @@ static void scan_poll(struct fm_radio *r, uint32_t now)
             r->vfo = r->frequency;
             r->changed = true;
         }
-#if K10_FEATURE_SI4732
-        /* 原厂完成硬件搜索后再以回报频率进入普通播放。 */
-        if (!station(r, r->frequency))
-            return;
-#else
-        bk4829_set_audio_gate(true);
-#endif
+        if (use_bk1080)
+            bk4829_set_audio_gate(true);
+        else if (!station(r, r->frequency))
+            return; /* Si4732 完成硬件搜索后再以回报频率进入普通播放。 */
         r->notice = hit ? NULL : "NO STATION";
     } else {
         scan_tune(r, scan_next(r, scan->frequency), now + SCAN_STEP_MS);
@@ -232,9 +284,8 @@ static bool recall(struct fm_radio *r, uint8_t index, int direction)
     return false;
 }
 
-bool fm_radio_open(struct fm_radio *r)
+static bool open_fm(struct fm_radio *r)
 {
-    memset(r, 0, sizeof *r);
     uint8_t region = 1, header[16];
     if (!spi_nor_read(0x13030u, &region, 1))
         region = 1;
@@ -243,16 +294,36 @@ bool fm_radio_open(struct fm_radio *r)
     /* 中文原厂 0x0800F49C 的广播台表。单独打开 FM 始终使用第 0 组。 */
     if (!spi_nor_read(K10_FM_STATE, header, sizeof header))
         memset(header, 0xff, sizeof header);
-    r->step = K10_FEATURE_BK1080 ? 10u : header[3] == 0 ? 5u : header[3] == 2 ? 20u : 10u;
+    r->step = use_bk1080 ? 10u : header[3] == 0 ? 5u : header[3] == 2 ? 20u : 10u;
     r->index = header[1] < K10_FM_PRESET_COUNT ? header[1] : 0u;
     uint32_t word;
     memcpy(&word, header + 8, sizeof word);
     r->vfo = r->low;
     if (in_band(r, word))
         r->vfo += (uint16_t)((word / 1000u - r->low) / r->step * r->step);
+    r->memory = r->changed = false;
+    r->frequency = 0;
+    return (header[0] == 1u && recall(r, r->index, 1)) || station(r, r->vfo);
+}
+
+bool fm_radio_open(struct fm_radio *r)
+{
+    memset(r, 0, sizeof *r);
     bk4829_set_audio_gate(false);
-    if (!bk4829_probe() || !fm_prepare())
+    if (!bk4829_probe())
         return false;
+#if K10_FEATURE_SI4732
+    r->si_available = si4732_init();
+#if K10_FEATURE_BK1080
+    bool found_bk1080 = !r->si_available || bk1080_probe();
+    use_bk1080 = found_bk1080 && si4732_power_down();
+    if (found_bk1080 && !use_bk1080)
+        return false;
+#else
+    if (!r->si_available)
+        return false;
+#endif
+#endif
     uint8_t priority;
     /* 0x0800F970 和 0x08008122。0 同时监听对讲，1 及非法值只听广播。 */
     r->watch = spi_nor_read(0x13020u, &priority, 1) && priority == 0;
@@ -265,19 +336,45 @@ bool fm_radio_open(struct fm_radio *r)
         bk4829_write_register(0x47, 0x6042);
         bk4829_fm_watch(true);
     }
-    if ((header[0] == 1u && recall(r, r->index, 1)) || station(r, r->vfo))
+#if K10_FEATURE_SI4732
+    if (use_bk1080 && r->si_available) {
+        uint16_t outputs = bk4829_read_register(0x33);
+        if (outputs == 0xffffu)
+            return false;
+        r->previous_vhf_path = (outputs & 4u) != 0;
+    }
+    if (r->si_available && (!spi_nor_read(K10_SETTINGS_RADIO, &r->band, 1) || r->band > 3u))
+        r->band = 0;
+    if (r->band) {
+        if (use_bk1080)
+            bk4829_set_output(4, false);
+        broadcast_select(r->band + 1u);
         return true;
-    bk4829_fm_watch(false);
-    return false;
+    }
+#endif
+    return fm_setup() && open_fm(r);
+}
+
+static bool save_fm(const struct fm_radio *r)
+{
+    return !r->changed || settings_fm_state(r->memory, r->index, r->vfo);
 }
 
 bool fm_radio_close(struct fm_radio *r)
 {
     bk4829_set_audio_gate(false);
     bk4829_fm_watch(false);
+#if K10_FEATURE_SI4732
+    if (r->band) {
+        bool closed = broadcast_close();
+        if (use_bk1080)
+            bk4829_set_output(4, r->previous_vhf_path);
+        return closed;
+    }
+#endif
     (void)scan_detach(r);
     bool off = fm_power_down();
-    return (!r->changed || settings_fm_state(r->memory, r->index, r->vfo)) && off;
+    return save_fm(r) && off;
 }
 
 bool fm_radio_show_call(const struct fm_radio *r)
@@ -287,11 +384,14 @@ bool fm_radio_show_call(const struct fm_radio *r)
 
 void fm_radio_poll(struct fm_radio *r, uint32_t now)
 {
+    bool am = false;
+#if K10_FEATURE_SI4732
+    am = r->band != 0;
+#endif
     if (!r->watch) {
-        scan_poll(r, now);
-        return;
+        goto play;
     }
-    if (!r->frequency)
+    if (!am && !r->frequency)
         return;
     bk4829_squelch_poll(now);
     bool call = bk4829_fm_call();
@@ -303,7 +403,14 @@ void fm_radio_poll(struct fm_radio *r, uint32_t now)
         bk4829_set_audio_gate(false);
         /* 原厂从 0x08010374 关闭广播音源，接着在 0x080104B4 恢复对讲解调。 */
         (void)scan_detach(r);
-        if (!fm_power_down()) {
+        bool off;
+#if K10_FEATURE_SI4732
+        if (am)
+            off = broadcast_pause();
+        else
+#endif
+            off = fm_power_down();
+        if (!off) {
             r->notice = "FM STOP FAILED";
             r->phase = STOP_FAILED;
             r->deadline = now + 1000u;
@@ -313,6 +420,10 @@ void fm_radio_poll(struct fm_radio *r, uint32_t now)
         r->scan.busy = false;
 #endif
         bk4829_write_register(0x47, r->bk_audio);
+#if K10_FEATURE_SI4732
+        if (am && use_bk1080)
+            bk4829_set_output(4, r->previous_vhf_path);
+#endif
         bk4829_set_audio_gate(true);
         r->phase = IN_CALL;
         r->notice = NULL;
@@ -326,12 +437,20 @@ void fm_radio_poll(struct fm_radio *r, uint32_t now)
         r->deadline = now + 5000u;
         return;
     }
-    if (r->phase == PLAYING) {
-        scan_poll(r, now);
-        return;
-    }
+    if (r->phase == PLAYING)
+        goto play;
     if ((int32_t)(now - r->deadline) < 0)
         return;
+#if K10_FEATURE_SI4732
+    if (am) {
+        r->phase = PLAYING;
+        r->notice = NULL;
+        if (use_bk1080)
+            bk4829_set_output(4, false);
+        broadcast_resume();
+        return;
+    }
+#endif
     bool scanning = r->scan.mode >= SCAN_ONE;
     bool prepared = fm_prepare();
     if (prepared && scanning) {
@@ -350,6 +469,16 @@ void fm_radio_poll(struct fm_radio *r, uint32_t now)
         r->notice = "FM RESUME FAILED";
         r->deadline = now + 1000u;
     }
+    return;
+
+play:
+#if K10_FEATURE_SI4732
+    if (am) {
+        broadcast_poll();
+        return;
+    }
+#endif
+    scan_poll(r, now);
 }
 
 static void confirm(struct fm_radio *r)
@@ -375,13 +504,70 @@ static void confirm(struct fm_radio *r)
     r->edit = NORMAL;
 }
 
+#if K10_FEATURE_SI4732
+static void next_band(struct fm_radio *r)
+{
+    uint8_t next = (r->band + 1u) & 3u;
+    if (!(r->band ? broadcast_save_selection() : save_fm(r))) {
+        r->notice = "BAND SAVE FAILED";
+        return;
+    }
+    bool leaving_bk1080 = use_bk1080 && !r->band;
+    if (leaving_bk1080) {
+        bk4829_set_audio_gate(false);
+        if (!fm_power_down()) {
+            r->notice = "FM STOP FAILED";
+            return;
+        }
+    }
+    if (!settings_radio_band(next)) {
+        if (leaving_bk1080)
+            (void)station(r, r->frequency);
+        r->notice = "BAND SAVE FAILED";
+        return;
+    }
+    if (leaving_bk1080)
+        bk4829_set_output(4, false);
+    r->band = next;
+    r->changed = false;
+    r->notice = NULL;
+    if (next) {
+        broadcast_select(next + 1u);
+    } else {
+        r->frequency = 0;
+        bool paused = broadcast_pause();
+        if (use_bk1080)
+            bk4829_set_output(4, r->previous_vhf_path);
+        if (!paused || !fm_prepare() || !open_fm(r))
+            (void)fm_power_down();
+    }
+}
+
+bool fm_radio_si_controls_ready(const struct fm_radio *r)
+{
+    return r->si_available && r->phase == PLAYING &&
+           (r->band ? !broadcast_editing() : !r->edit && r->scan.mode == SCAN_IDLE);
+}
+#endif
+
 void fm_radio_key(struct fm_radio *r, uint8_t key)
 {
     if (r->phase != PLAYING)
         return;
+#if K10_FEATURE_SI4732
+    if (key == KEYPAD_BAND && fm_radio_si_controls_ready(r)) {
+        next_band(r);
+        return;
+    }
+    if (r->band) {
+        r->notice = NULL;
+        broadcast_key(key, true);
+        return;
+    }
+#endif
     if (!r->frequency) {
         if (key == 17u && !fm_radio_open(r))
-            (void)fm_power_down();
+            (void)fm_radio_close(r);
         return;
     }
     if (r->scan.mode != SCAN_IDLE) {
@@ -417,7 +603,7 @@ void fm_radio_key(struct fm_radio *r, uint8_t key)
         r->notice = NULL;
         return;
     }
-    if (key == 1u) {
+    if (key == 1u || key == KEYPAD_VFO_MR) {
         if (r->memory) {
             if (!station(r, r->vfo))
                 return;
@@ -446,6 +632,12 @@ void fm_radio_key(struct fm_radio *r, uint8_t key)
 
 void fm_radio_draw(const struct fm_radio *r, uint8_t *fb)
 {
+#if K10_FEATURE_SI4732
+    if (r->band) {
+        broadcast_draw(fb, true, r->notice);
+        return;
+    }
+#endif
     char line[22];
     frontpanel_draw_text(fb, 0, "FM RADIO", true);
     if (!r->frequency) {
@@ -496,6 +688,12 @@ void fm_radio_draw(const struct fm_radio *r, uint8_t *fb)
         frontpanel_draw_text(fb, 4, "0 FREQ  1 PRESET/VFO", false);
         frontpanel_draw_text(fb, 5, "2 SAVE  3 SEEK", false);
         frontpanel_draw_text(fb, 6, "4 AUTO PRESET", false);
+#if K10_FEATURE_SI4732
+        if (r->si_available) {
+            frontpanel_draw_text(fb, 7, "BAND NEXT  8 SPEC", false);
+            return;
+        }
+#endif
     }
     frontpanel_draw_text(fb, 7, "UP/DOWN TUNE   EXIT", false);
 }

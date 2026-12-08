@@ -6,6 +6,8 @@
 #include <stdint.h>
 
 #define KEYPAD_NONE UINT8_C(0xff)
+#define KEYPAD_VFO_MR UINT8_C(11)
+#define KEYPAD_BAND UINT8_C(16)
 #define KEYPAD_PTT UINT8_C(21)
 #define KEYPAD_PERIOD_MS UINT32_C(10)
 

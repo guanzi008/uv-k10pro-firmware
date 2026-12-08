@@ -67,10 +67,9 @@ class Factory(FactoryWatch):
 
 
 class Radio(WritableRadio):
-    def __init__(self, elf, nor):
+    def __init__(self, elf, nor, **kwargs):
         self.event = 0
-        super().__init__(elf,nor)
-        self.keys(1)
+        super().__init__(elf,nor,**kwargs)
 
     def rf_serial_in(self, uc, access, addr, size, value, user):
         if self.rf_bits == 9:

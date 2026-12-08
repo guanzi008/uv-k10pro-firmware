@@ -17,8 +17,8 @@ from replay_startup_channels import STOCK_HASH, fixture
 
 
 class WritableRadio(Radio):
-    def __init__(self, elf, nor):
-        super().__init__(elf, nor)
+    def __init__(self, elf, nor, **kwargs):
+        super().__init__(elf, nor, **kwargs)
         self.changes = []
         for name, fn in (('nor_settings_program', ArmSettings.program), ('nor_settings_erase', ArmSettings.erase)):
             a = self.symbol[name] & ~1
@@ -38,8 +38,6 @@ def compare(raw, elf, nor):
     candidate = WritableRadio(elf, nor)
     stock.settings(32768)
     original = stock.start_mode(0, tuned * 10)
-    candidate.commands.clear()
-    candidate.keys(1)
     assert candidate.call('receiver_current') == 8
     cmds = [c for c in candidate.commands if c[0] in (1, 0x12, 0x20)]
     cmds = cmds[cmds.index(bytes.fromhex('011005')):]
@@ -86,7 +84,7 @@ def main():
     # 经面板输入、存台、退出保存、重新上电，检查同扇区所有非目标字节。
     before = bytes(nor[0x12000:0x13000])
     cand = WritableRadio(args.elf, nor)
-    cand.keys(1, 0, 8, 7, 5, 0, 17)
+    cand.keys(0, 8, 7, 5, 0, 17)
     assert cand.freq_word == 8750 and cand.gate()
     cand.keys(0, 2, 0, 0, 0, 0, 17)
     assert cand.freq_word == 8750 and 'FREQ OUT OF RANGE' in cand.screen()
@@ -97,7 +95,6 @@ def main():
     assert changed <= {0x100, 0x101, *range(0x108,0x10d), *range(0x208,0x210)}
     assert struct.unpack_from('<I', nor, 0x12208)[0] == 8750000
     reboot = WritableRadio(args.elf, nor)
-    reboot.keys(1)
     assert reboot.freq_word == 8750 and '87.50 MHz' in reboot.screen()
     # 原切台、无改动重复保存和不同扇区的字节保护也在 SPI 模型重放。
     with tempfile.TemporaryDirectory(prefix='k10-fm-nor-') as tmp:

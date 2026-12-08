@@ -6,6 +6,7 @@
 #include "channel_display.h"
 #include "crc32.h"
 #include "k10/frontpanel.h"
+#include "k10/keypad.h"
 #include "k10/si4732.h"
 #include "k10/spi_nor.h"
 #include <string.h>
@@ -33,6 +34,7 @@ static int16_t bfo_hz;
 static bool adjust_bfo, memory, changed, vfo_changed;
 static struct radio_station vfo;
 static uint8_t group, index, tuning_step, digits;
+static uint8_t steps[2];
 static enum { NO_ENTRY, ENTER_KHZ, SAVE_SLOT } entry;
 static enum si4732_demod demod;
 static uint32_t entry_khz;
@@ -135,7 +137,7 @@ static bool recall(unsigned first, int direction)
     return false;
 }
 
-static bool save_selection(void)
+bool broadcast_save_selection(void)
 {
     if (changed && group && !settings_radio_selection(group, memory, index, vfo_changed ? &vfo : NULL)) {
         error = "PRESET SAVE FAILED";
@@ -147,26 +149,27 @@ static bool save_selection(void)
 
 void broadcast_select(uint8_t key)
 {
-    if (key < 2u || key > 6u || !save_selection())
+    if (key < 2u || key > 6u || !broadcast_save_selection())
         return;
     band = &bands[key - 2u];
     group = key <= 4u ? key - 1u : 0;
     memory = false;
     index = 0;
     entry = NO_ENTRY;
-    tuning_step = band->step;
+    tuning_step = steps[0] = steps[1] = band->step;
     vfo = (struct radio_station){.frequency = band->initial * 100u, .demod = band->demod};
     if (group) {
         uint8_t header[16];
         if (spi_nor_read(radio_group_address(group), header, sizeof header)) {
+            static const uint8_t sizes[] = {1, 5, 10};
+            for (unsigned i = 0; i < 2; ++i)
+                steps[i] = sizes[header[4 + i] <= 2 ? header[4 + i] : 0];
             struct radio_station programmed;
             memcpy(&programmed, header + 8, sizeof programmed);
             if (radio_frequency_valid(group, programmed.frequency)) {
                 if (programmed.demod < SI4732_AM || programmed.demod > SI4732_USB)
                     programmed.demod = SI4732_AM;
-                static const uint8_t steps[] = {1,5,10};
-                unsigned raw_step = header[programmed.demod == SI4732_AM ? 4 : 5];
-                tuning_step = steps[raw_step <= 2 ? raw_step : 0];
+                tuning_step = steps[programmed.demod != SI4732_AM];
                 uint32_t low = band->low * 100u, step = tuning_step * 100u;
                 programmed.frequency -= (programmed.frequency - low) % step;
                 vfo = programmed;
@@ -218,7 +221,7 @@ bool broadcast_editing(void)
     return entry != NO_ENTRY;
 }
 
-void broadcast_key(uint8_t key)
+void broadcast_key(uint8_t key, bool radio_page)
 {
     /* 0 开始按 kHz 输入，允许属于波段快捷键的数字出现在频率中。 */
     if (entry != NO_ENTRY) {
@@ -255,13 +258,23 @@ void broadcast_key(uint8_t key)
         error = NULL;
         return;
     }
-    if (key >= 2u && key <= 6u) {
+    if (!radio_page && key >= 2u && key <= 6u) {
         broadcast_select(key);
+        return;
+    }
+    if (radio_page && key >= 4u && key <= 6u && !memory &&
+        (state == LISTEN || state == ERROR)) {
+        if (vfo.demod != key - 3u || state == ERROR) {
+            vfo.demod = key - 3u; /* AM、LSB、USB 留在当前波段和频点。 */
+            tuning_step = steps[vfo.demod != SI4732_AM];
+            select_station(&vfo);
+            changed = vfo_changed = true;
+        }
         return;
     }
     if (state != LISTEN)
         return;
-    if (key == 10 && group) {
+    if ((key == 10 || key == KEYPAD_VFO_MR) && group) {
         if (memory) {
             memory = false;
             select_station(&vfo);
@@ -305,17 +318,34 @@ void broadcast_fm_failed(void)
 
 bool broadcast_close(void)
 {
+    bool off = broadcast_pause();
+    return broadcast_save_selection() && off;
+}
+
+bool broadcast_pause(void)
+{
     bk4829_set_audio_gate(false);
     state = OFF;
     entry = NO_ENTRY;
-    bool off = si4732_power_down();
-    return save_selection() && off;
+    return si4732_power_down();
 }
 
-void broadcast_draw(uint8_t *fb)
+void broadcast_resume(void)
+{
+    struct radio_station station = {.frequency = channel_khz * 100u, .demod = demod, .bfo = bfo_hz};
+    select_station(&station);
+}
+
+void broadcast_draw(uint8_t *fb, bool radio_page, const char *notice)
 {
     char line[22];
-    frontpanel_draw_text(fb, 0, demod == SI4732_LSB ? "LSB" : demod == SI4732_USB ? "USB" : band->name, true);
+    const char *label = demod == SI4732_LSB ? "LSB" : demod == SI4732_USB ? "USB" : band->name;
+    if (radio_page && demod != SI4732_AM) {
+        memcpy(line, band->name, 3);
+        strcpy(line + 3, label);
+        label = line;
+    }
+    frontpanel_draw_text(fb, 0, label, true);
     if (memory) {
         strcpy(line, "CH ");
         format_decimal(line + 3, index + 1u);
@@ -335,8 +365,8 @@ void broadcast_draw(uint8_t *fb)
         end = format_decimal(line + strlen(line), 100u * offset / PATCH_LENGTH);
         strcpy(end, "%");
         frontpanel_draw_text(fb, 2, line, false);
-    } else if (error) {
-        frontpanel_draw_text(fb, 2, error, false);
+    } else if (notice || error) {
+        frontpanel_draw_text(fb, 2, notice ? notice : error, false);
     } else if (demod != SI4732_AM) {
         strcpy(line, bfo_hz < 0 ? "BFO -" : "BFO +");
         end = format_decimal(line + 5, (unsigned)(bfo_hz < 0 ? -bfo_hz : bfo_hz));
@@ -344,9 +374,10 @@ void broadcast_draw(uint8_t *fb)
         frontpanel_draw_text(fb, 2, line, adjust_bfo);
         frontpanel_draw_text(fb, 3, "MENU FREQ/BFO", false);
     }
-    frontpanel_draw_text(fb, 4, group ? "0 kHz  A/B MEM 7 SAVE" : "0 ENTER kHz", false);
-    frontpanel_draw_text(fb, 5, "1 FM   2 LW   3 MW", false);
-    frontpanel_draw_text(fb, 6, "4 SW   5 LSB  6 USB", false);
+    frontpanel_draw_text(fb, 4, radio_page ? "0 kHz  VFO/MR 7 SAVE" :
+                         group ? "0 kHz  A/B MEM 7 SAVE" : "0 ENTER kHz", false);
+    frontpanel_draw_text(fb, 5, radio_page ? "BAND NEXT   8 SPEC" : "1 FM   2 LW   3 MW", false);
+    frontpanel_draw_text(fb, 6, radio_page ? "4 AM   5 LSB  6 USB" : "4 SW   5 LSB  6 USB", false);
     frontpanel_draw_text(fb, 7, "UP/DOWN TUNE   EXIT", false);
 }
 #endif

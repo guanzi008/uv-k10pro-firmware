@@ -200,15 +200,20 @@ def layout_boundaries(lib):
             assert category(address + misalignment, count) == 8
         for high in (0x00400000, 0x08000000, 0x10000000, 0xff000000):
             assert category(address | high, count) == 8
-    # 一般区由 PC 修改的字段、手机一次一字节修改的字段分别取自原有 CPS 结构。
+    # PC 保留字段和 Android 单字段请求的形状独立核对。
     allowed = [(0,10),(11,31),(32,34),(35,42),(43,49),(50,52),(64,68),(80,83),
                (96,102),(104,200),(216,246),(248,296)]
-    singles = [(0,10),(11,14),(16,30),(32,34),(35,42),(43,45),(46,48)]
+    singles = [(0,10),(11,14),(16,30),(32,34),(35,48),(82,83),(100,102)]
     lib.cps_fields_valid.restype = ct.c_bool
     for offset in range(296):
         addr = 0x13000 + offset
         assert bool(lib.cps_fields_valid(2, addr, b'B', b'A', 1)) == any(a <= offset < b for a,b in allowed)
         assert (lib.cps_phone_group(addr, 1) == 2) == any(a <= offset < b for a,b in singles)
+    for offset, size in ((7,1), (34,2), (40,8), (112,56), (168,4), (200,56)):
+        assert lib.cps_phone_group(0x1e000 + offset, size) == 6
+        assert lib.cps_phone_group(0x1e000 + offset, size + 1) == 8
+    for offset in (0,1,2,39,169):
+        assert lib.cps_phone_group(0x1e000 + offset, 1) == 8
     return len(range(0, 4*1024*1024, 128)) * 153
 
 

@@ -561,6 +561,12 @@ def check_ft8_deferred_key(firmware, pcm_path):
     keypad_calls = []
     service_entry = lab.symbol["ft8_service"] & ~1
     keypad_entry = lab.symbol["keypad_poll"] & ~1
+    # With Doppler disabled, GCC can keep the same GNSS instance under
+    # its LTO-private name. Check the actual SRAM object in either build.
+    instances = [value for name, value in lab.symbol.items()
+                 if name == "gnss" or name.startswith("gnss.lto_priv.")]
+    assert len(instances) == 1, instances
+    gnss, = instances
     sample_bytes = pcm_path.read_bytes()
     blocks = len(sample_bytes) // 192
     queued_fix_utc = []
@@ -583,7 +589,7 @@ def check_ft8_deferred_key(firmware, pcm_path):
         def mark_service_delay(_uc, address, _size, _context):
             if address == service_entry and not queued_fix_utc:
                 timing.reset()
-                before = bytes(_uc.mem_read(lab.symbol["gnss"], 32))
+                before = bytes(_uc.mem_read(gnss, 32))
                 queued_fix_utc.append(struct.unpack_from("<d", before, 24)[0])
                 sentence = nmea_sentence(
                     "GNRMC,123531.00,A,4807.038,N,01131.000,E,0,0,291124,,,A")
@@ -610,7 +616,7 @@ def check_ft8_deferred_key(firmware, pcm_path):
     assert maximum_interval > 0, intervals
     assert lab.read32(lab.symbol["ft8_count"]) == 0
     assert lab.call("receiver_current") == 4
-    after = bytes(lab.uc.mem_read(lab.symbol["gnss"], 32))
+    after = bytes(lab.uc.mem_read(gnss, 32))
     processed_fix_utc = struct.unpack_from("<d", after, 24)[0]
     assert processed_fix_utc > queued_fix_utc[0]
 

@@ -12,7 +12,8 @@
 struct fm_scan {
 #if K10_FEATURE_BK1080
     struct bk1080_seek recent;
-#else
+#endif
+#if K10_FEATURE_SI4732
     bool busy;
 #endif
     uint32_t due;
@@ -22,7 +23,7 @@ struct fm_scan {
 };
 #endif
 
-/* 仅在普通 FM 页面活跃，存放在接收工具共用工作区。频率以 10 kHz 计。 */
+/* 收音机存放在接收工具共用工作区。FM 频率以 10 kHz 计。 */
 struct fm_radio {
     uint16_t low, high, step, frequency, vfo;
     uint32_t input;
@@ -30,6 +31,10 @@ struct fm_radio {
     uint8_t index, digits, edit;
     bool memory, changed, watch;
     uint8_t phase;
+#if K10_FEATURE_SI4732
+    uint8_t band;
+    bool si_available, previous_vhf_path;
+#endif
     uint16_t bk_audio;
     uint32_t deadline;
 #if K10_FEATURE_SI4732 || K10_FEATURE_BK1080
@@ -45,5 +50,8 @@ bool fm_radio_show_call(const struct fm_radio *radio);
 void fm_radio_draw(const struct fm_radio *radio, uint8_t *fb);
 #if K10_FEATURE_SI4732 || K10_FEATURE_BK1080
 bool fm_radio_cancel_scan(struct fm_radio *radio);
+#endif
+#if K10_FEATURE_SI4732
+bool fm_radio_si_controls_ready(const struct fm_radio *radio);
 #endif
 #endif

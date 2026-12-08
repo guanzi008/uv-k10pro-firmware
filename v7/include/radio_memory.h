@@ -23,6 +23,7 @@ static inline uint32_t radio_group_address(unsigned group)
 
 bool radio_reserved(unsigned position);
 bool radio_frequency_valid(unsigned group, uint32_t word);
+bool settings_radio_band(uint8_t group);
 bool settings_radio_preset(unsigned group, unsigned index, const struct radio_station *station);
 bool settings_radio_selection(unsigned group, bool memory, unsigned index, const struct radio_station *vfo);
 #endif

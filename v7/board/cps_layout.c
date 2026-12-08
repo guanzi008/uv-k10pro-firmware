@@ -36,7 +36,7 @@ static uint32_t config_word(const uint8_t *data)
 }
 
 /* 原厂一般设置的可写字段按偏移分组。每字节对应连续八个偏移，最低位为组内首字节。 */
-static const uint8_t phone_single[] = { 0xff, 0x3b, 0xff, 0x3f, 0xfb, 0xdb };
+static const uint8_t phone_single[] = { 0xff, 0x3b, 0xff, 0x3f, 0xfb, 0xff };
 static const uint8_t general_fields[] = {
     0xff, 0xfb, 0xff, 0x7f, 0xfb, 0xfb, 0x0d, 0x00,  /* 0–63 */
     0x0f, 0x00, 0x07, 0x00, 0x3f, 0xff, 0xff, 0xff,  /* 64–127 */
@@ -47,6 +47,48 @@ static const uint8_t general_fields[] = {
 static bool field_bit(const uint8_t *bits, unsigned offset)
 {
     return (bits[offset / 8u] >> (offset % 8u)) & 1u;
+}
+
+struct phone_field { uint8_t offset, count; };
+
+static bool listed_phone_field(const struct phone_field *fields, unsigned length,
+                               unsigned offset, unsigned count)
+{
+    for (unsigned i = 0; i < length; ++i)
+        if (fields[i].offset == offset && fields[i].count == count)
+            return true;
+    return false;
+}
+
+/* Android 1.1.0-68 assets/K8.json sends public settings as individual fields. */
+static bool phone_general_field(unsigned offset, unsigned count)
+{
+    static const struct phone_field fields[] = {
+        {14, 2}, {30, 2}, {50, 2}, {64, 2}, {66, 2}, {80, 2}, {82, 1}, {96, 2},
+        {98, 2}, {100, 1}, {101, 1}, {120, 8}, {128, 8}, {136, 16}, {152, 16},
+        {168, 16}, {184, 16}, {248, 16}
+    };
+    if (count == 1 && offset < sizeof phone_single * 8u)
+        return field_bit(phone_single, offset);
+    if (count == 2 && !(offset & 1u) &&
+        ((offset >= 104 && offset <= 118) || (offset >= 216 && offset <= 242)))
+        return true;
+    if (count == 16 && (offset == 264 || offset == 280))
+        return true;
+    return listed_phone_field(fields, sizeof fields / sizeof fields[0], offset, count);
+}
+
+static bool phone_aprs_field(unsigned offset, unsigned count)
+{
+    static const struct phone_field fields[] = {
+        {3, 2}, {4, 1}, {5, 1}, {6, 1}, {7, 1}, {8, 1}, {9, 1}, {10, 1}, {11, 1},
+        {12, 2}, {14, 1}, {15, 1}, {16, 4}, {20, 4}, {24, 4}, {28, 4}, {32, 1},
+        {33, 1}, {34, 2}, {36, 1}, {37, 1}, {38, 1}, {40, 8}, {48, 8},
+        {56, 56}, {112, 56}, {200, 56}
+    };
+    if (count == 4 && offset >= 168 && offset < 200 && !(offset % 4u))
+        return true;
+    return listed_phone_field(fields, sizeof fields / sizeof fields[0], offset, count);
 }
 
 /* 手机 K8.json 中整条记录和明确有地址、长度的公开字段。其余地址不接受子块。 */
@@ -62,14 +104,11 @@ enum cps_group cps_phone_group(uint32_t address, unsigned count)
         if (count == 24 && pos < 16u*24u && pos % 24u == 0)
             return CPS_CONTACTS;
     }
-    if (address >= K10_SETTINGS_GENERAL && address < K10_SETTINGS_GENERAL + 296u) {
-        unsigned offset = address - K10_SETTINGS_GENERAL;
-        if (count == 1 && offset < sizeof phone_single * 8u && field_bit(phone_single, offset))
-            return CPS_GENERAL;
-        if ((count == 2 && (offset == 14 || offset == 30 || offset == 50)) ||
-            (count == 16 && (offset == 248 || offset == 264 || offset == 280)))
-            return CPS_GENERAL;
-    }
+    if (address - K10_SETTINGS_GENERAL < 296u &&
+        phone_general_field(address - K10_SETTINGS_GENERAL, count))
+        return CPS_GENERAL;
+    if (address - K10_SETTINGS_APRS < 256u && phone_aprs_field(address - K10_SETTINGS_APRS, count))
+        return CPS_APRS;
     if (address >= K10_SETTINGS_RADIO + 256u && address < K10_SETTINGS_RADIO + 2832u) {
         unsigned offset = address-K10_SETTINGS_RADIO-256u;
         unsigned band = offset < 1536u ? offset/512u : 3u;
@@ -210,14 +249,15 @@ static bool contact_valid(unsigned offset, const uint8_t *data, const uint8_t *o
     return true;
 }
 
-static bool aprs_valid(unsigned offset, const uint8_t *data, const uint8_t *old)
+static bool aprs_valid(unsigned offset, const uint8_t *data, const uint8_t *old, unsigned count)
 {
     if (!offset)
         return !memcmp(data, old, 3) && data[39] == old[39];
     /* 八个预设频点是普通 RF 配置。0 和全一均用于未选台。 */
-    for (unsigned i = 40; i < 72; i += 4) {
-        uint32_t units = config_word(data+i);
-        if (units != config_word(old+i) && units && units != UINT32_MAX &&
+    for (unsigned pos = offset < 168u ? 168u : offset;
+         pos < 200u && pos + 4u <= offset + count; pos += 4u) {
+        uint32_t units = config_word(data + pos - offset);
+        if (units != config_word(old + pos - offset) && units && units != UINT32_MAX &&
             (units > 58000000u || bk4829_stock_band(units * 10u) >= BK4829_STOCK_BANDS))
             return false;
     }
@@ -268,7 +308,7 @@ bool cps_fields_valid(enum cps_group group, uint32_t address, const uint8_t *dat
                          K10_SETTINGS_CONTACTS + 0x800u;
         return contact_valid(address-table,data,old,count);
     } else if (group == CPS_APRS) {
-        return aprs_valid(address-K10_SETTINGS_APRS,data,old);
+        return aprs_valid(address-K10_SETTINGS_APRS,data,old,count);
     } else if (group == CPS_MESSAGES) {
         return message_valid(address,data,old,count);
     } else if (group == CPS_GENERAL) {

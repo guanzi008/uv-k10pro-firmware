@@ -193,7 +193,7 @@ const char *keypad_label(uint8_t code)
 {
     static const char *const labels[] = {
         "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
-        "A/B", "KEY11", "UP", "DOWN", "KEY14", "LOCK", "KEY16", "MENU", "EXIT"
+        "A/B", "VFO/MR", "UP", "DOWN", "KEY14", "LOCK", "BAND", "MENU", "EXIT"
     };
     if (code < sizeof(labels) / sizeof(labels[0])) { return labels[code]; }
     switch (code) {

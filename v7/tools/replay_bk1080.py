@@ -28,6 +28,7 @@ class Bus:
         self.lines = SCL | SDA
         self.frame = None
         self.packets = []
+        self.probes = []
         self.read_ack = []
         self.present = True
         self.stuck = False
@@ -46,10 +47,14 @@ class Bus:
         if lines & self.lines & SCL and (lines ^ self.lines) & SDA:
             if self.lines & SDA:
                 if self.frame is not None:
-                    assert self.frame and self.frame[0] == 0x80, self.frame
-                    self.packets.append(tuple(self.frame))
-                    if len(self.frame) == 4 and self.frame[1] == 6 and self.frame[2] & 0x80:
-                        self.frequency = 7600 + 10 * ((self.frame[2] & 3) * 256 + self.frame[3])
+                    assert self.frame, self.frame
+                    if self.frame[0] == 0x80:
+                        self.packets.append(tuple(self.frame))
+                        if len(self.frame) == 4 and self.frame[1] == 6 and self.frame[2] & 0x80:
+                            self.frequency = 7600 + 10 * ((self.frame[2] & 3) * 256 + self.frame[3])
+                    else:
+                        assert self.frame == [0x22], self.frame
+                        self.probes.append(tuple(self.frame))
                 self.frame = None
             else:
                 self.frame, self.edge, self.byte, self.sda = [], 0, 0, True
@@ -72,7 +77,7 @@ class Bus:
             else:
                 self.frame.append(self.byte)
                 self.byte = 0
-                self.sda = (not self.present or (self.reject_data and number == 3) or
+                self.sda = (not self.present or self.frame[0] != 0x80 or (self.reject_data and number == 3) or
                             (number == 1 and self.frame[1] & 1 and self.frame[1] // 2 == self.reject_read))
             self.edge += 1
 
@@ -190,6 +195,20 @@ def compare(raw, elf):
             cases.append(dict(region=region, saved_step=step, actual_step_khz=100,
                               vfo_10khz=frequency, matched_writes=len(dev.bus.writes())))
     return cases
+
+
+def band_key(elf):
+    nor = codeplug(1)
+    nor[0x12000] = 3  # BK1080 原厂始终进 FM，并保留 Si4732 写入的 SW 选择。
+    dev = Candidate(elf, nor)
+    dev.open()
+    prior = list(dev.bus.packets)
+    dev.keys(16, 8)
+    assert dev.call('receiver_current') == 8 and dev.gate()
+    assert dev.bus.packets == prior and not dev.changes and nor[0x12000] == 3
+    dual = 'si4732_init' in dev.symbol
+    assert dev.bus.probes == ([(0x22,)] if dual else [])
+    return {'band_stays_fm': True, 'nor_band_preserved': True, 'si4732_probe_nacked': dual}
 
 
 def priority(raw, elf):
@@ -549,6 +568,7 @@ def main():
     failures(args.elf)
     print(json.dumps(dict(stock_sha256=STOCK_HASH, cases=cases, priority_edges=changes,
                           presets=memory,
+                          band_key=band_key(args.elf),
                           ptt_without_pa=ptt_interlock(args.elf),
                           stock_seek_gate=stock_seek_gate(raw),
                           scan_first=scan_fixture(raw, args.elf, (9690,)),
