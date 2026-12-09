@@ -1,0 +1,102 @@
+{
+  "recorded_on": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source_kind": "device-measurement",
+  "scope": "One retail UV-K10 Pro shipped with the Chinese 8.01.49 application; not generalized to other board revisions or production batches",
+  "measurement_context": {
+    "firmware": "independently built diagnostic application, USART1 initialisation taken from the stock 8.01.49 path",
+    "transport": "native USB CDC-ACM command interface",
+    "commands": {
+      "0x0673": "u16 CR1, CR2, CR3, BRR, SR; u32 MODER, AFR[1], IDR",
+      "0x0672": "NMEA parser state plus raw byte / sentence / checksum counters"
+    },
+    "gpio_sampling": "PA10 read as a plain input while GPS power (REG_33 bit for pin 6) was enabled",
+    "not_used": "no SWD attach, no logic analyser, no vendor binary redistribution"
+  },
+  "observations": [
+    {
+      "item": "GPIOA MODER, PA9 / PA10",
+      "value": "2 / 2",
+      "meaning": "both pins are in alternate-function mode"
+    },
+    {
+      "item": "GPIOA AFR[1], PA9 / PA10 nibble",
+      "value": "1 / 1",
+      "meaning": "AF1, which is USART1 on PY32F071"
+    },
+    {
+      "item": "GPIOA IDR, PA10",
+      "value": "1",
+      "meaning": "line idles high, so a driver and a pull-up are present"
+    },
+    {
+      "item": "PA10 level sampling",
+      "value": "22 low out of 97 samples",
+      "meaning": "the GNSS module is transmitting; the wire is alive"
+    },
+    {
+      "item": "USART1 CR1",
+      "value": "0x202C",
+      "meaning": "UE (bit 13), TE (bit 3), RE (bit 2) and RXNEIE (bit 5) set"
+    },
+    {
+      "item": "USART1 BRR",
+      "value": "0x01A1",
+      "meaning": "417 at 48 MHz is 115107 baud, i.e. 115200"
+    },
+    {
+      "item": "USART1 SR",
+      "value": "0x00D0",
+      "meaning": "TXE, TC and IDLE set; RXNE clear"
+    },
+    {
+      "item": "0x0672 counters",
+      "value": "valid=0, raw_bytes=0, sentences=0",
+      "meaning": "no byte at all was received at 115200"
+    },
+    {
+      "item": "USART1 CR3 (earlier read-back on the same unit)",
+      "value": "0x0040",
+      "meaning": "DMAR (bit 6) set with no DMA consumer; received bytes were handed to the DMA request line and RXNE never asserted"
+    },
+    {
+      "item": "GPIOA MODER, PA10, with PIN_9|PIN_10 passed to LL_GPIO_SetPinMode",
+      "value": "0",
+      "meaning": "the combined mask wrote unrelated bits; PA10 stayed an input and looked unconnected"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The GNSS module is wired to USART1: PA9 = TX, PA10 = RX, both AF1",
+      "basis": "register read-back plus PA10 activity correlated with GPS rail enable"
+    },
+    {
+      "claim": "USART3 (PB10/PB11) is not the GNSS port on this unit",
+      "basis": "the traffic appears on USART1 while USART3 is untouched by this path"
+    },
+    {
+      "claim": "The module does not transmit at 115200",
+      "basis": "USART1 fully configured, PA10 proven active, zero bytes received"
+    },
+    {
+      "claim": "PY32 LL_GPIO_SetPinMode / SetPinPull square the pin mask and only work for one pin at a time",
+      "basis": "source expression MODIFY_REG(reg, (Pin*Pin)*3, (Pin*Pin)*mode); 2^n * 2^n equals the field offset only for a single bit"
+    },
+    {
+      "claim": "A USART receiver without DMA must clear CR3.DMAR explicitly after init",
+      "basis": "DMAR left set by the 38400 CPS mode silently swallowed every byte"
+    }
+  ],
+  "not_measured": [
+    "the module's actual baud rate; no checksum-valid NMEA sentence has been parsed yet",
+    "1PPS, ON/OFF and VBAT wiring to the MCU",
+    "whether every production batch uses USART1",
+    "update rate, enabled sentence set, or any module reconfiguration by the stock firmware"
+  ],
+  "stock_code_leads": [
+    {
+      "item": "baud rotation",
+      "detail": "the stock main loop re-programs the USART1 divisor on a timer instead of fixing one rate; static analysis only and deliberately not used here as a baud claim"
+    }
+  ]
+}
